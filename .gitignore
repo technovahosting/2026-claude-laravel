@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.cache-voz/
+# Proyecto de práctica: cada quien crea el suyo (laravel new ...)
+practica/
+# Nunca subir claves
+.env
+.env.*

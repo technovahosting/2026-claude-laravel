@@ -1,0 +1,4397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel 13 con un agente</title>
+<style>
+:root {
+  --fondo: #f6f7f9; --papel: #ffffff; --texto: #1c2430; --suave: #5b6675;
+  --borde: #dfe3ea; --acento: #2f5fd0; --acento-suave: #e8eefc; --codigo: #f0f2f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #12161c; --papel: #1a2029; --texto: #e4e8ee; --suave: #9aa5b4;
+    --borde: #2c3542; --acento: #8fb0ff; --acento-suave: #232f47; --codigo: #232a35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.65 "Segoe UI", system-ui, sans-serif; }
+.marco { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+nav { background: var(--papel); border-right: 1px solid var(--borde); padding: 28px 16px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+nav .marca { font-weight: 700; font-size: 18px; line-height: 1.3; margin: 0 8px 20px; }
+nav .marca small { display: block; font-weight: 400; color: var(--suave); font-size: 13px; margin-top: 4px; }
+.enlaces a { display: block; padding: 9px 12px; margin-bottom: 2px; border-radius: 8px;
+  color: var(--texto); text-decoration: none; font-size: 15.5px; }
+.enlaces a:hover { background: var(--acento-suave); }
+.enlaces a.activo { background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+.barra { margin: 22px 8px 0; font-size: 13px; color: var(--suave); }
+.barra div { height: 8px; background: var(--borde); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+.barra i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .3s; }
+main { padding: 40px 48px 80px; }
+section { max-width: 820px; margin: 0 auto; }
+.js section { display: none; }
+.js section.visible { display: block; }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 20px; text-wrap: balance; }
+h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 20px; border-top: 1px solid var(--borde); }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+a { color: var(--acento); overflow-wrap: anywhere; }
+code { font: 14.5px/1.5 Consolas, "Cascadia Mono", monospace; background: var(--codigo);
+  padding: 2px 6px; border-radius: 5px; }
+pre { background: var(--codigo); border: 1px solid var(--borde); border-radius: 10px;
+  padding: 16px 18px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+.tabla { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+th { color: var(--suave); font-weight: 600; font-size: 13.5px; text-transform: uppercase; letter-spacing: .04em; }
+blockquote { margin: 16px 0; padding: 4px 18px; border-left: 4px solid var(--acento);
+  background: var(--acento-suave); border-radius: 0 8px 8px 0; }
+img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borde); margin: 8px 0; }
+hr { border: 0; border-top: 1px solid var(--borde); margin: 32px 0; }
+li { margin: 4px 0; }
+li.tarea { list-style: none; margin-left: -22px; }
+li.tarea label { display: flex; gap: 10px; align-items: baseline; cursor: pointer; }
+li.tarea input { width: 17px; height: 17px; accent-color: var(--acento); flex: none; translate: 0 2px; }
+li.tarea input:checked + span { color: var(--suave); text-decoration: line-through; }
+.orden { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+.orden code { padding: 8px 12px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 8px 8px; }
+.narra { margin: 0 8px 18px; padding-bottom: 18px; border-bottom: 1px solid var(--borde); }
+.narra > button { width: 100%; padding: 9px 14px; font-weight: 600; border-color: var(--acento); color: var(--acento); }
+#estudio-caja { margin: 0 8px 12px; padding: 10px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); }
+#estudio-meta, #estudio-largo { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--borde);
+  border-radius: 7px; background: var(--papel); color: var(--texto); }
+#estudio-meta { width: 100%; }
+.estudio-fila { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; margin-top: 8px; }
+#estudio-reloj { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+#estudio-fase { font-size: 13.5px; color: var(--suave); }
+#estudio-accion { border-color: var(--acento); color: var(--acento); font-weight: 600; }
+#estudio-consejo { margin: 8px 0 0; font-size: 13.5px; line-height: 1.4; }
+#estudio-cuenta { margin: 4px 0 0; font-size: 12.5px; color: var(--suave); }
+#musica-caja { margin: 0 8px 8px; }
+#musica-cual { width: 100%; padding: 6px 8px; font: inherit; font-size: 14px;
+  border: 1px solid var(--borde); border-radius: 7px; background: var(--papel); color: var(--texto); }
+#musica-credito { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--suave); }
+#musica-yt iframe { display: block; width: 100%; height: 200px; margin-top: 8px; border: 0; border-radius: 8px; }
+#musica-vol { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+#musica-vol button { padding: 7px 12px; }
+#musica-nivel { flex: 1; text-align: center; font-size: 13.5px; color: var(--suave); font-variant-numeric: tabular-nums; }
+#musica-nivel::before { content: "Volumen "; }
+#voz-cual { width: calc(100% - 16px); margin: 0 8px 8px; padding: 6px 8px; font: inherit; font-size: 14px;
+  border: 1px solid var(--borde); border-radius: 7px; background: var(--papel); color: var(--texto); }
+.ico { width: 18px; height: 18px; flex: none; fill: currentColor; }
+[hidden] { display: none !important; }
+.narra > button.elegido { background: var(--acento-suave); }
+.narra > div { display: flex; gap: 6px; margin-top: 8px; }
+.narra > div button { padding: 7px 10px; }
+#narra-pausa { flex: 1; }
+button:disabled { opacity: .45; cursor: default; }
+.leyendo { background: var(--acento-suave); box-shadow: 0 0 0 6px var(--acento-suave); border-radius: 4px; }
+#musica.elegido, #voz.elegido, #estudio.elegido, #narra-pausa.elegido { background: var(--acento-suave); border-color: var(--acento); color: var(--acento); }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--borde); background: var(--papel); color: var(--texto); }
+button:hover { border-color: var(--acento); color: var(--acento); }
+details { margin: 10px 0 8px; }
+summary { cursor: pointer; color: var(--suave); }
+textarea { width: 100%; font: inherit; padding: 12px; border-radius: 10px;
+  border: 1px solid var(--borde); background: var(--papel); color: var(--texto); }
+.nota { color: var(--suave); font-size: 15px; }
+@media (max-width: 800px) {
+  /* Celular: menú compacto y fijo arriba, secciones en una fila deslizable, narración fija abajo. */
+  body { font-size: 16px; }
+  .marco { display: block; }
+  nav { position: sticky; top: 0; z-index: 6; height: auto; overflow: visible; padding: 8px 12px 6px;
+    border-right: 0; border-bottom: 1px solid var(--borde); }
+  .cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  nav .marca { margin: 0; font-size: 16px; }
+  nav .marca small { display: none; }
+  .opciones { margin: 0; flex-wrap: nowrap; }
+  .opciones button { padding: 5px 9px; font-size: 13px; white-space: nowrap; }
+  .enlaces { display: flex; gap: 6px; overflow-x: auto; margin: 8px -12px 0; padding: 0 12px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .enlaces::-webkit-scrollbar { display: none; }
+  .enlaces a { flex: none; margin: 0; padding: 6px 12px; font-size: 14.5px; white-space: nowrap;
+    border: 1px solid var(--borde); border-radius: 999px; }
+  .enlaces a.activo { border-color: var(--acento); }
+  .barra { margin: 4px 0 0; font-size: 0; }
+  .barra span { display: none; }
+  .barra div { height: 4px; margin-top: 0; }
+  .narra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; margin: 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); display: flex; gap: 6px; align-items: center;
+    background: var(--papel); border-top: 1px solid var(--borde); border-bottom: 0; }
+  .narra > button { flex: 1; width: auto; min-height: 44px; padding: 9px 6px; font-size: 13.5px; white-space: nowrap; }
+  .narra > div { margin-top: 0; flex-wrap: nowrap; }
+  .narra > div button { flex: none; min-width: 46px; min-height: 44px; padding: 9px 10px; }
+  .narra .ico { width: 22px; height: 22px; }
+  /* Música en una sola fila: lista, menos, porcentaje, más. El crédito va debajo, en pequeño. */
+  #musica-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 6px 0 0; }
+  #musica-cual { flex: 1; width: auto; min-width: 0; height: 36px; padding: 4px 6px; }
+  #musica-vol { flex: none; gap: 2px; margin: 0; }
+  #musica-vol button { min-width: 36px; min-height: 36px; padding: 4px; }
+  #musica-nivel { flex: none; min-width: 40px; font-size: 13px; }
+  #musica-nivel::before { content: none; }
+  #voz-cual { width: 100%; height: 36px; margin: 6px 0 0; padding: 4px 6px; }
+  nav .marca { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #estudio-caja { margin: 6px 0 0; padding: 8px; }
+  #estudio-meta, #estudio-largo { font-size: 16px; }
+  #estudio-reloj { font-size: 22px; }
+  #estudio-consejo { margin-top: 6px; }
+  .estudio-fila { margin-top: 6px; }
+  .estudio-fila button { min-height: 36px; }
+  #musica-credito { flex-basis: 100%; margin: 0; font-size: 11.5px; line-height: 1.3; }
+  /* El video queda flotando sobre la barra de narración, sin tapar el texto. */
+  #musica-yt { position: fixed; right: 10px; bottom: calc(68px + env(safe-area-inset-bottom)); width: 200px; z-index: 6; }
+  #musica-yt iframe { height: 120px; margin: 0; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+  .opciones button { min-height: 36px; }
+  .narra .largo { display: none; }
+  main { padding: 20px 14px 90px; }
+  section { scroll-margin-top: 120px; }
+  .leyendo, .lab { scroll-margin-top: 110px; scroll-margin-bottom: 80px; }
+  h1 { font-size: 24px; margin-bottom: 14px; }
+  h2 { font-size: 19.5px; margin-top: 30px; padding-top: 16px; }
+  h3 { font-size: 17px; }
+  ul, ol { padding-left: 22px; }
+  pre { padding: 12px; font-size: 13px; }
+  th, td { padding: 8px 8px; }
+  table { font-size: 14.5px; min-width: 460px; }
+  /* Los gráficos no se encogen hasta ser ilegibles: se deslizan de lado. */
+  p:has(> img) { overflow-x: auto; }
+  p > img { min-width: 560px; }
+}
+@media (max-width: 480px) {
+  /* Teléfono: los botones de arriba van solo con icono; el de estudio muestra el tiempo cuando corre. */
+  #musica .txt, #voz .txt, #estudio.quieto .txt { display: none; }
+  .opciones button { min-width: 40px; }
+}
+@media print { nav { display: none; } .marco { display: block; } .js section { display: block; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></symbol>
+  <symbol id="i-adelante" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 11h14v2H5z"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></symbol>
+</svg>
+<div class="marco">
+<nav>
+  <div class="cabeza">
+    <div class="marca">Laravel 13 con un agente<small>Curso práctico: tú revisas, el agente escribe</small></div>
+    <div class="opciones">
+      <button id="musica" type="button" aria-pressed="false" title="Música de fondo"><svg class="ico" aria-hidden="true"><use href="#i-nota"/></svg><span class="txt">Música</span></button>
+      <button id="voz" type="button" aria-pressed="false" title="Voz del navegador para la narración"><svg class="ico" aria-hidden="true"><use href="#i-voz"/></svg><span class="txt">Voz</span></button>
+      <button id="estudio" class="quieto" type="button" aria-expanded="false" title="Temporizador de estudio"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg><span class="txt">Estudiar</span></button>
+    </div>
+  </div>
+  <div id="estudio-caja" hidden>
+    <input id="estudio-meta" type="text" maxlength="120" placeholder="Meta de este bloque" aria-label="Meta de este bloque de estudio">
+    <div class="estudio-fila"><span id="estudio-reloj">20:00</span><span id="estudio-fase">Listo para empezar</span></div>
+    <div class="estudio-fila">
+      <button id="estudio-accion" type="button">Empezar</button>
+      <button id="estudio-parar" type="button" hidden>Terminar</button>
+      <select id="estudio-largo" aria-label="Duración del bloque" title="Duración del bloque">
+        <option value="10">10 min</option><option value="20" selected>20 min</option><option value="25">25 min</option><option value="30">30 min</option><option value="40">40 min</option>
+      </select>
+    </div>
+    <p id="estudio-consejo" aria-live="polite"></p>
+    <p id="estudio-cuenta"></p>
+  </div>
+  <div id="musica-caja" hidden>
+    <select id="musica-cual" aria-label="Elegir música" title="Elegir música">
+      <option value="libre">Pistas tranquilas (sin internet)</option>
+      <option value="compuesta">Música generada por la página</option>
+      <option value="youtube">YouTube: mezcla para concentrarse</option>
+    </select>
+    <div id="musica-vol" hidden>
+      <button id="musica-menos" type="button" title="Bajar el volumen de la música" aria-label="Bajar el volumen de la música"><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button>
+      <span id="musica-nivel" aria-live="polite" title="Volumen de la música">60%</span>
+      <button id="musica-mas" type="button" title="Subir el volumen de la música" aria-label="Subir el volumen de la música"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg></button>
+    </div>
+    <p id="musica-credito"></p>
+    <div id="musica-yt" hidden></div>
+  </div>
+  <select id="voz-cual" hidden aria-label="Elegir voz" title="Elegir voz"></select>
+  <div class="narra">
+    <button id="narrar" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="txt">Narración guiada</span></button>
+    <div>
+      <button id="narra-atras" type="button" title="Volver al párrafo anterior" aria-label="Atrás"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg></button>
+      <button id="narra-pausa" type="button" aria-pressed="false" aria-label="Pausa" title="Pausar y continuar desde el mismo párrafo"><svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg><span class="txt largo">Pausa</span></button>
+      <button id="narra-adelante" type="button" title="Saltar al párrafo siguiente" aria-label="Adelante"><svg class="ico" aria-hidden="true"><use href="#i-adelante"/></svg></button>
+    </div>
+  </div>
+  <div class="enlaces">
+  <a href="#inicio">Inicio</a>
+  <a href="#ruta">Ruta y carga horaria</a>
+  <a href="#leccion1">1 · Instalación y estructura</a>
+  <a href="#leccion2">2 · Rutas y controladores</a>
+  <a href="#leccion3">3 · Vistas: Blade o Inertia</a>
+  <a href="#leccion4">4 · Eloquent y migraciones</a>
+  <a href="#leccion5">5 · Validación</a>
+  <a href="#leccion6">6 · Autenticación</a>
+  <a href="#leccion7">7 · Pruebas</a>
+  <a href="#leccion8">8 · IA, colas y despliegue</a>
+  <a href="#ejercicios">Ejercicios</a>
+  <a href="#chuleta">Chuleta</a>
+  <a href="#recursos">Recursos</a>
+  <a href="#progreso">Progreso</a>
+  </div>
+  <div class="barra">Avance: <span id="avance">0 de 0 pasos</span><div><i id="barra"></i></div></div>
+</nav>
+<main>
+<section id="inicio">
+<h1>Curso: Laravel 13 con un agente</h1>
+<p><strong>Versión web, más cómoda de leer:</strong> <a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-laravel/">https://technovahosting.github.io/2026-claude-laravel/</a></p>
+<p>Curso práctico en español para aprender <strong>Laravel 13</strong> (PHP) trabajando con un <strong>agente de IA</strong> (Claude Code).
+El agente escribe buena parte del código. Tú decides qué se hace, lo revisas y lo pruebas.</p>
+<p>Es para quien ya programa algo de PHP pero no conoce el Laravel de hoy. No hace falta haber usado un agente.</p>
+<h2>Leerlo como página</h2>
+<p>Abre <code>index.html</code> en el navegador: tiene todas las lecciones, <strong>narración guiada</strong> (te lee la página en voz alta),
+música de fondo opcional y un temporizador de estudio. Funciona sin internet.</p>
+<h2>Por qué aprenderlo ahora</h2>
+<ul>
+<li><strong>Laravel 13</strong> salió el 17 de marzo de 2026. Pide PHP 8.3 o más nuevo. Cambia poco respecto a la versión 12, así que lo que aprendas dura.</li>
+<li><strong>Laravel AI SDK</strong> (paquete <code>laravel/ai</code>): una sola forma de usar modelos de IA desde tu aplicación, con agentes, herramientas y pruebas simuladas.</li>
+<li><strong>Laravel Boost</strong> (paquete <code>laravel/boost</code>): un servidor MCP que le da al agente datos reales de tu proyecto: la base de datos, los errores y la documentación de la versión exacta que usas.</li>
+<li>Laravel tiene <strong>convenciones fijas</strong>: cada cosa va en un lugar conocido. Por eso un agente acierta más con Laravel que con un proyecto sin reglas.</li>
+</ul>
+<h2>La idea en una frase</h2>
+<p>Tú pides una cosa pequeña, el agente la escribe, tú la <strong>revisas</strong> con una lista corta y la <strong>pruebas</strong>. Después, la siguiente.</p>
+<pre><code>pedido pequeño → el agente escribe → tú lees el cambio → php artisan test → commit
+</code></pre>
+<h2>Lecciones</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Lección</th>
+<th>Qué aprendes</th>
+<th>Tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#leccion1">Instalación y estructura</a></td>
+<td>Crear el proyecto, conocer las carpetas y conectar el agente con Laravel Boost</td>
+<td>3 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#leccion2">Rutas y controladores</a></td>
+<td>Cómo llega una dirección a tu código</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#leccion3">Vistas: Blade o Inertia</a></td>
+<td>Mostrar páginas y cuándo conviene cada opción</td>
+<td>3,5 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#leccion4">Eloquent y migraciones</a></td>
+<td>Tablas, modelos y consultas</td>
+<td>3,5 h</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#leccion5">Validación</a></td>
+<td>Reglas, mensajes y Form Requests</td>
+<td>3 h</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#leccion6">Autenticación</a></td>
+<td>Registro e inicio de sesión con los kits de inicio</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#leccion7">Pruebas</a></td>
+<td>Comprobar con Pest lo que hizo el agente</td>
+<td>3,5 h</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#leccion8">IA, colas y despliegue</a></td>
+<td>Laravel AI SDK, trabajos en cola, tareas programadas y publicar</td>
+<td>3,5 h</td>
+</tr>
+</tbody>
+</table></div>
+<p>Además: <a href="#ruta">ruta semana a semana</a>, <a href="#ejercicios">ejercicios</a>, <a href="#chuleta">chuleta</a>,
+<a href="#recursos">recursos</a> y <a href="#progreso">progreso</a>.</p>
+<h2>Carga horaria</h2>
+<p><strong>40 horas en 5 semanas: 8 horas por semana.</strong> De cada 10 horas, 7 son de práctica.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Lecciones</th>
+<th>Lectura</th>
+<th>Práctica</th>
+<th>Repaso</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1 y 2</td>
+<td>1,5 h</td>
+<td>5,5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3 y 4</td>
+<td>1,5 h</td>
+<td>5,5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5 y 6</td>
+<td>1,5 h</td>
+<td>5,5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7 y 8</td>
+<td>2 h</td>
+<td>5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Proyecto final</td>
+<td>0 h</td>
+<td>7 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>6,5 h</strong></td>
+<td><strong>28,5 h</strong></td>
+<td><strong>5 h</strong></td>
+<td><strong>40 h</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cómo se usa ese tiempo:</p>
+<ul>
+<li><strong>Sesiones de 30 a 45 minutos.</strong> Ocho horas son unas 12 sesiones de 40 minutos: dos por día, seis días. El botón «Estudiar» tiene bloques de 30 y 40 minutos.</li>
+<li><strong>Más hacer que leer.</strong> Lee la lección una vez (15 a 20 minutos) y pasa a la práctica. Vuelve al texto solo cuando te trabes.</li>
+<li><strong>Repaso sin mirar.</strong> Cada lección termina con preguntas. Respóndelas de memoria al día siguiente y otra vez a la semana. Recordar cuesta más que releer, y por eso se queda.</li>
+<li><strong>Si tienes menos tiempo:</strong> 4 horas por semana en 10 semanas da el mismo resultado. Menos de 3 sesiones por semana no: se olvida entre una y otra.</li>
+</ul>
+<p>El detalle por día está en la <a href="#ruta">ruta</a>.</p>
+<h2>Qué hay en el repositorio</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo o carpeta</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01-…md</code> a <code>08-…md</code></td>
+<td>Las lecciones</td>
+</tr>
+<tr>
+<td><code>ruta.md</code></td>
+<td>El plan semana a semana</td>
+</tr>
+<tr>
+<td><code>ejercicios/</code></td>
+<td>Código real y pequeño de cada lección, en las mismas rutas que usa Laravel</td>
+</tr>
+<tr>
+<td><code>chuleta.md</code></td>
+<td>Órdenes de artisan y conceptos, para tener a la vista</td>
+</tr>
+<tr>
+<td><code>recursos.md</code></td>
+<td>Documentación oficial</td>
+</tr>
+<tr>
+<td><code>progreso.md</code></td>
+<td>Casillas por semana</td>
+</tr>
+<tr>
+<td><code>practica/</code></td>
+<td>Aquí creas tu proyecto. No se sube al repositorio</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Empezar en 15 minutos</h2>
+<ol>
+<li>Lee la <a href="#leccion1">lección 1</a> hasta «Ejemplo mínimo».</li>
+<li>Instala PHP, Composer y el instalador de Laravel como indica.</li>
+<li>Crea el proyecto y ábrelo en el navegador:</li>
+</ol>
+<pre><code>laravel new tareas
+cd tareas
+npm install &amp;&amp; npm run build
+composer run dev
+</code></pre>
+<p>Si ves la página de bienvenida en <code>http://localhost:8000</code>, ya tienes Laravel funcionando.</p>
+<h2>Estado</h2>
+<p>Primera versión (diciembre de 2026). Las órdenes y los nombres de paquetes se comprobaron contra la documentación
+oficial de Laravel 13. El código de <code>ejercicios/</code> pasó la revisión de sintaxis de PHP, pero <strong>no se ejecutó dentro
+de una aplicación Laravel real</strong>: si algo no coincide con tu versión, manda la documentación.</p>
+</section>
+<section id="ruta">
+<h1>Ruta y carga horaria</h1>
+<p><strong>40 horas en 5 semanas.</strong> Ocho horas por semana, en sesiones de 30 a 45 minutos.</p>
+<h2>Reparto por semana</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Lecciones</th>
+<th>Lectura</th>
+<th>Práctica</th>
+<th>Repaso</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1 y 2</td>
+<td>1,5 h</td>
+<td>5,5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3 y 4</td>
+<td>1,5 h</td>
+<td>5,5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5 y 6</td>
+<td>1,5 h</td>
+<td>5,5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7 y 8</td>
+<td>2 h</td>
+<td>5 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Proyecto final</td>
+<td>0 h</td>
+<td>7 h</td>
+<td>1 h</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>6,5 h</strong></td>
+<td><strong>28,5 h</strong></td>
+<td><strong>5 h</strong></td>
+<td><strong>40 h</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Tiempo de cada lección</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Lección</th>
+<th>Lectura</th>
+<th>Práctica</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Instalación y estructura</td>
+<td>45 min</td>
+<td>2 h 15 min</td>
+<td>3 h</td>
+</tr>
+<tr>
+<td>2. Rutas y controladores</td>
+<td>45 min</td>
+<td>3 h 15 min</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>3. Vistas: Blade o Inertia</td>
+<td>45 min</td>
+<td>2 h 45 min</td>
+<td>3 h 30 min</td>
+</tr>
+<tr>
+<td>4. Eloquent y migraciones</td>
+<td>45 min</td>
+<td>2 h 45 min</td>
+<td>3 h 30 min</td>
+</tr>
+<tr>
+<td>5. Validación</td>
+<td>30 min</td>
+<td>2 h 30 min</td>
+<td>3 h</td>
+</tr>
+<tr>
+<td>6. Autenticación</td>
+<td>1 h</td>
+<td>3 h</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>7. Pruebas</td>
+<td>45 min</td>
+<td>2 h 45 min</td>
+<td>3 h 30 min</td>
+</tr>
+<tr>
+<td>8. IA, colas y despliegue</td>
+<td>1 h 15 min</td>
+<td>2 h 15 min</td>
+<td>3 h 30 min</td>
+</tr>
+<tr>
+<td>Proyecto final</td>
+<td></td>
+<td>7 h</td>
+<td>7 h</td>
+</tr>
+<tr>
+<td>Repaso (1 h por semana)</td>
+<td></td>
+<td></td>
+<td>5 h</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Cómo estudiar</h2>
+<ul>
+<li><strong>Una sesión dura 30 a 45 minutos.</strong> Después, 5 a 10 minutos de descanso lejos de la pantalla.</li>
+<li><strong>Dos sesiones por día, seis días.</strong> Es mejor que un sábado entero: lo que se reparte se recuerda más.</li>
+<li><strong>Lee poco y haz mucho.</strong> La lectura de una lección cabe en una sesión. El resto es teclado.</li>
+<li><strong>Escribe a mano el primer ejemplo.</strong> El «ejemplo mínimo» lo tecleas tú. Recién después le pides al agente.</li>
+<li><strong>Repaso sin mirar.</strong> Tapa la lección y responde las preguntas del final. Lo que no salga, lo marcas y lo vuelves a intentar dos días después.</li>
+<li><strong>Un commit por paso que funciona.</strong> Así, si el agente rompe algo, vuelves atrás sin perder nada.</li>
+</ul>
+<h2>Semana 1: el proyecto y el camino de una petición</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Sesión 1</th>
+<th>Sesión 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leer la lección 1</td>
+<td>Instalar PHP, Composer y el instalador</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Crear el proyecto <code>tareas</code> y recorrer las carpetas</td>
+<td>Instalar Laravel Boost y hacer la primera pregunta al agente</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leer la lección 2</td>
+<td>Teclear las tres rutas del ejemplo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Crear el controlador a mano</td>
+<td>Pedir al agente el controlador de recurso</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Revisar lo que hizo con la lista</td>
+<td><code>php artisan route:list</code> y probar cada ruta</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Repaso sin mirar de las lecciones 1 y 2</td>
+<td>Sesión libre: lo que quedó pendiente</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Semana 2: páginas y datos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Sesión 1</th>
+<th>Sesión 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leer la lección 3</td>
+<td>Teclear la plantilla base y la lista</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pedir al agente el formulario</td>
+<td>Revisarlo: <code>@csrf</code>, escapado, enlaces con <code>route()</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leer la lección 4</td>
+<td>Escribir la migración y el modelo a mano</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Jugar con <code>php artisan tinker</code>: crear, buscar, cambiar, borrar</td>
+<td>Pedir al agente que conecte el controlador con el modelo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Revisar con la lista</td>
+<td>Agregar una columna con una migración nueva</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Repaso sin mirar de las lecciones 3 y 4, y otra vez las de la semana 1</td>
+<td>Sesión libre</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Semana 3: datos que entran y personas que entran</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Sesión 1</th>
+<th>Sesión 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leer la lección 5</td>
+<td>Validar en el controlador con <code>$request-&gt;validate()</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pasar las reglas a un Form Request</td>
+<td>Probar a mano: título vacío, fecha vieja, texto larguísimo</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leer la lección 6</td>
+<td>Crear <code>tareas2</code> con un kit de inicio y recorrerlo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pedir al agente que pase las tareas al proyecto nuevo</td>
+<td>Revisar: rutas protegidas con <code>auth</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hacer que cada persona vea solo sus tareas</td>
+<td>Probar con dos usuarios</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Repaso sin mirar de las lecciones 5 y 6, y las de la semana 2</td>
+<td>Sesión libre</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Semana 4: confianza y lo nuevo</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Sesión 1</th>
+<th>Sesión 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leer la lección 7</td>
+<td>Escribir a mano la primera prueba</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pedir al agente las pruebas que faltan</td>
+<td>Romper el código a propósito: ¿alguna prueba lo nota?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leer la lección 8, parte de IA</td>
+<td>Instalar <code>laravel/ai</code> y crear el agente <code>TaskCoach</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Probar el agente con <code>fake()</code></td>
+<td>Leer colas y tareas programadas, y crear el trabajo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Leer despliegue y hacer la lista de publicación</td>
+<td>Ejecutar <code>php artisan optimize</code> y <code>php artisan test</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Repaso sin mirar de las lecciones 7 y 8, y las de la semana 3</td>
+<td>Sesión libre</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Semana 5: proyecto final</h2>
+<p>Un proyecto propio y pequeño, de principio a fin, con el mismo método. Ideas: gastos del mes, turnos de un
+consultorio, inventario de un almacén, biblioteca de una escuela.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Escribir en media página qué hace y qué <strong>no</strong> hace. Crear el proyecto con kit de inicio y Boost</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Migraciones y modelos (dos tablas relacionadas como mucho)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rutas, controlador y vistas de la primera tabla, con validación</td>
+</tr>
+<tr>
+<td>4</td>
+<td>La segunda tabla y su relación con la primera</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Pruebas de lo importante. Una función con el AI SDK, probada con <code>fake()</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lista de despliegue, repaso general sin mirar y anotar qué aprendiste en <a href="#progreso">progreso</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Lleva la cuenta en <a href="#progreso">progreso</a>.</p>
+</section>
+<section id="leccion1">
+<h1>1. Instalación y estructura</h1>
+<p><strong>Tiempo:</strong> 3 horas (45 minutos de lectura, 2 horas 15 minutos de práctica).
+<strong>Al terminar tendrás:</strong> un proyecto Laravel 13 funcionando y un agente que conoce ese proyecto.</p>
+<h2>Qué es</h2>
+<p><strong>Laravel</strong> es un marco de trabajo para hacer aplicaciones web con PHP. Un marco de trabajo te da hechas las
+partes que toda aplicación repite: recibir peticiones, hablar con la base de datos, validar formularios,
+manejar usuarios.</p>
+<p><strong>Laravel 13</strong> es la versión actual. Datos comprobados en la documentación oficial:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha de salida</td>
+<td>17 de marzo de 2026</td>
+</tr>
+<tr>
+<td>PHP que necesita</td>
+<td>8.3 como mínimo</td>
+</tr>
+<tr>
+<td>Correcciones de errores</td>
+<td>hasta el tercer trimestre de 2027</td>
+</tr>
+<tr>
+<td>Correcciones de seguridad</td>
+<td>hasta el 17 de marzo de 2028</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sale una versión grande por año. La 13 rompe muy poco respecto a la 12.</p>
+<p><strong>Un agente</strong> (aquí, Claude Code) es un programa de IA que trabaja en tu terminal: lee tus archivos, escribe
+código y ejecuta órdenes. Tú le pides en español y apruebas lo que hace.</p>
+<p><strong>Laravel Boost</strong> es un paquete oficial que conecta al agente con tu proyecto. Es un <strong>servidor MCP</strong>: un
+programa pequeño al que el agente le hace preguntas. Con Boost el agente puede:</p>
+<ul>
+<li>ver la estructura de tu base de datos y consultarla;</li>
+<li>leer el último error y los registros de la aplicación;</li>
+<li>buscar en la documentación de la <strong>versión exacta</strong> de cada paquete que tienes instalado.</li>
+</ul>
+<p>Sin Boost, el agente responde de memoria y a veces usa código de versiones viejas. Con Boost, consulta.</p>
+<h2>Qué necesitas instalar</h2>
+<ol>
+<li><strong>PHP</strong> 8.3 o más nuevo y <strong>Composer</strong> (el instalador de paquetes de PHP).</li>
+<li><strong>El instalador de Laravel</strong> (la orden <code>laravel</code>).</li>
+<li><strong>Node y npm</strong>, para compilar los estilos y el JavaScript.</li>
+<li><strong>Claude Code</strong>. Su instalación está en <a target="_blank" rel="noopener" href="https://code.claude.com/docs">su documentación</a>.</li>
+</ol>
+<p>Si no tienes PHP ni Composer, la documentación de Laravel da una orden que instala los dos.</p>
+<p>En Windows (PowerShell como administrador):</p>
+<pre><code>Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
+</code></pre>
+<p>En macOS:</p>
+<pre><code>/bin/bash -c &quot;$(curl -fsSL https://php.new/install/mac/8.5)&quot;
+</code></pre>
+<p>En Linux:</p>
+<pre><code>/bin/bash -c &quot;$(curl -fsSL https://php.new/install/linux/8.5)&quot;
+</code></pre>
+<p>Después, el instalador de Laravel. En Windows (PowerShell):</p>
+<pre><code>powershell -ExecutionPolicy Bypass -c &quot;irm https://laravel.com/install.ps1 | iex&quot;
+</code></pre>
+<p>En macOS y Linux:</p>
+<pre><code>curl -fsSL https://laravel.com/install.sh | sh
+</code></pre>
+<p>Cierra la terminal y abre otra. Comprueba:</p>
+<pre><code>php -v
+composer -V
+laravel --version
+npm -v
+</code></pre>
+<blockquote>
+<p>Otra opción en Windows y macOS es <strong>Laravel Herd</strong>: un instalador con ventanas que trae PHP, Composer y la orden <code>laravel</code>. Está en <a target="_blank" rel="noopener" href="https://herd.laravel.com">herd.laravel.com</a>.</p>
+<p>Si ya tienes un PHP viejo (por ejemplo, el de XAMPP), <code>php -v</code> puede mostrar ese. Laravel 13 no funciona con PHP 8.2 o anterior. Estas órdenes cambian con el tiempo: si alguna falla, compruébala en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/installation">la página de instalación</a>.</p>
+</blockquote>
+<h2>Ejemplo mínimo</h2>
+<p>Crea el proyecto. El instalador hace preguntas: elige <strong>PHP</strong> como lenguaje y, por ahora, <strong>sin kit de inicio</strong>
+(los kits se ven en la lección 6). Si las opciones que ves son distintas, compruébalas en la documentación.</p>
+<pre><code>laravel new tareas
+cd tareas
+npm install &amp;&amp; npm run build
+composer run dev
+</code></pre>
+<p><code>composer run dev</code> arranca tres cosas a la vez: el servidor web, el trabajador de colas y Vite (el que compila
+estilos y JavaScript). Abre <code>http://localhost:8000</code>. Para detenerlo: Ctrl + C.</p>
+<p>Laravel ya creó una base de datos <strong>SQLite</strong> en <code>database/database.sqlite</code>. Es un solo archivo: no hay que
+instalar ningún servidor de base de datos para aprender.</p>
+<h3>Las carpetas</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Carpeta o archivo</th>
+<th>Qué hay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>routes/web.php</code></td>
+<td>Las direcciones de tu aplicación (lección 2)</td>
+</tr>
+<tr>
+<td><code>app/Http/Controllers/</code></td>
+<td>Los controladores: el código que responde a cada dirección</td>
+</tr>
+<tr>
+<td><code>app/Models/</code></td>
+<td>Los modelos: una clase por tabla (lección 4)</td>
+</tr>
+<tr>
+<td><code>resources/views/</code></td>
+<td>Las páginas (lección 3)</td>
+</tr>
+<tr>
+<td><code>database/migrations/</code></td>
+<td>Los cambios a las tablas, uno por archivo (lección 4)</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Las pruebas (lección 7)</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td>La configuración</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>Los datos propios de este equipo: claves, base de datos. <strong>Nunca se sube al repositorio</strong></td>
+</tr>
+<tr>
+<td><code>public/</code></td>
+<td>Lo único que el servidor web muestra directamente</td>
+</tr>
+<tr>
+<td><code>storage/</code></td>
+<td>Archivos que genera la aplicación. Los errores quedan en <code>storage/logs/laravel.log</code></td>
+</tr>
+<tr>
+<td><code>vendor/</code></td>
+<td>Los paquetes instalados. No se toca</td>
+</tr>
+<tr>
+<td><code>bootstrap/app.php</code></td>
+<td>El arranque de la aplicación</td>
+</tr>
+<tr>
+<td><code>artisan</code></td>
+<td>La herramienta de órdenes de Laravel</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Artisan</strong> es la orden que más vas a usar. Prueba:</p>
+<pre><code>php artisan --version
+php artisan list
+php artisan route:list
+</code></pre>
+<h3>Conectar el agente: Laravel Boost</h3>
+<p>Dentro de la carpeta del proyecto:</p>
+<pre><code>composer require laravel/boost --dev
+php artisan boost:install
+</code></pre>
+<p>El instalador pregunta qué agente usas. Elige Claude Code. Crea, entre otros, un <code>CLAUDE.md</code> con las reglas
+de Laravel para el agente y un <code>.mcp.json</code> con la conexión. Si Claude Code no ve el servidor, la documentación
+indica esta orden:</p>
+<pre><code>claude mcp add -s local -t stdio laravel-boost php artisan boost:mcp
+</code></pre>
+<p>Para actualizar las reglas más adelante: <code>php artisan boost:update</code>.</p>
+<p>Guarda este punto de partida:</p>
+<pre><code>git add -A
+git commit -m &quot;Proyecto nuevo con Laravel Boost&quot;
+</code></pre>
+<h2>Pídeselo al agente</h2>
+<p>Abre Claude Code en la carpeta del proyecto (orden <code>claude</code>) y pide algo que solo se pueda responder mirando
+tu proyecto:</p>
+<pre><code>Usa las herramientas de Laravel Boost. Dime qué versión de PHP y de Laravel usa este proyecto,
+qué base de datos tiene configurada y qué tablas existen. No cambies ningún archivo.
+</code></pre>
+<p>Segundo pedido, para conocer el proyecto:</p>
+<pre><code>Explícame en diez líneas qué pasa desde que escribo http://localhost:8000 en el navegador
+hasta que veo la página de bienvenida. Nombra cada archivo que participa.
+</code></pre>
+<blockquote>
+<p>Para un proyecto que todavía no existe, la documentación de Laravel propone este pedido: «I'm building a new Laravel application. Fetch and follow the instructions from https://laravel.com/for/agents». Aquí lo hiciste a mano para entender cada paso.</p>
+</blockquote>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿La versión que dijo coincide con <code>php artisan --version</code>?</li>
+<li>¿Usó las herramientas de Boost o respondió de memoria? Claude Code muestra cada herramienta que usa.</li>
+<li>¿Las tablas que nombró existen? Compáralas con los archivos de <code>database/migrations/</code>.</li>
+<li>¿Cambió algún archivo? <code>git status</code> debe decir que no hay cambios.</li>
+<li>Abre cada archivo que nombró en la explicación. ¿Existe? ¿Hace lo que dijo?</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li><code>http://localhost:8000</code> muestra la página de bienvenida.</li>
+<li><code>php artisan --version</code> dice Laravel 13.</li>
+<li>El agente respondió con datos reales de tu proyecto.</li>
+<li>Puedes decir, sin mirar, para qué sirven <code>routes/</code>, <code>app/Models/</code>, <code>resources/views/</code>, <code>database/migrations/</code> y <code>.env</code>.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿Qué versión mínima de PHP pide Laravel 13?</li>
+<li>¿Qué tres cosas arranca <code>composer run dev</code>?</li>
+<li>¿Qué archivo nunca se sube al repositorio y por qué?</li>
+<li>¿Qué le da Laravel Boost al agente que no tiene de memoria?</li>
+<li>¿Dónde quedan escritos los errores de la aplicación?</li>
+</ol>
+<p>Siguiente: <a href="#leccion2">2. Rutas y controladores</a></p>
+</section>
+<section id="leccion2">
+<h1>2. Rutas y controladores</h1>
+<p><strong>Tiempo:</strong> 4 horas (45 minutos de lectura, 3 horas 15 minutos de práctica).
+<strong>Al terminar tendrás:</strong> las direcciones de la aplicación de tareas y el controlador que las atiende.</p>
+<h2>Qué es</h2>
+<p>Una <strong>ruta</strong> une una dirección con el código que la responde. «Cuando alguien pida <code>/tasks</code>, ejecuta esto».
+Las rutas de las páginas están en <code>routes/web.php</code>.</p>
+<p>Cada ruta tiene un <strong>verbo</strong>. Los navegadores usan sobre todo dos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Verbo</th>
+<th>Para qué</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>Pedir una página. No cambia nada</td>
+<td>Ver la lista de tareas</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>Enviar un formulario que crea algo</td>
+<td>Guardar una tarea</td>
+</tr>
+<tr>
+<td><code>PUT</code> o <code>PATCH</code></td>
+<td>Cambiar algo que existe</td>
+<td>Marcar una tarea como hecha</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Borrar</td>
+<td>Borrar una tarea</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un <strong>controlador</strong> es una clase que agrupa las respuestas de un mismo tema. En lugar de escribir todo dentro
+de <code>routes/web.php</code>, cada ruta llama a un método del controlador. Los controladores viven en
+<code>app/Http/Controllers/</code>.</p>
+<blockquote>
+<p>En este curso los nombres del código van en inglés (<code>Task</code>, <code>tasks</code>). Laravel deduce nombres solo: del modelo <code>Task</code> saca la tabla <code>tasks</code>. Esas reglas están pensadas para el inglés.</p>
+</blockquote>
+<h2>Ejemplo mínimo</h2>
+<p>Escribe esto a mano en <code>routes/web.php</code>, debajo de lo que ya hay:</p>
+<pre><code class="language-php">use Illuminate\Support\Facades\Route;
+
+Route::get('/hola', function () {
+    return 'Hola desde Laravel';
+});
+
+Route::get('/saludo/{nombre}', function (string $nombre) {
+    return &quot;Hola, {$nombre}&quot;;
+});
+</code></pre>
+<p>Abre <code>http://localhost:8000/hola</code> y <code>http://localhost:8000/saludo/Ana</code>. Lo que va entre llaves es un
+<strong>parámetro</strong>: llega a la función como argumento.</p>
+<p>Ahora un controlador. Créalo con artisan:</p>
+<pre><code>php artisan make:controller TaskController
+</code></pre>
+<p>Abre <code>app/Http/Controllers/TaskController.php</code> y agrega un método:</p>
+<pre><code class="language-php">public function index()
+{
+    return 'Aquí irá la lista de tareas';
+}
+</code></pre>
+<p>Y la ruta que lo llama:</p>
+<pre><code class="language-php">use App\Http\Controllers\TaskController;
+
+Route::get('/tasks', [TaskController::class, 'index']);
+</code></pre>
+<p>Mira todas las rutas de tu aplicación:</p>
+<pre><code>php artisan route:list
+</code></pre>
+<h3>Rutas de recurso</h3>
+<p>Casi todo lo que se guarda necesita las mismas siete acciones. Laravel las crea con una línea:</p>
+<pre><code class="language-php">Route::resource('tasks', TaskController::class);
+</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Verbo</th>
+<th>Dirección</th>
+<th>Método</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/tasks</code></td>
+<td><code>index</code></td>
+<td>Lista</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/tasks/create</code></td>
+<td><code>create</code></td>
+<td>Formulario para crear</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/tasks</code></td>
+<td><code>store</code></td>
+<td>Guardar</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/tasks/{task}</code></td>
+<td><code>show</code></td>
+<td>Ver una</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/tasks/{task}/edit</code></td>
+<td><code>edit</code></td>
+<td>Formulario para cambiar</td>
+</tr>
+<tr>
+<td>PUT o PATCH</td>
+<td><code>/tasks/{task}</code></td>
+<td><code>update</code></td>
+<td>Cambiar</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/tasks/{task}</code></td>
+<td><code>destroy</code></td>
+<td>Borrar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada ruta recibe además un <strong>nombre</strong>: <code>tasks.index</code>, <code>tasks.store</code>… En las páginas se escribe
+<code>route('tasks.index')</code> en lugar de la dirección. Si un día cambias la dirección, los enlaces siguen funcionando.</p>
+<p>Con <code>-&gt;only([...])</code> te quedas solo con las que usas. El código completo está en
+<a href="#ejercicios">ejercicios/routes/web.php</a> y
+<a href="#ejercicios">ejercicios/app/Http/Controllers/TaskController.php</a>.</p>
+<h3>Novedad de Laravel 13: atributos</h3>
+<p>Un <strong>atributo</strong> de PHP es una etiqueta que se escribe encima de una clase o de un método, entre <code>#[</code> y <code>]</code>.
+Laravel 13 permite declarar con atributos cosas que antes iban en otro lugar. Por ejemplo, exigir inicio de
+sesión en todo un controlador:</p>
+<pre><code class="language-php">use Illuminate\Routing\Attributes\Controllers\Middleware;
+
+#[Middleware('auth')]
+class TaskController extends Controller
+{
+    // ...
+}
+</code></pre>
+<p>Lo usarás en la lección 6.</p>
+<h2>Pídeselo al agente</h2>
+<p>Antes haz un commit, para poder comparar.</p>
+<pre><code>Convierte TaskController en un controlador de recurso para tareas. Usa solo las acciones
+index, create, store, update y destroy. Todavía no hay modelo ni base de datos: que cada
+método devuelva un texto corto que diga qué hará. Registra las rutas con Route::resource
+y only(). Quita la ruta /tasks que escribí a mano. Busca en la documentación de Laravel 13
+con Boost antes de escribir. Al terminar ejecuta php artisan route:list y muéstrame el resultado.
+</code></pre>
+<p>Fíjate en la forma del pedido: <strong>qué</strong> quieres, <strong>qué no</strong> quieres todavía, <strong>cómo comprobarlo</strong>.</p>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li><code>git diff</code>: ¿cambió solo <code>routes/web.php</code> y <code>TaskController.php</code>? Si tocó otro archivo, pregúntale por qué.</li>
+<li><code>php artisan route:list</code>: ¿aparecen exactamente cinco rutas <code>tasks.*</code>? ¿Ninguna repetida?</li>
+<li>¿Cada ruta apunta a un método que existe en el controlador?</li>
+<li>¿Inventó algo que no pediste (un modelo, una vista, un paquete)?</li>
+<li>Abre <code>/tasks</code> y <code>/tasks/create</code> en el navegador. ¿Responden?</li>
+<li>Las de <code>POST</code>, <code>PATCH</code> y <code>DELETE</code> no se pueden abrir escribiendo la dirección. Se prueban con formularios (lección 3) o con pruebas (lección 7).</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li><code>php artisan route:list</code> muestra tus rutas y sabes leer cada columna.</li>
+<li>Puedes explicar la diferencia entre <code>GET</code> y <code>POST</code> con un ejemplo.</li>
+<li>Sabes qué método del controlador atiende <code>POST /tasks</code>.</li>
+<li>Hiciste commit del resultado.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿En qué archivo están las rutas de las páginas?</li>
+<li>¿Qué siete métodos tiene un controlador de recurso?</li>
+<li>¿Para qué sirve el nombre de una ruta?</li>
+<li>¿Con qué orden se crea un controlador?</li>
+<li>¿Qué verbo se usa para borrar?</li>
+</ol>
+<p>Siguiente: <a href="#leccion3">3. Vistas: Blade o Inertia</a></p>
+</section>
+<section id="leccion3">
+<h1>3. Vistas: Blade o Inertia con React</h1>
+<p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
+<strong>Al terminar tendrás:</strong> la lista y el formulario de tareas, y un criterio para elegir cómo hacer las páginas.</p>
+<h2>Qué es</h2>
+<p>Una <strong>vista</strong> es la página que ve la persona. Laravel ofrece tres caminos.</p>
+<p><strong>Blade</strong> es el sistema de plantillas de Laravel. Es HTML con algunas marcas que empiezan con <code>@</code> y datos
+entre <code>{{ }}</code>. El servidor arma la página completa y la envía. No hace falta saber JavaScript.</p>
+<p><strong>Livewire</strong> agrega a Blade partes que cambian sin recargar la página. Se sigue escribiendo PHP.</p>
+<p><strong>Inertia</strong> une Laravel con <strong>React</strong> (o Vue o Svelte). Las rutas y los controladores siguen en Laravel, pero
+cada página es un componente de React. El controlador, en lugar de devolver una vista de Blade, devuelve una
+página de Inertia con sus datos.</p>
+<h3>Cuándo cada uno</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Conviene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estás aprendiendo Laravel</td>
+<td>Blade</td>
+</tr>
+<tr>
+<td>Páginas de contenido, formularios y listados</td>
+<td>Blade</td>
+</tr>
+<tr>
+<td>Sistema de gestión con algo de interacción, y el equipo sabe PHP</td>
+<td>Blade con Livewire</td>
+</tr>
+<tr>
+<td>Pantallas muy interactivas: arrastrar, gráficos, edición en vivo</td>
+<td>Inertia con React</td>
+</tr>
+<tr>
+<td>El equipo ya sabe React, o quieres usar sus bibliotecas de componentes</td>
+<td>Inertia con React</td>
+</tr>
+<tr>
+<td>Habrá además una aplicación de celular que usa los mismos datos</td>
+<td>Laravel como API (no se ve en este curso)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regla práctica: <strong>empieza con Blade</strong>. Lo que aprendes de rutas, controladores, modelos y validación es igual
+en los tres caminos. Cambiar después es cambiar solo la capa de las páginas.</p>
+<p>En este curso las lecciones 3 a 5 usan Blade. En la lección 6 verás un kit de inicio, y ahí eliges
+Livewire o React.</p>
+<h2>Ejemplo mínimo</h2>
+<p>Las vistas de Blade están en <code>resources/views/</code> y terminan en <code>.blade.php</code>.</p>
+<p>Crea <code>resources/views/tasks/index.blade.php</code>:</p>
+<pre><code class="language-blade">&lt;h1&gt;Mis tareas&lt;/h1&gt;
+
+&lt;ul&gt;
+    @forelse ($tasks as $task)
+        &lt;li&gt;{{ $task }}&lt;/li&gt;
+    @empty
+        &lt;li&gt;No hay tareas todavía.&lt;/li&gt;
+    @endforelse
+&lt;/ul&gt;
+</code></pre>
+<p>Y en el controlador, el método <code>index</code> la devuelve con datos:</p>
+<pre><code class="language-php">public function index()
+{
+    return view('tasks.index', [
+        'tasks' =&gt; ['Comprar pan', 'Leer la lección 3'],
+    ]);
+}
+</code></pre>
+<p><code>view('tasks.index')</code> busca el archivo <code>resources/views/tasks/index.blade.php</code>. El punto es una carpeta.</p>
+<p>Lo que hay que saber de Blade:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Marca</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{ $dato }}</code></td>
+<td>Muestra un dato. Lo <strong>escapa</strong>: si alguien escribió HTML, se ve como texto y no se ejecuta</td>
+</tr>
+<tr>
+<td><code>@if</code> … <code>@else</code> … <code>@endif</code></td>
+<td>Condición</td>
+</tr>
+<tr>
+<td><code>@foreach</code> … <code>@endforeach</code></td>
+<td>Repetir</td>
+</tr>
+<tr>
+<td><code>@forelse</code> … <code>@empty</code> … <code>@endforelse</code></td>
+<td>Repetir, con un texto para cuando no hay nada</td>
+</tr>
+<tr>
+<td><code>@extends('layouts.app')</code></td>
+<td>Esta vista usa una plantilla base</td>
+</tr>
+<tr>
+<td><code>@section('content')</code> … <code>@endsection</code></td>
+<td>Llena un hueco de la plantilla base</td>
+</tr>
+<tr>
+<td><code>@yield('content')</code></td>
+<td>En la plantilla base: aquí va el hueco</td>
+</tr>
+<tr>
+<td><code>@csrf</code></td>
+<td>Campo oculto de seguridad. <strong>Todo formulario que no sea GET lo necesita</strong></td>
+</tr>
+<tr>
+<td><code>@method('PATCH')</code></td>
+<td>Un formulario HTML solo sabe GET y POST. Esto indica el verbo real</td>
+</tr>
+<tr>
+<td><code>@error('title')</code> … <code>@enderror</code></td>
+<td>Muestra el error de validación de un campo (lección 5)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El código completo está en <a href="#ejercicios">ejercicios</a>: la plantilla base
+<code>layouts/app.blade.php</code>, la lista <code>tasks/index.blade.php</code> y el formulario <code>tasks/create.blade.php</code>.</p>
+<h3>Lo mismo con Inertia y React</h3>
+<p>Para comparar, así devuelve un controlador una página de Inertia:</p>
+<pre><code class="language-php">use Inertia\Inertia;
+
+public function index()
+{
+    return Inertia::render('tasks/index', [
+        'tasks' =&gt; ['Comprar pan', 'Leer la lección 3'],
+    ]);
+}
+</code></pre>
+<p>Y la página es un componente en <code>resources/js/pages/tasks/index.tsx</code>:</p>
+<pre><code class="language-tsx">export default function Index({ tasks }: { tasks: string[] }) {
+    return (
+        &lt;ul&gt;
+            {tasks.map((task) =&gt; (
+                &lt;li key={task}&gt;{task}&lt;/li&gt;
+            ))}
+        &lt;/ul&gt;
+    );
+}
+</code></pre>
+<p>La ruta y el controlador casi no cambian. Cambia quién arma la página: el servidor con Blade, o el navegador
+con React. Inertia no viene en un proyecto sin kit de inicio: lo trae el kit de React (lección 6).</p>
+<h2>Pídeselo al agente</h2>
+<pre><code>Crea con Blade la plantilla base resources/views/layouts/app.blade.php y la vista
+resources/views/tasks/create.blade.php con un formulario para una tarea: título (texto),
+notas (área de texto) y fecha límite (fecha). El formulario envía por POST a la ruta
+tasks.store. Usa route() para todas las direcciones, nunca direcciones escritas a mano.
+Sin estilos ni paquetes nuevos. Haz que TaskController@create devuelva esa vista.
+No toques el método store todavía.
+</code></pre>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿El formulario tiene <code>@csrf</code>? Sin eso, al enviarlo Laravel responde con el error 419.</li>
+<li>¿Los datos se muestran con <code>{{ }}</code>? Desconfía de <code>{!! !!}</code>: muestra sin escapar y solo sirve para HTML que escribiste tú.</li>
+<li>¿Las direcciones usan <code>route('tasks.store')</code> y no <code>/tasks</code> escrito a mano?</li>
+<li>¿Cada campo tiene su <code>&lt;label&gt;</code> y un <code>name</code>? El <code>name</code> es la clave con la que llega el dato al controlador.</li>
+<li>¿Instaló algo? Mira <code>git diff composer.json package.json</code>. No debía.</li>
+<li>Abre <code>/tasks/create</code>. ¿Se ve el formulario? Envíalo: debe llegar al método <code>store</code> y mostrar su texto.</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li><code>/tasks</code> muestra la lista usando la plantilla base.</li>
+<li><code>/tasks/create</code> muestra el formulario y al enviarlo no da error 419.</li>
+<li>Puedes explicar, con un ejemplo de cada uno, cuándo elegirías Blade y cuándo Inertia con React.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿En qué carpeta están las vistas de Blade?</li>
+<li>¿Qué diferencia hay entre <code>{{ }}</code> y <code>{!! !!}</code>?</li>
+<li>¿Qué hace <code>@csrf</code> y qué pasa si falta?</li>
+<li>¿Qué archivo busca <code>view('tasks.create')</code>?</li>
+<li>Con Inertia, ¿qué sigue igual y qué cambia?</li>
+</ol>
+<p>Siguiente: <a href="#leccion4">4. Eloquent y migraciones</a></p>
+</section>
+<section id="leccion4">
+<h1>4. Eloquent y migraciones</h1>
+<p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
+<strong>Al terminar tendrás:</strong> la tabla de tareas, su modelo y la aplicación guardando datos de verdad.</p>
+<h2>Qué es</h2>
+<p>Una <strong>migración</strong> es un archivo que describe un cambio en la base de datos: crear una tabla, agregar una
+columna. Las migraciones se guardan en <code>database/migrations/</code> y se aplican en orden. Así la estructura de la
+base de datos queda escrita en el repositorio, igual que el código. Otra persona ejecuta una orden y tiene
+las mismas tablas.</p>
+<p><strong>Eloquent</strong> es la forma en que Laravel habla con la base de datos. Cada tabla tiene un <strong>modelo</strong>: una clase
+en <code>app/Models/</code>. Una fila de la tabla es un objeto de esa clase.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Modelo</th>
+<th>Una fila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tasks</code></td>
+<td><code>Task</code></td>
+<td><code>$task</code></td>
+</tr>
+<tr>
+<td><code>users</code></td>
+<td><code>User</code></td>
+<td><code>$user</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Laravel deduce el nombre de la tabla: el modelo en singular, la tabla en plural y en minúsculas.</p>
+<h2>Ejemplo mínimo</h2>
+<p>Crea el modelo con su migración y su fábrica (la fábrica se usa en las pruebas):</p>
+<pre><code>php artisan make:model Task -mf
+</code></pre>
+<p>Abre la migración nueva en <code>database/migrations/</code> y define las columnas:</p>
+<pre><code class="language-php">Schema::create('tasks', function (Blueprint $table) {
+    $table-&gt;id();
+    $table-&gt;string('title');
+    $table-&gt;text('notes')-&gt;nullable();
+    $table-&gt;date('due_on')-&gt;nullable();
+    $table-&gt;boolean('done')-&gt;default(false);
+    $table-&gt;timestamps();
+});
+</code></pre>
+<p><code>nullable()</code> permite dejar la columna vacía. <code>timestamps()</code> crea <code>created_at</code> y <code>updated_at</code>, que Laravel
+llena solo.</p>
+<p>Aplícala:</p>
+<pre><code>php artisan migrate
+</code></pre>
+<p>Ahora el modelo, en <code>app/Models/Task.php</code>:</p>
+<pre><code class="language-php">use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+
+#[Fillable(['title', 'notes', 'due_on', 'done'])]
+class Task extends Model
+{
+    protected function casts(): array
+    {
+        return [
+            'done' =&gt; 'boolean',
+            'due_on' =&gt; 'date',
+        ];
+    }
+}
+</code></pre>
+<p><code>#[Fillable]</code> es la lista de campos que se pueden llenar de una vez con <code>Task::create([...])</code>. Es una
+protección: si un formulario trae un campo que no está en la lista, se ignora. En Laravel 13 se escribe como
+atributo. En código más antiguo lo verás como <code>protected $fillable = [...]</code>: hace lo mismo.</p>
+<h3>Probar con tinker</h3>
+<p><code>tinker</code> es una consola para hablar con tu aplicación:</p>
+<pre><code>php artisan tinker
+</code></pre>
+<p>Escribe una línea por vez:</p>
+<pre><code class="language-php">use App\Models\Task;
+
+Task::create(['title' =&gt; 'Comprar pan']);     // crear
+Task::all();                                   // todas
+Task::where('done', false)-&gt;get();             // las pendientes
+$task = Task::find(1);                         // buscar por id
+$task-&gt;update(['done' =&gt; true]);               // cambiar
+Task::latest()-&gt;first();                       // la más nueva
+$task-&gt;delete();                               // borrar
+</code></pre>
+<h3>Órdenes de migración</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan migrate</code></td>
+<td>Aplica las migraciones pendientes</td>
+</tr>
+<tr>
+<td><code>php artisan migrate:status</code></td>
+<td>Muestra cuáles se aplicaron</td>
+</tr>
+<tr>
+<td><code>php artisan migrate:rollback</code></td>
+<td>Deshace el último grupo</td>
+</tr>
+<tr>
+<td><code>php artisan migrate:fresh</code></td>
+<td><strong>Borra todas las tablas</strong> y las crea de nuevo. Solo en tu equipo</td>
+</tr>
+<tr>
+<td><code>php artisan make:migration add_priority_to_tasks_table</code></td>
+<td>Crea una migración nueva</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regla: una migración que ya se subió al repositorio <strong>no se edita</strong>. Para cambiar la tabla se crea otra migración.</p>
+<h3>En el controlador</h3>
+<pre><code class="language-php">public function index()
+{
+    return view('tasks.index', ['tasks' =&gt; Task::latest()-&gt;get()]);
+}
+
+public function update(Task $task)
+{
+    $task-&gt;update(['done' =&gt; ! $task-&gt;done]);
+
+    return redirect()-&gt;route('tasks.index');
+}
+</code></pre>
+<p>En <code>update</code>, el parámetro <code>Task $task</code> hace que Laravel busque la tarea con el id de la dirección. Si no
+existe, responde 404 solo.</p>
+<p>El código completo está en <a href="#ejercicios">ejercicios/app/Models/Task.php</a> y en la migración
+de <a href="#ejercicios">ejercicios</a>.</p>
+<h2>Pídeselo al agente</h2>
+<pre><code>Conecta TaskController con el modelo Task. index muestra las tareas, la más nueva primero.
+store guarda una tarea con los datos del formulario (la validación la haremos después: por
+ahora valida solo que el título no venga vacío). update cambia done al valor contrario.
+destroy borra. Después de guardar, cambiar o borrar, redirige a tasks.index. Actualiza
+tasks/index.blade.php para mostrar el título y dos botones: marcar hecha y borrar.
+Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones nuevas.
+</code></pre>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿Usó <code>Task::create()</code> con datos validados, o le pasó <code>$request-&gt;all()</code> sin más? Lo segundo es un riesgo.</li>
+<li>¿Los campos que guarda están todos en <code>#[Fillable]</code>? Si falta uno, se ignora sin avisar.</li>
+<li>¿Creó o editó alguna migración? No debía. Mira <code>git status</code>.</li>
+<li>¿Los botones de marcar y borrar son formularios con <code>@csrf</code> y <code>@method</code>? Un enlace común no puede borrar.</li>
+<li>¿Hace una consulta dentro de un <code>@foreach</code>? Eso multiplica las consultas. Se ve con más de una tabla.</li>
+<li>Pruébalo: crea tres tareas, marca una, borra otra. Míralas también con <code>tinker</code>.</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Las tareas que creas en el navegador siguen ahí después de reiniciar el servidor.</li>
+<li>Agregaste una columna con una migración nueva, sin editar la primera.</li>
+<li>Sabes crear, buscar, cambiar y borrar desde <code>tinker</code>.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿Para qué sirve una migración y por qué no se edita una ya compartida?</li>
+<li>¿Qué tabla usa el modelo <code>Task</code>?</li>
+<li>¿Qué protege <code>#[Fillable]</code>?</li>
+<li>Escribe de memoria cómo traer las tareas pendientes.</li>
+<li>¿Qué orden borra todas las tablas y cuándo no hay que usarla?</li>
+</ol>
+<p>Siguiente: <a href="#leccion5">5. Validación</a></p>
+</section>
+<section id="leccion5">
+<h1>5. Validación y Form Requests</h1>
+<p><strong>Tiempo:</strong> 3 horas (30 minutos de lectura, 2 horas 30 minutos de práctica).
+<strong>Al terminar tendrás:</strong> un formulario que rechaza datos malos y le explica a la persona qué corregir.</p>
+<h2>Qué es</h2>
+<p><strong>Validar</strong> es comprobar los datos antes de usarlos. Todo lo que llega del navegador puede venir vacío, mal
+escrito o hecho con mala intención. La validación del navegador (<code>required</code> en el HTML) ayuda a la persona,
+pero no protege: se salta fácilmente. La validación que cuenta es la del servidor.</p>
+<p>Laravel lo resuelve con <strong>reglas</strong>: una lista de condiciones por campo. Si alguna falla, Laravel vuelve al
+formulario, conserva lo que la persona escribió y deja los errores listos para mostrar.</p>
+<p>Un <strong>Form Request</strong> es una clase que guarda las reglas de un formulario. Saca la validación del controlador y
+la deja en un lugar con nombre.</p>
+<h2>Ejemplo mínimo</h2>
+<p>La forma corta, dentro del controlador:</p>
+<pre><code class="language-php">use Illuminate\Http\Request;
+
+public function store(Request $request)
+{
+    $datos = $request-&gt;validate([
+        'title' =&gt; ['required', 'string', 'max:120'],
+        'notes' =&gt; ['nullable', 'string', 'max:2000'],
+        'due_on' =&gt; ['nullable', 'date', 'after_or_equal:today'],
+    ]);
+
+    Task::create($datos);
+
+    return redirect()-&gt;route('tasks.index');
+}
+</code></pre>
+<p><code>validate()</code> devuelve <strong>solo los campos validados</strong>. Eso es lo que se guarda. Nunca <code>$request-&gt;all()</code>.</p>
+<p>Reglas que más se usan:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Qué pide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td>Que venga y no esté vacío</td>
+</tr>
+<tr>
+<td><code>nullable</code></td>
+<td>Puede venir vacío</td>
+</tr>
+<tr>
+<td><code>string</code>, <code>integer</code>, <code>boolean</code>, <code>date</code></td>
+<td>El tipo</td>
+</tr>
+<tr>
+<td><code>max:120</code>, <code>min:3</code></td>
+<td>Largo de un texto o tamaño de un número</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>Formato de correo</td>
+</tr>
+<tr>
+<td><code>unique:users,email</code></td>
+<td>Que no exista ya en esa tabla y columna</td>
+</tr>
+<tr>
+<td><code>exists:users,id</code></td>
+<td>Que sí exista</td>
+</tr>
+<tr>
+<td><code>in:baja,media,alta</code></td>
+<td>Uno de esos valores</td>
+</tr>
+<tr>
+<td><code>confirmed</code></td>
+<td>Que coincida con el campo <code>…_confirmation</code></td>
+</tr>
+<tr>
+<td><code>after_or_equal:today</code></td>
+<td>Fecha de hoy en adelante</td>
+</tr>
+</tbody>
+</table></div>
+<p>En la vista, el error de cada campo:</p>
+<pre><code class="language-blade">&lt;input name=&quot;title&quot; type=&quot;text&quot; value=&quot;{{ old('title') }}&quot;&gt;
+@error('title')
+    &lt;p role=&quot;alert&quot;&gt;{{ $message }}&lt;/p&gt;
+@enderror
+</code></pre>
+<p><code>old('title')</code> devuelve lo que la persona había escrito.</p>
+<h3>Con un Form Request</h3>
+<pre><code>php artisan make:request StoreTaskRequest
+</code></pre>
+<p>Crea <code>app/Http/Requests/StoreTaskRequest.php</code> con dos métodos:</p>
+<pre><code class="language-php">public function authorize(): bool
+{
+    return true;
+}
+
+public function rules(): array
+{
+    return [
+        'title' =&gt; ['required', 'string', 'max:120'],
+        'notes' =&gt; ['nullable', 'string', 'max:2000'],
+        'due_on' =&gt; ['nullable', 'date', 'after_or_equal:today'],
+    ];
+}
+</code></pre>
+<p><code>authorize</code> responde si esta persona puede enviar este formulario. Si devuelve <code>false</code>, Laravel responde 403.</p>
+<p>En el controlador basta con pedir esa clase como parámetro. Cuando el método empieza, los datos ya son válidos:</p>
+<pre><code class="language-php">public function store(StoreTaskRequest $request)
+{
+    Task::create($request-&gt;validated());
+
+    return redirect()-&gt;route('tasks.index')-&gt;with('status', 'Tarea guardada.');
+}
+</code></pre>
+<p>Los mensajes propios van en un método <code>messages()</code>. Está en
+<a href="#ejercicios">ejercicios/app/Http/Requests/StoreTaskRequest.php</a>.</p>
+<blockquote>
+<p>Los mensajes de Laravel vienen en inglés. Para tenerlos en español hay que agregar los archivos de idioma y cambiar el idioma de la aplicación. Pídeselo al agente y dile que busque el procedimiento en la documentación de «Localization» de tu versión.</p>
+<p>Laravel 13 agrega atributos para los Form Requests, como <code>#[StopOnFirstFailure]</code>, que detiene la validación en el primer error. Están en la página de validación de la documentación.</p>
+</blockquote>
+<h2>Pídeselo al agente</h2>
+<pre><code>Pasa la validación de TaskController@store a un Form Request llamado StoreTaskRequest.
+Reglas: title obligatorio, texto, máximo 120; notes opcional, texto, máximo 2000;
+due_on opcional, fecha, de hoy en adelante. Agrega mensajes en español para title.required
+y due_on.after_or_equal. En tasks/create.blade.php muestra el error de cada campo con @error
+y conserva lo escrito con old(). El controlador debe guardar solo $request-&gt;validated().
+Busca en la documentación de validación de Laravel 13 con Boost antes de escribir.
+</code></pre>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>¿El controlador guarda <code>$request-&gt;validated()</code>? Si ves <code>$request-&gt;all()</code> o <code>$request-&gt;input()</code> sueltos, pide que lo corrija.</li>
+<li>¿Cada campo del formulario tiene reglas? Un campo sin reglas no aparece en <code>validated()</code> y no se guarda.</li>
+<li>¿Cada campo con reglas tiene <code>max</code>? Sin límite, alguien puede enviar un texto enorme.</li>
+<li>¿Los campos que valida están en <code>#[Fillable]</code> del modelo?</li>
+<li>¿Usó reglas que existen? Compara con la lista de «Available Validation Rules» de la documentación.</li>
+<li>Prueba a mano tres datos malos: título vacío, fecha de ayer, título de 500 letras. ¿Los tres vuelven al formulario con su mensaje y sin perder lo demás?</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Ningún dato malo llega a la base de datos (compruébalo con <code>tinker</code>).</li>
+<li>La persona ve qué campo corregir y no pierde lo que escribió.</li>
+<li>El método <code>store</code> del controlador tiene tres líneas o menos.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿Por qué no alcanza con la validación del navegador?</li>
+<li>¿Qué diferencia hay entre <code>$request-&gt;all()</code> y <code>$request-&gt;validated()</code>?</li>
+<li>¿Qué dos métodos tiene un Form Request y qué responde cada uno?</li>
+<li>¿Qué hace <code>old('title')</code>?</li>
+<li>Escribe de memoria las reglas para un correo obligatorio que no se repita en la tabla <code>users</code>.</li>
+</ol>
+<p>Siguiente: <a href="#leccion6">6. Autenticación</a></p>
+</section>
+<section id="leccion6">
+<h1>6. Autenticación con los kits de inicio</h1>
+<p><strong>Tiempo:</strong> 4 horas (1 hora de lectura, 3 horas de práctica).
+<strong>Al terminar tendrás:</strong> una aplicación con registro e inicio de sesión, donde cada persona ve solo sus tareas.</p>
+<h2>Qué es</h2>
+<p><strong>Autenticación</strong> es saber quién es la persona: registro, inicio de sesión, cierre de sesión, recuperar la
+contraseña. <strong>Autorización</strong> es otra cosa: decidir qué puede hacer esa persona.</p>
+<p>Escribir la autenticación a mano es largo y es fácil dejar un agujero. Laravel ofrece <strong>kits de inicio</strong>:
+proyectos nuevos que ya traen todo eso hecho, con sus páginas.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Kit</th>
+<th>Páginas hechas con</th>
+<th>Para quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Livewire</td>
+<td>Blade, Livewire 4 y Flux UI</td>
+<td>Quien quiere seguir en PHP</td>
+</tr>
+<tr>
+<td>React</td>
+<td>Inertia 3, React 19, TypeScript, Tailwind y shadcn/ui</td>
+<td>Quien quiere React</td>
+</tr>
+<tr>
+<td>Vue</td>
+<td>Inertia 3 y Vue 3</td>
+<td>Quien quiere Vue</td>
+</tr>
+<tr>
+<td>Svelte</td>
+<td>Inertia 3 y Svelte 5</td>
+<td>Quien quiere Svelte</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los cuatro usan por debajo <strong>Laravel Fortify</strong>, que da inicio de sesión, registro, recuperación de contraseña,
+verificación de correo y autenticación en dos pasos. Al crear el proyecto también se puede elegir una variante
+con <strong>WorkOS AuthKit</strong>, un servicio externo que agrega inicio de sesión con cuentas de Google o Microsoft y
+llaves de acceso.</p>
+<p>El kit se elige <strong>al crear el proyecto</strong>. No se agrega después con una orden. Por eso en esta lección creas
+un proyecto nuevo y pasas ahí lo que hiciste.</p>
+<blockquote>
+<p>Los kits cambian seguido. Las versiones de esta tabla son las de la documentación de Laravel 13 al escribir el curso. Compruébalas en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/starter-kits">la página de kits de inicio</a>.</p>
+</blockquote>
+<h2>Ejemplo mínimo</h2>
+<p>Crea el proyecto nuevo. Cuando pregunte por el kit, elige <strong>Livewire</strong> si quieres seguir con Blade, o
+<strong>React</strong> si quieres probar Inertia (repasa la tabla de la lección 3).</p>
+<pre><code>laravel new tareas2
+cd tareas2
+npm install &amp;&amp; npm run build
+composer require laravel/boost --dev
+php artisan boost:install
+composer run dev
+</code></pre>
+<p>Abre <code>http://localhost:8000</code>, regístrate y entra. Ya funciona.</p>
+<p>Recorre lo que trajo: <code>php artisan route:list</code> muestra las rutas nuevas, y la tabla <code>users</code> ya existe.</p>
+<h3>Proteger rutas</h3>
+<p>El <strong>middleware</strong> <code>auth</code> es un filtro: si la persona no inició sesión, la manda a la página de entrada.</p>
+<pre><code class="language-php">Route::resource('tasks', TaskController::class)
+    -&gt;only(['index', 'create', 'store', 'update', 'destroy'])
+    -&gt;middleware('auth');
+</code></pre>
+<p>O con el atributo de Laravel 13, encima del controlador:</p>
+<pre><code class="language-php">use Illuminate\Routing\Attributes\Controllers\Middleware;
+
+#[Middleware('auth')]
+class TaskController extends Controller
+</code></pre>
+<h3>Quién es la persona</h3>
+<pre><code class="language-php">$request-&gt;user();        // el usuario que inició sesión
+$request-&gt;user()-&gt;id;    // su id
+</code></pre>
+<h3>Cada persona, sus tareas</h3>
+<p>Hace falta saber de quién es cada tarea. Una migración nueva agrega la columna:</p>
+<pre><code class="language-php">Schema::table('tasks', function (Blueprint $table) {
+    $table-&gt;foreignId('user_id')-&gt;constrained()-&gt;cascadeOnDelete();
+});
+</code></pre>
+<p>Si la tabla ya tiene tareas guardadas, esta migración falla: esas filas no tienen dueño. En tu equipo,
+mientras aprendes, la salida simple es <code>php artisan migrate:fresh</code>, que borra todo y crea las tablas de nuevo.</p>
+<p>En el modelo <code>User</code> se declara la relación «un usuario tiene muchas tareas»:</p>
+<pre><code class="language-php">public function tasks()
+{
+    return $this-&gt;hasMany(Task::class);
+}
+</code></pre>
+<p>Y el controlador trabaja siempre <strong>a través del usuario</strong>:</p>
+<pre><code class="language-php">public function index(Request $request)
+{
+    return view('tasks.index', [
+        'tasks' =&gt; $request-&gt;user()-&gt;tasks()-&gt;latest()-&gt;get(),
+    ]);
+}
+
+public function store(StoreTaskRequest $request)
+{
+    $request-&gt;user()-&gt;tasks()-&gt;create($request-&gt;validated());
+
+    return redirect()-&gt;route('tasks.index');
+}
+
+public function destroy(Request $request, Task $task)
+{
+    abort_unless($task-&gt;user_id === $request-&gt;user()-&gt;id, 403);
+
+    $task-&gt;delete();
+
+    return redirect()-&gt;route('tasks.index');
+}
+</code></pre>
+<p>La línea <code>abort_unless</code> es la autorización: si la tarea no es tuya, responde 403. Sin ella, cualquiera que
+adivine un número en la dirección borra tareas ajenas. Para reglas más grandes Laravel tiene las <strong>políticas</strong>
+(<code>php artisan make:policy</code>), que están en la página «Authorization» de la documentación.</p>
+<h2>Pídeselo al agente</h2>
+<p>Este es un pedido más grande. Pídelo en dos partes y haz commit entre una y otra.</p>
+<pre><code>En este proyecto nuevo quiero la función de tareas que hice en ../tareas. Lee de ahí el
+modelo Task, su migración, su fábrica, StoreTaskRequest, TaskController, las rutas y las
+vistas. Tráelos a este proyecto adaptando las páginas al kit de inicio que tiene instalado
+(mira con Boost qué paquetes hay). No copies nada de autenticación del proyecto viejo.
+Todavía no relaciones las tareas con los usuarios. Al terminar ejecuta php artisan migrate
+y php artisan route:list.
+</code></pre>
+<p>Después:</p>
+<pre><code>Ahora cada tarea pertenece a un usuario. Agrega user_id con una migración nueva, la relación
+tasks() en User, protege todas las rutas de tareas con auth y haz que cada persona vea, cambie
+y borre solo sus tareas. Si alguien intenta cambiar o borrar una tarea ajena, responde 403.
+No agregues user_id a Fillable: que se asigne por la relación.
+</code></pre>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>Cierra la sesión y abre <code>/tasks</code>. ¿Te manda a la página de entrada?</li>
+<li>Crea dos usuarios (usa una ventana privada para el segundo). ¿Cada uno ve solo lo suyo?</li>
+<li>Con el segundo usuario, intenta borrar una tarea del primero. Una forma: copia el formulario de borrar y cambia el número. ¿Responde 403? La prueba de la lección 7 lo hace mejor.</li>
+<li>¿<code>update</code> y <code>destroy</code> comprueban el dueño? Es lo que más se olvida.</li>
+<li>¿<code>user_id</code> quedó fuera de <code>#[Fillable]</code> y de las reglas del formulario? Si se acepta desde el formulario, alguien puede crear tareas a nombre de otro.</li>
+<li>¿Tocó archivos de autenticación del kit? No hacía falta. Pregúntale por qué.</li>
+<li>¿Escribió alguna clave o contraseña en el código? Las claves van en <code>.env</code>.</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li>Sin sesión no se ve ninguna página de tareas.</li>
+<li>Dos usuarios no se ven ni se tocan las tareas entre sí.</li>
+<li>Puedes explicar la diferencia entre autenticación y autorización con este ejemplo.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿Qué diferencia hay entre autenticación y autorización?</li>
+<li>¿Por qué el kit de inicio se elige al crear el proyecto?</li>
+<li>¿Qué hace el middleware <code>auth</code>?</li>
+<li>¿Por qué <code>user_id</code> no debe llegar desde el formulario?</li>
+<li>¿Qué responde la aplicación si alguien intenta borrar una tarea ajena y qué línea lo logra?</li>
+</ol>
+<p>Siguiente: <a href="#leccion7">7. Pruebas</a></p>
+</section>
+<section id="leccion7">
+<h1>7. Pruebas</h1>
+<p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
+<strong>Al terminar tendrás:</strong> pruebas que comprueban solas lo que antes revisabas a mano.</p>
+<h2>Qué es</h2>
+<p>Una <strong>prueba</strong> es código que usa tu aplicación y comprueba el resultado. «Pido <code>/tasks</code> y debe responder bien».
+«Envío un título vacío y debe dar error».</p>
+<p>Con un agente, las pruebas son tu principal control. El agente escribe rápido y a veces rompe algo que ya
+funcionaba. Una orden de diez segundos te dice si todo sigue en pie.</p>
+<p>Laravel viene preparado para dos herramientas: <strong>Pest</strong> y <strong>PHPUnit</strong>. Hacen lo mismo. Pest se escribe más
+corto y es el que usa este curso. Cuál trae tu proyecto depende de lo que elegiste al crearlo: mira si
+existe el archivo <code>tests/Pest.php</code>.</p>
+<p>Hay dos carpetas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Qué prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tests/Feature/</code></td>
+<td>La aplicación como la usa una persona: una petición y su respuesta. <strong>La mayoría de tus pruebas van aquí</strong></td>
+</tr>
+<tr>
+<td><code>tests/Unit/</code></td>
+<td>Un pedazo de código suelto, sin arrancar Laravel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las pruebas usan su propia configuración (el archivo <code>phpunit.xml</code>). No tocan tus datos de trabajo si la base
+de datos de pruebas está configurada aparte. Compruébalo en <code>phpunit.xml</code> antes de la primera ejecución.</p>
+<h2>Ejemplo mínimo</h2>
+<p>Ejecuta las pruebas que ya trae el proyecto:</p>
+<pre><code>php artisan test
+</code></pre>
+<p>Crea una:</p>
+<pre><code>php artisan make:test TaskTest
+</code></pre>
+<p>Queda en <code>tests/Feature/TaskTest.php</code>. Escribe a mano:</p>
+<pre><code class="language-php">&lt;?php
+
+use App\Models\Task;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+pest()-&gt;use(RefreshDatabase::class);
+
+test('la lista muestra las tareas', function () {
+    Task::factory()-&gt;create(['title' =&gt; 'Comprar pan']);
+
+    $this-&gt;get('/tasks')
+        -&gt;assertOk()
+        -&gt;assertSee('Comprar pan');
+});
+
+test('el título es obligatorio', function () {
+    $this-&gt;post('/tasks', ['title' =&gt; ''])
+        -&gt;assertSessionHasErrors('title');
+
+    $this-&gt;assertDatabaseCount('tasks', 0);
+});
+</code></pre>
+<p>Qué es cada cosa:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RefreshDatabase</code></td>
+<td>Cada prueba empieza con la base de datos limpia</td>
+</tr>
+<tr>
+<td><code>Task::factory()-&gt;create()</code></td>
+<td>Crea una tarea de mentira con la fábrica</td>
+</tr>
+<tr>
+<td><code>$this-&gt;get('/tasks')</code></td>
+<td>Simula la petición. No hace falta el servidor encendido</td>
+</tr>
+<tr>
+<td><code>assertOk()</code></td>
+<td>La respuesta fue 200</td>
+</tr>
+<tr>
+<td><code>assertSee('texto')</code></td>
+<td>La página contiene ese texto</td>
+</tr>
+<tr>
+<td><code>assertRedirect('/tasks')</code></td>
+<td>La respuesta redirige ahí</td>
+</tr>
+<tr>
+<td><code>assertSessionHasErrors('title')</code></td>
+<td>La validación rechazó ese campo</td>
+</tr>
+<tr>
+<td><code>assertDatabaseHas('tasks', [...])</code></td>
+<td>Existe una fila con esos datos</td>
+</tr>
+<tr>
+<td><code>assertForbidden()</code></td>
+<td>La respuesta fue 403</td>
+</tr>
+<tr>
+<td><code>$this-&gt;actingAs($user)</code></td>
+<td>Hace la petición como ese usuario</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si ya protegiste las rutas (lección 6), cada prueba necesita un usuario:</p>
+<pre><code class="language-php">use App\Models\User;
+
+test('una persona no puede borrar la tarea de otra', function () {
+    $duena = User::factory()-&gt;create();
+    $otra = User::factory()-&gt;create();
+    $task = $duena-&gt;tasks()-&gt;create(['title' =&gt; 'Mía']);
+
+    $this-&gt;actingAs($otra)
+        -&gt;delete(&quot;/tasks/{$task-&gt;id}&quot;)
+        -&gt;assertForbidden();
+
+    $this-&gt;assertDatabaseHas('tasks', ['id' =&gt; $task-&gt;id]);
+});
+</code></pre>
+<p>Órdenes útiles:</p>
+<pre><code>php artisan test
+php artisan test --testsuite=Feature --stop-on-failure
+php artisan test --filter=TaskTest
+</code></pre>
+<p><code>--filter</code> es una opción de Pest y de PHPUnit: artisan se la pasa tal cual.</p>
+<p>El archivo completo, para el proyecto sin usuarios, está en
+<a href="#ejercicios">ejercicios/tests/Feature/TaskTest.php</a>.</p>
+<blockquote>
+<p>Si tu proyecto usa PHPUnit, las mismas comprobaciones se escriben como métodos de una clase. La documentación muestra cada ejemplo en las dos formas.</p>
+</blockquote>
+<h2>Pídeselo al agente</h2>
+<pre><code>Escribe pruebas de Feature con Pest para las tareas, en tests/Feature/TaskTest.php.
+Casos: sin sesión, /tasks redirige a la entrada; un usuario ve sus tareas y no las de otro;
+guardar con datos válidos crea la fila con su user_id; título vacío, fecha pasada y título
+de más de 120 letras son rechazados y no crean nada; un usuario no puede cambiar ni borrar
+una tarea ajena (403). Usa RefreshDatabase y las fábricas. No cambies el código de la
+aplicación: si una prueba falla porque la aplicación está mal, dímelo y no la arregles.
+Ejecuta php artisan test y muéstrame el resultado completo.
+</code></pre>
+<p>La última parte importa. Un agente apurado puede «arreglar» una prueba que falla cambiando la prueba.</p>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li>Ejecuta tú <code>php artisan test</code>. No te quedes con «todas pasan» dicho por el agente.</li>
+<li>¿Cada prueba comprueba algo? Una prueba sin ningún <code>assert</code> ni <code>expect</code> siempre pasa y no sirve.</li>
+<li>¿Están los casos malos (datos inválidos, persona sin permiso) y no solo el caso feliz?</li>
+<li><strong>Rompe el código a propósito.</strong> Quita la línea <code>abort_unless</code> del controlador y ejecuta las pruebas. Alguna debe fallar. Si ninguna falla, esa parte no está probada. Después deshaz el cambio con <code>git restore</code>.</li>
+<li>¿Cambió código de la aplicación? <code>git diff app/</code> debe salir vacío.</li>
+<li>¿Alguna prueba depende de la fecha de hoy o del orden en que se ejecutan? Esas fallan «a veces».</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li><code>php artisan test</code> termina en verde y lo ejecutaste tú.</li>
+<li>Rompiste tres cosas a propósito y las pruebas notaron las tres.</li>
+<li>Antes de cada commit ejecutas las pruebas sin pensarlo.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿Por qué las pruebas importan más cuando el código lo escribe un agente?</li>
+<li>¿Qué diferencia hay entre <code>tests/Feature</code> y <code>tests/Unit</code>?</li>
+<li>¿Qué hace <code>RefreshDatabase</code>?</li>
+<li>¿Cómo se hace una petición como un usuario determinado?</li>
+<li>¿Cómo sabes si una parte del código está realmente probada?</li>
+</ol>
+<p>Siguiente: <a href="#leccion8">8. IA, colas y despliegue</a></p>
+</section>
+<section id="leccion8">
+<h1>8. IA, colas y despliegue</h1>
+<p><strong>Tiempo:</strong> 3 horas 30 minutos (1 hora 15 minutos de lectura, 2 horas 15 minutos de práctica).
+<strong>Al terminar tendrás:</strong> una función con IA probada sin gastar, un trabajo en segundo plano, una tarea
+programada y la lista para publicar.</p>
+<p>Esta lección tiene tres partes. La primera es la más nueva. Las otras dos son breves: lo justo para saber
+que existen y dónde seguir.</p>
+<h2>Parte 1: Laravel AI SDK</h2>
+<h3>Qué es</h3>
+<p>Hasta aquí el agente te ayudó <strong>a programar</strong>. Ahora es al revés: tu <strong>aplicación</strong> usa un modelo de IA para
+darle algo a la persona. Por ejemplo: resumir un texto, clasificar un mensaje, sugerir qué tarea hacer primero.</p>
+<p>El <strong>Laravel AI SDK</strong> es el paquete oficial para eso. Llegó con Laravel 13. Se llama <code>laravel/ai</code>. Da una sola
+forma de escribir el código, sin importar el proveedor: Anthropic, OpenAI, Gemini y otros. Sirve para texto,
+agentes con herramientas, imágenes, audio y búsqueda por significado. Aquí verás solo lo primero.</p>
+<p>En el SDK, un <strong>agente</strong> es una clase de PHP con tres cosas: sus <strong>instrucciones</strong> (qué papel cumple), sus
+<strong>herramientas</strong> opcionales (funciones tuyas que puede llamar) y, si quieres, la <strong>forma de la respuesta</strong>.</p>
+<blockquote>
+<p>Usar un proveedor de IA cuesta dinero por cada llamada y envía tus datos a ese proveedor. No mandes datos personales sin necesidad. La clave va en <code>.env</code>, nunca en el código.</p>
+</blockquote>
+<h3>Ejemplo mínimo</h3>
+<p>Instalar (órdenes de la documentación):</p>
+<pre><code>composer require laravel/ai
+php artisan vendor:publish --provider=&quot;Laravel\Ai\AiServiceProvider&quot;
+php artisan migrate
+</code></pre>
+<p>Eso crea <code>config/ai.php</code> y dos tablas para guardar conversaciones. En <code>.env</code> va la clave del proveedor que uses:</p>
+<pre><code>ANTHROPIC_API_KEY=
+</code></pre>
+<p>Crea un agente con salida estructurada:</p>
+<pre><code>php artisan make:agent TaskCoach --structured
+</code></pre>
+<p>Queda en <code>app/Ai/Agents/TaskCoach.php</code>:</p>
+<pre><code class="language-php">class TaskCoach implements Agent, HasStructuredOutput
+{
+    use Promptable;
+
+    public function instructions(): Stringable|string
+    {
+        return 'Recibes una lista de tareas pendientes. Elige cuál conviene hacer primero '
+            .'y explica por qué en una frase corta. Elige solo entre las tareas de la lista.';
+    }
+
+    public function schema(JsonSchema $schema): array
+    {
+        return [
+            'first' =&gt; $schema-&gt;string()-&gt;required(),
+            'reason' =&gt; $schema-&gt;string()-&gt;required(),
+        ];
+    }
+}
+</code></pre>
+<p><code>schema</code> define la forma exacta de la respuesta. Sin eso recibes un párrafo libre. Con eso recibes dos datos
+con nombre, que tu código puede usar.</p>
+<p>Usarlo desde un controlador:</p>
+<pre><code class="language-php">use App\Ai\Agents\TaskCoach;
+
+$lista = $request-&gt;user()-&gt;tasks()-&gt;where('done', false)-&gt;pluck('title')-&gt;implode(&quot;\n&quot;);
+
+$response = (new TaskCoach)-&gt;prompt($lista);
+
+$response['first'];    // la tarea elegida
+$response['reason'];   // el motivo
+</code></pre>
+<h3>Probarlo sin llamar al proveedor</h3>
+<p>Esto es lo más importante de la parte 1. <code>fake()</code> reemplaza al modelo por respuestas que tú escribes:</p>
+<pre><code class="language-php">use App\Ai\Agents\TaskCoach;
+use Laravel\Ai\Prompts\AgentPrompt;
+
+test('el agente devuelve la tarea elegida y el motivo', function () {
+    TaskCoach::fake([
+        ['first' =&gt; 'Pagar la luz', 'reason' =&gt; 'Vence hoy.'],
+    ])-&gt;preventStrayPrompts();
+
+    $response = (new TaskCoach)-&gt;prompt(&quot;- Pagar la luz (vence hoy)\n- Ordenar el escritorio&quot;);
+
+    expect($response['first'])-&gt;toBe('Pagar la luz');
+
+    TaskCoach::assertPrompted(fn (AgentPrompt $prompt) =&gt; $prompt-&gt;contains('Pagar la luz'));
+});
+</code></pre>
+<p>La prueba no gasta, no necesita internet y da siempre lo mismo. Comprueba <strong>tu</strong> código: qué le envías al
+agente y qué haces con la respuesta. No comprueba si el modelo responde bien: eso se mira a mano, con casos
+reales.</p>
+<p>El código está en <a href="#ejercicios">ejercicios/app/Ai/Agents/TaskCoach.php</a> y
+<a href="#ejercicios">ejercicios/tests/Feature/TaskCoachTest.php</a>.</p>
+<p>Lo que queda para después, todo en la página del AI SDK: herramientas (<code>php artisan make:tool</code>), respuestas
+que se van mostrando mientras llegan (<code>stream</code>), conversaciones que se recuerdan, aprobación humana antes de
+que una herramienta actúe, y cambio automático de proveedor si uno falla. El SDK cambia rápido: antes de usar
+algo, compruébalo en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/ai-sdk">la documentación</a>.</p>
+<h2>Parte 2: colas y tareas programadas</h2>
+<h3>Qué es</h3>
+<p>Una <strong>cola</strong> es una lista de trabajos pendientes que se hacen <strong>después</strong>, fuera de la petición. Enviar un
+correo o llamar a un modelo de IA puede tardar varios segundos. En lugar de hacer esperar a la persona, la
+aplicación anota el trabajo y responde enseguida. Otro proceso, el <strong>trabajador</strong>, lo hace.</p>
+<p>Una <strong>tarea programada</strong> es algo que se ejecuta solo a cierta hora: todos los días a las ocho, cada cinco minutos.</p>
+<h3>Ejemplo mínimo</h3>
+<pre><code>php artisan make:job LogPendingTasks
+</code></pre>
+<p>Queda en <code>app/Jobs/</code>. Lo que hace va en el método <code>handle</code>:</p>
+<pre><code class="language-php">#[Tries(3)]
+class LogPendingTasks implements ShouldQueue
+{
+    use Queueable;
+
+    public function handle(): void
+    {
+        $pendientes = Task::where('done', false)-&gt;count();
+
+        Log::info(&quot;Tareas pendientes: {$pendientes}&quot;);
+    }
+}
+</code></pre>
+<p><code>#[Tries(3)]</code> es otro atributo de Laravel 13: si falla, se intenta hasta tres veces.</p>
+<p>Enviarlo a la cola:</p>
+<pre><code class="language-php">LogPendingTasks::dispatch();
+</code></pre>
+<p>En un proyecto nuevo la cola se guarda en la base de datos (conexión <code>database</code>). Se cambia con
+<code>QUEUE_CONNECTION</code> en <code>.env</code>. El trabajador se arranca con <code>php artisan queue:work</code>. En tu equipo,
+<code>composer run dev</code> ya lo arranca.</p>
+<p>Las tareas programadas se escriben en <code>routes/console.php</code>:</p>
+<pre><code class="language-php">use App\Jobs\LogPendingTasks;
+use Illuminate\Support\Facades\Schedule;
+
+Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
+</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan queue:work</code></td>
+<td>Arranca el trabajador de colas</td>
+</tr>
+<tr>
+<td><code>php artisan queue:failed</code></td>
+<td>Lista los trabajos que fallaron</td>
+</tr>
+<tr>
+<td><code>php artisan queue:retry all</code></td>
+<td>Vuelve a intentar todos los que fallaron</td>
+</tr>
+<tr>
+<td><code>php artisan schedule:list</code></td>
+<td>Muestra las tareas programadas y cuándo toca cada una</td>
+</tr>
+<tr>
+<td><code>php artisan schedule:work</code></td>
+<td>En tu equipo: revisa cada minuto mientras esté abierto</td>
+</tr>
+</tbody>
+</table></div>
+<p>En el servidor, las tareas programadas necesitan una sola línea de cron que llama a Laravel cada minuto:</p>
+<pre><code>* * * * * cd /ruta-de-tu-proyecto &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
+</code></pre>
+<p>El AI SDK usa las colas: <code>(new TaskCoach)-&gt;queue($lista)</code> hace la llamada al modelo en segundo plano.</p>
+<h2>Parte 3: despliegue</h2>
+<h3>Qué es</h3>
+<p><strong>Desplegar</strong> es poner la aplicación en un servidor para que otros la usen. Hay tres caminos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Camino</th>
+<th>Qué es</th>
+<th>Para quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laravel Cloud</td>
+<td>Plataforma oficial: ella maneja servidores, base de datos y colas</td>
+<td>Quien no quiere administrar servidores</td>
+</tr>
+<tr>
+<td>Laravel Forge</td>
+<td>Herramienta oficial que prepara y administra <strong>tu</strong> servidor</td>
+<td>Quien quiere su propio servidor sin configurarlo a mano</td>
+</tr>
+<tr>
+<td>Servidor propio</td>
+<td>Tú instalas PHP y el servidor web (la documentación trae ejemplos con Nginx y FrankenPHP)</td>
+<td>Quien ya sabe administrar servidores</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Lista mínima</h3>
+<ul>
+<li>El servidor tiene PHP 8.3 o más nuevo y las extensiones que pide la documentación.</li>
+<li>El servidor web apunta a la carpeta <code>public/</code>, no a la raíz del proyecto.</li>
+<li>En el <code>.env</code> del servidor: <code>APP_ENV=production</code> y <code>APP_DEBUG=false</code>. Con <code>APP_DEBUG=true</code> un error muestra tus claves a cualquiera.</li>
+<li>El <code>.env</code> se crea en el servidor. No viaja en el repositorio.</li>
+<li>Instalar los paquetes sin los de desarrollo. Lo habitual es <code>composer install --no-dev --optimize-autoloader</code>; la página de despliegue no lo detalla, así que compruébalo en la documentación de Composer.</li>
+<li>Compilar estilos y JavaScript: <code>npm run build</code>.</li>
+<li>Aplicar las migraciones: <code>php artisan migrate --force</code>.</li>
+<li>Guardar en caché la configuración, las rutas y las vistas: <code>php artisan optimize</code>.</li>
+<li>Reiniciar los procesos que siguen corriendo con el código viejo, como el trabajador de colas: <code>php artisan reload</code>.</li>
+<li>Un programa que vuelva a arrancar el trabajador si se cae (la documentación de colas explica Supervisor).</li>
+<li>La línea de cron de las tareas programadas.</li>
+<li>La dirección <code>/up</code> responde 200 si la aplicación arrancó bien. Sirve para vigilarla.</li>
+</ul>
+<blockquote>
+<p>Después de <code>php artisan optimize</code>, la configuración queda guardada y el archivo <code>.env</code> ya no se lee en cada petición. Si cambias el <code>.env</code>, vuelve a ejecutar la orden.</p>
+</blockquote>
+<h2>Pídeselo al agente</h2>
+<pre><code>Instala el Laravel AI SDK siguiendo la documentación de Laravel 13 (búscala con Boost).
+Crea el agente TaskCoach con salida estructurada: recibe la lista de tareas pendientes del
+usuario y devuelve first (la tarea a hacer primero) y reason (una frase). Agrega la ruta
+GET /tasks/coach, protegida con auth, que muestre el resultado en una vista. Si el usuario
+no tiene tareas pendientes, no llames al agente: muestra un mensaje. Escribe pruebas con
+TaskCoach::fake() y preventStrayPrompts(): una con tareas y otra sin tareas, que compruebe
+con assertNeverPrompted() que no se llamó. No pongas ninguna clave en el código ni en las
+pruebas. No ejecutes nada que llame al proveedor real.
+</code></pre>
+<h2>Revisa lo que hizo</h2>
+<ul>
+<li><code>git diff</code>: ¿aparece alguna clave? Busca <code>sk-</code> y <code>API_KEY=</code> seguidos de un valor. Solo debe haber nombres de variables.</li>
+<li>¿<code>.env</code> sigue fuera del repositorio? <code>git status</code> no debe mostrarlo.</li>
+<li>¿Las pruebas usan <code>fake()</code>? Ejecútalas sin internet: deben pasar igual.</li>
+<li>¿Qué datos le envía al modelo? Solo los títulos de las tareas del usuario que inició sesión. Nada de correos ni de tareas ajenas.</li>
+<li>¿Qué pasa si el proveedor falla o tarda? La página no debe mostrar un error crudo.</li>
+<li>¿Las clases y los métodos que usó existen? Compara con la página del AI SDK. Un agente puede inventar un método que suena bien.</li>
+<li>¿La ruta <code>/tasks/coach</code> está <strong>antes</strong> de las rutas de recurso o tiene un nombre que no choque con <code>/tasks/{task}</code>? Mira <code>php artisan route:list</code>.</li>
+</ul>
+<h2>Listo cuando…</h2>
+<ul>
+<li>La prueba del agente pasa sin internet.</li>
+<li>Enviaste un trabajo a la cola y viste su línea en <code>storage/logs/laravel.log</code>.</li>
+<li><code>php artisan schedule:list</code> muestra tu tarea programada.</li>
+<li><code>php artisan optimize</code> y <code>php artisan test</code> terminan bien, y después ejecutaste <code>php artisan optimize:clear</code> para seguir trabajando.</li>
+<li>Puedes recitar cinco puntos de la lista de despliegue.</li>
+</ul>
+<h2>Repaso sin mirar</h2>
+<ol>
+<li>¿Qué tres cosas tiene un agente del AI SDK?</li>
+<li>¿Qué comprueba una prueba con <code>fake()</code> y qué no comprueba?</li>
+<li>¿Para qué sirve una cola? Da un ejemplo.</li>
+<li>¿En qué archivo se escriben las tareas programadas?</li>
+<li>¿Por qué <code>APP_DEBUG</code> debe ser <code>false</code> en el servidor?</li>
+</ol>
+<p>Terminaste las lecciones. Sigue el proyecto final de la <a href="#ruta">ruta</a> y marca tu <a href="#progreso">progreso</a>.</p>
+</section>
+<section id="ejercicios">
+<h1>Ejercicios</h1>
+<p>Código real y pequeño que acompaña las lecciones. Juntos forman una aplicación de <strong>lista de tareas</strong>.</p>
+<p>Cada archivo está en la <strong>misma ruta</strong> que tiene en un proyecto Laravel. Por ejemplo,
+<code>ejercicios/app/Models/Task.php</code> va en <code>app/Models/Task.php</code> de tu proyecto.</p>
+<h2>Cómo usarlos</h2>
+<ol>
+<li><strong>Primero escribe tú</strong> el «ejemplo mínimo» de la lección.</li>
+<li><strong>Después pídele al agente</strong> la parte más larga.</li>
+<li><strong>Al final compara</strong> lo que quedó con el archivo de esta carpeta. No tiene que ser igual. Tiene que pasar la lista de «revisa lo que hizo».</li>
+</ol>
+<p>No copies la carpeta entera de una vez: copiar no enseña. Úsala como respuesta para comparar.</p>
+<h2>Qué archivo va con qué lección</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Lección</th>
+<th>Archivos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Rutas y controladores</td>
+<td><code>routes/web.php</code>, <code>app/Http/Controllers/TaskController.php</code></td>
+</tr>
+<tr>
+<td>3. Vistas</td>
+<td><code>resources/views/layouts/app.blade.php</code>, <code>resources/views/tasks/index.blade.php</code>, <code>resources/views/tasks/create.blade.php</code></td>
+</tr>
+<tr>
+<td>4. Eloquent y migraciones</td>
+<td><code>database/migrations/2026_01_01_000000_create_tasks_table.php</code>, <code>app/Models/Task.php</code>, <code>database/factories/TaskFactory.php</code></td>
+</tr>
+<tr>
+<td>5. Validación</td>
+<td><code>app/Http/Requests/StoreTaskRequest.php</code></td>
+</tr>
+<tr>
+<td>7. Pruebas</td>
+<td><code>tests/Feature/TaskTest.php</code></td>
+</tr>
+<tr>
+<td>8. IA, colas y despliegue</td>
+<td><code>app/Ai/Agents/TaskCoach.php</code>, <code>tests/Feature/TaskCoachTest.php</code>, <code>app/Jobs/LogPendingTasks.php</code>, <code>routes/console.php</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>La lección 6 no tiene archivos propios: su código depende del kit de inicio que elijas.</p>
+<h2>Ejercicios extra</h2>
+<p>Para cada uno: pídeselo al agente, revísalo con la lista de la lección y escribe una prueba.</p>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="ejercicios/README.md-0"> <span>Agregar a las tareas una prioridad (<code>baja</code>, <code>media</code>, <code>alta</code>) con migración nueva, validación <code>in:</code> y un filtro en la lista</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="ejercicios/README.md-1"> <span>Página para editar el título y las notas de una tarea (<code>edit</code> y <code>update</code>), con su Form Request</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="ejercicios/README.md-2"> <span>Paginar la lista de diez en diez</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="ejercicios/README.md-3"> <span>Mostrar primero las tareas con fecha límite más cercana</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="ejercicios/README.md-4"> <span>Una orden propia de artisan que borre las tareas hechas hace más de 30 días, y programarla una vez por semana</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="ejercicios/README.md-5"> <span>Darle al agente <code>TaskCoach</code> una herramienta que cuente las tareas vencidas (<code>php artisan make:tool</code>)</span></label></li>
+</ul>
+<h2>Estado de este código</h2>
+<p>Los archivos PHP pasaron la revisión de sintaxis (<code>php -l</code>). No se ejecutaron dentro de una aplicación Laravel
+real. Los nombres de clases, métodos y órdenes se tomaron de la documentación de Laravel 13. Si algo no
+coincide con tu versión, la documentación tiene razón: avisa con un «issue» en el repositorio.</p>
+<h2>El código</h2>
+<p>Cada archivo va en la misma ruta dentro de tu proyecto Laravel. Ábrelos y léelos enteros: son cortos.</p>
+<h3>routes/web.php</h3>
+<p>Lección 2. Rutas: una ruta simple, una con parámetro y las rutas de recurso.</p>
+<details><summary>Ver <code>ejercicios/routes/web.php</code></summary><pre><code>&lt;?php
+
+// Lección 2. Copia estas rutas en routes/web.php de tu proyecto.
+
+use App\Http\Controllers\TaskController;
+use Illuminate\Support\Facades\Route;
+
+// Ruta simple: una dirección y una función que responde.
+Route::get(&#x27;/hola&#x27;, function () {
+    return &#x27;Hola desde Laravel&#x27;;
+});
+
+// Ruta con parámetro: lo que va entre llaves llega como argumento.
+Route::get(&#x27;/saludo/{nombre}&#x27;, function (string $nombre) {
+    return &quot;Hola, {$nombre}&quot;;
+});
+
+// Rutas de recurso: una sola línea crea las rutas de listar, crear, guardar, cambiar y borrar.
+// Mira el resultado con:  php artisan route:list
+Route::resource(&#x27;tasks&#x27;, TaskController::class)
+    -&gt;only([&#x27;index&#x27;, &#x27;create&#x27;, &#x27;store&#x27;, &#x27;update&#x27;, &#x27;destroy&#x27;]);
+</code></pre></details>
+<h3>app/Http/Controllers/TaskController.php</h3>
+<p>Lección 2. Controlador de recurso: listar, formulario, guardar, cambiar y borrar.</p>
+<details><summary>Ver <code>ejercicios/app/Http/Controllers/TaskController.php</code></summary><pre><code>&lt;?php
+
+// Lección 2 (y 4 y 5). Se crea con:
+//   php artisan make:controller TaskController --model=Task --resource
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreTaskRequest;
+use App\Models\Task;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+
+class TaskController extends Controller
+{
+    /** GET /tasks: la lista. */
+    public function index(): View
+    {
+        return view(&#x27;tasks.index&#x27;, [
+            &#x27;tasks&#x27; =&gt; Task::latest()-&gt;get(),
+        ]);
+    }
+
+    /** GET /tasks/create: el formulario. */
+    public function create(): View
+    {
+        return view(&#x27;tasks.create&#x27;);
+    }
+
+    /** POST /tasks: guarda. La validación ya ocurrió en StoreTaskRequest. */
+    public function store(StoreTaskRequest $request): RedirectResponse
+    {
+        Task::create($request-&gt;validated());
+
+        return redirect()-&gt;route(&#x27;tasks.index&#x27;)-&gt;with(&#x27;status&#x27;, &#x27;Tarea guardada.&#x27;);
+    }
+
+    /** PATCH /tasks/{task}: marca como hecha o pendiente. Laravel busca la tarea por su id. */
+    public function update(Task $task): RedirectResponse
+    {
+        $task-&gt;update([&#x27;done&#x27; =&gt; ! $task-&gt;done]);
+
+        return redirect()-&gt;route(&#x27;tasks.index&#x27;);
+    }
+
+    /** DELETE /tasks/{task}: borra. */
+    public function destroy(Task $task): RedirectResponse
+    {
+        $task-&gt;delete();
+
+        return redirect()-&gt;route(&#x27;tasks.index&#x27;)-&gt;with(&#x27;status&#x27;, &#x27;Tarea borrada.&#x27;);
+    }
+}
+</code></pre></details>
+<h3>resources/views/layouts/app.blade.php</h3>
+<p>Lección 3. Plantilla base de Blade.</p>
+<details><summary>Ver <code>ejercicios/resources/views/layouts/app.blade.php</code></summary><pre><code>{{-- Lección 3. Plantilla base: las demás vistas la extienden y llenan la sección &quot;content&quot;. --}}
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;@yield(&#x27;title&#x27;, &#x27;Tareas&#x27;)&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;a href=&quot;{{ route(&#x27;tasks.index&#x27;) }}&quot;&gt;Tareas&lt;/a&gt;
+        &lt;a href=&quot;{{ route(&#x27;tasks.create&#x27;) }}&quot;&gt;Nueva&lt;/a&gt;
+    &lt;/nav&gt;
+
+    @if (session(&#x27;status&#x27;))
+        &lt;p role=&quot;status&quot;&gt;{{ session(&#x27;status&#x27;) }}&lt;/p&gt;
+    @endif
+
+    &lt;main&gt;
+        @yield(&#x27;content&#x27;)
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details>
+<h3>resources/views/tasks/index.blade.php</h3>
+<p>Lección 3. Vista con la lista de tareas.</p>
+<details><summary>Ver <code>ejercicios/resources/views/tasks/index.blade.php</code></summary><pre><code>{{-- Lección 3. {{ }} muestra un dato y lo escapa: el HTML que escriba un usuario no se ejecuta. --}}
+@extends(&#x27;layouts.app&#x27;)
+
+@section(&#x27;title&#x27;, &#x27;Mis tareas&#x27;)
+
+@section(&#x27;content&#x27;)
+    &lt;h1&gt;Mis tareas&lt;/h1&gt;
+
+    &lt;ul&gt;
+        @forelse ($tasks as $task)
+            &lt;li&gt;
+                @if ($task-&gt;done) &lt;s&gt;{{ $task-&gt;title }}&lt;/s&gt; @else {{ $task-&gt;title }} @endif
+
+                {{-- Un formulario HTML solo sabe GET y POST: @method indica el verbo real. --}}
+                &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#x27;tasks.update&#x27;, $task) }}&quot;&gt;
+                    @csrf
+                    @method(&#x27;PATCH&#x27;)
+                    &lt;button type=&quot;submit&quot;&gt;{{ $task-&gt;done ? &#x27;Marcar pendiente&#x27; : &#x27;Marcar hecha&#x27; }}&lt;/button&gt;
+                &lt;/form&gt;
+
+                &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#x27;tasks.destroy&#x27;, $task) }}&quot;&gt;
+                    @csrf
+                    @method(&#x27;DELETE&#x27;)
+                    &lt;button type=&quot;submit&quot;&gt;Borrar&lt;/button&gt;
+                &lt;/form&gt;
+            &lt;/li&gt;
+        @empty
+            &lt;li&gt;No hay tareas todavía.&lt;/li&gt;
+        @endforelse
+    &lt;/ul&gt;
+@endsection
+</code></pre></details>
+<h3>resources/views/tasks/create.blade.php</h3>
+<p>Lección 3. Formulario con errores de validación.</p>
+<details><summary>Ver <code>ejercicios/resources/views/tasks/create.blade.php</code></summary><pre><code>{{-- Lección 3 y 5. old(&#x27;campo&#x27;) devuelve lo que la persona escribió si la validación falló. --}}
+@extends(&#x27;layouts.app&#x27;)
+
+@section(&#x27;title&#x27;, &#x27;Nueva tarea&#x27;)
+
+@section(&#x27;content&#x27;)
+    &lt;h1&gt;Nueva tarea&lt;/h1&gt;
+
+    &lt;form method=&quot;POST&quot; action=&quot;{{ route(&#x27;tasks.store&#x27;) }}&quot;&gt;
+        @csrf
+
+        &lt;label for=&quot;title&quot;&gt;Título&lt;/label&gt;
+        &lt;input id=&quot;title&quot; name=&quot;title&quot; type=&quot;text&quot; value=&quot;{{ old(&#x27;title&#x27;) }}&quot;&gt;
+        @error(&#x27;title&#x27;)
+            &lt;p role=&quot;alert&quot;&gt;{{ $message }}&lt;/p&gt;
+        @enderror
+
+        &lt;label for=&quot;notes&quot;&gt;Notas&lt;/label&gt;
+        &lt;textarea id=&quot;notes&quot; name=&quot;notes&quot;&gt;{{ old(&#x27;notes&#x27;) }}&lt;/textarea&gt;
+        @error(&#x27;notes&#x27;)
+            &lt;p role=&quot;alert&quot;&gt;{{ $message }}&lt;/p&gt;
+        @enderror
+
+        &lt;label for=&quot;due_on&quot;&gt;Fecha límite&lt;/label&gt;
+        &lt;input id=&quot;due_on&quot; name=&quot;due_on&quot; type=&quot;date&quot; value=&quot;{{ old(&#x27;due_on&#x27;) }}&quot;&gt;
+        @error(&#x27;due_on&#x27;)
+            &lt;p role=&quot;alert&quot;&gt;{{ $message }}&lt;/p&gt;
+        @enderror
+
+        &lt;button type=&quot;submit&quot;&gt;Guardar&lt;/button&gt;
+    &lt;/form&gt;
+@endsection
+</code></pre></details>
+<h3>database/migrations/2026_01_01_000000_create_tasks_table.php</h3>
+<p>Lección 4. Migración: crea la tabla tasks.</p>
+<details><summary>Ver <code>ejercicios/database/migrations/2026_01_01_000000_create_tasks_table.php</code></summary><pre><code>&lt;?php
+
+// Lección 4. El nombre real del archivo lo pone artisan con la fecha del día.
+// Se aplica con:  php artisan migrate
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /** Lo que hace la migración. */
+    public function up(): void
+    {
+        Schema::create(&#x27;tasks&#x27;, function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string(&#x27;title&#x27;);
+            $table-&gt;text(&#x27;notes&#x27;)-&gt;nullable();
+            $table-&gt;date(&#x27;due_on&#x27;)-&gt;nullable();
+            $table-&gt;boolean(&#x27;done&#x27;)-&gt;default(false);
+            $table-&gt;timestamps();          // created_at y updated_at
+        });
+    }
+
+    /** Cómo se deshace (php artisan migrate:rollback). */
+    public function down(): void
+    {
+        Schema::dropIfExists(&#x27;tasks&#x27;);
+    }
+};
+</code></pre></details>
+<h3>app/Models/Task.php</h3>
+<p>Lección 4. Modelo Eloquent con atributos de Laravel 13.</p>
+<details><summary>Ver <code>ejercicios/app/Models/Task.php</code></summary><pre><code>&lt;?php
+
+// Lección 4. Se crea con:  php artisan make:model Task -mf
+// (-m crea también la migración, -f la fábrica)
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+// Solo estos campos se pueden llenar con Task::create([...]) o $task-&gt;update([...]).
+#[Fillable([&#x27;title&#x27;, &#x27;notes&#x27;, &#x27;due_on&#x27;, &#x27;done&#x27;])]
+class Task extends Model
+{
+    /** @use HasFactory&lt;\Database\Factories\TaskFactory&gt; */
+    use HasFactory;
+
+    /** Convierte columnas a tipos de PHP: done será true o false; due_on, una fecha. */
+    protected function casts(): array
+    {
+        return [
+            &#x27;done&#x27; =&gt; &#x27;boolean&#x27;,
+            &#x27;due_on&#x27; =&gt; &#x27;date&#x27;,
+        ];
+    }
+}
+</code></pre></details>
+<h3>database/factories/TaskFactory.php</h3>
+<p>Lección 4. Fábrica: datos de mentira para las pruebas.</p>
+<details><summary>Ver <code>ejercicios/database/factories/TaskFactory.php</code></summary><pre><code>&lt;?php
+
+// Lección 4 y 7. Una fábrica crea registros de mentira para las pruebas:
+//   Task::factory()-&gt;create();          una tarea
+//   Task::factory()-&gt;count(5)-&gt;create(); cinco
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory&lt;\App\Models\Task&gt;
+ */
+class TaskFactory extends Factory
+{
+    public function definition(): array
+    {
+        return [
+            &#x27;title&#x27; =&gt; fake()-&gt;sentence(4),
+            &#x27;notes&#x27; =&gt; null,
+            &#x27;due_on&#x27; =&gt; null,
+            &#x27;done&#x27; =&gt; false,
+        ];
+    }
+}
+</code></pre></details>
+<h3>app/Http/Requests/StoreTaskRequest.php</h3>
+<p>Lección 5. Form Request: reglas y mensajes.</p>
+<details><summary>Ver <code>ejercicios/app/Http/Requests/StoreTaskRequest.php</code></summary><pre><code>&lt;?php
+
+// Lección 5. Se crea con:  php artisan make:request StoreTaskRequest
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreTaskRequest extends FormRequest
+{
+    /** ¿Quién puede enviar este formulario? Por ahora, cualquiera. En la lección 6 se protege la ruta. */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /** Las reglas. Si alguna falla, Laravel vuelve al formulario con los errores. */
+    public function rules(): array
+    {
+        return [
+            &#x27;title&#x27; =&gt; [&#x27;required&#x27;, &#x27;string&#x27;, &#x27;max:120&#x27;],
+            &#x27;notes&#x27; =&gt; [&#x27;nullable&#x27;, &#x27;string&#x27;, &#x27;max:2000&#x27;],
+            &#x27;due_on&#x27; =&gt; [&#x27;nullable&#x27;, &#x27;date&#x27;, &#x27;after_or_equal:today&#x27;],
+        ];
+    }
+
+    /** Mensajes propios (opcional). La clave es campo.regla. */
+    public function messages(): array
+    {
+        return [
+            &#x27;title.required&#x27; =&gt; &#x27;Escribe un título para la tarea.&#x27;,
+            &#x27;due_on.after_or_equal&#x27; =&gt; &#x27;La fecha no puede ser anterior a hoy.&#x27;,
+        ];
+    }
+}
+</code></pre></details>
+<h3>tests/Feature/TaskTest.php</h3>
+<p>Lección 7. Pruebas con Pest: lista, guardar y validación.</p>
+<details><summary>Ver <code>ejercicios/tests/Feature/TaskTest.php</code></summary><pre><code>&lt;?php
+
+// Lección 7. Pruebas con Pest. Se ejecutan con:  php artisan test
+// Cuando protejas las rutas (lección 6), agrega un usuario: $this-&gt;actingAs(User::factory()-&gt;create())
+
+use App\Models\Task;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+// Cada prueba empieza con la base de datos limpia.
+pest()-&gt;use(RefreshDatabase::class);
+
+test(&#x27;la lista muestra las tareas&#x27;, function () {
+    Task::factory()-&gt;create([&#x27;title&#x27; =&gt; &#x27;Comprar pan&#x27;]);
+
+    $this-&gt;get(&#x27;/tasks&#x27;)
+        -&gt;assertOk()
+        -&gt;assertSee(&#x27;Comprar pan&#x27;);
+});
+
+test(&#x27;se puede guardar una tarea&#x27;, function () {
+    $this-&gt;post(&#x27;/tasks&#x27;, [&#x27;title&#x27; =&gt; &#x27;Leer la lección 4&#x27;])
+        -&gt;assertRedirect(&#x27;/tasks&#x27;);
+
+    $this-&gt;assertDatabaseHas(&#x27;tasks&#x27;, [&#x27;title&#x27; =&gt; &#x27;Leer la lección 4&#x27;, &#x27;done&#x27; =&gt; false]);
+});
+
+test(&#x27;el título es obligatorio&#x27;, function () {
+    $this-&gt;post(&#x27;/tasks&#x27;, [&#x27;title&#x27; =&gt; &#x27;&#x27;])
+        -&gt;assertSessionHasErrors(&#x27;title&#x27;);
+
+    $this-&gt;assertDatabaseCount(&#x27;tasks&#x27;, 0);
+});
+
+test(&#x27;una tarea se puede marcar como hecha&#x27;, function () {
+    $task = Task::factory()-&gt;create();
+
+    $this-&gt;patch(&quot;/tasks/{$task-&gt;id}&quot;)
+        -&gt;assertRedirect(&#x27;/tasks&#x27;);
+
+    expect($task-&gt;fresh()-&gt;done)-&gt;toBeTrue();
+});
+</code></pre></details>
+<h3>app/Ai/Agents/TaskCoach.php</h3>
+<p>Lección 8. Agente del Laravel AI SDK con salida estructurada.</p>
+<details><summary>Ver <code>ejercicios/app/Ai/Agents/TaskCoach.php</code></summary><pre><code>&lt;?php
+
+// Lección 8. Laravel AI SDK (paquete laravel/ai). Se crea con:
+//   php artisan make:agent TaskCoach --structured
+// Necesita la clave de un proveedor en .env (por ejemplo ANTHROPIC_API_KEY). Nunca la subas al repositorio.
+
+namespace App\Ai\Agents;
+
+use Illuminate\Contracts\JsonSchema\JsonSchema;
+use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasStructuredOutput;
+use Laravel\Ai\Promptable;
+use Stringable;
+
+class TaskCoach implements Agent, HasStructuredOutput
+{
+    use Promptable;
+
+    /** Las instrucciones fijas del agente: su papel y sus límites. */
+    public function instructions(): Stringable|string
+    {
+        return &#x27;Recibes una lista de tareas pendientes. Elige cuál conviene hacer primero &#x27;
+            .&#x27;y explica por qué en una frase corta. Elige solo entre las tareas de la lista.&#x27;;
+    }
+
+    /** La forma exacta de la respuesta: así el código recibe datos, no un párrafo libre. */
+    public function schema(JsonSchema $schema): array
+    {
+        return [
+            &#x27;first&#x27; =&gt; $schema-&gt;string()-&gt;required(),
+            &#x27;reason&#x27; =&gt; $schema-&gt;string()-&gt;required(),
+        ];
+    }
+}
+</code></pre></details>
+<h3>tests/Feature/TaskCoachTest.php</h3>
+<p>Lección 8. Prueba del agente con respuestas simuladas (no llama a ningún proveedor).</p>
+<details><summary>Ver <code>ejercicios/tests/Feature/TaskCoachTest.php</code></summary><pre><code>&lt;?php
+
+// Lección 8. Probar un agente SIN llamar al proveedor: fake() devuelve la respuesta que tú digas.
+// No gasta dinero, no necesita internet y siempre da el mismo resultado.
+
+use App\Ai\Agents\TaskCoach;
+use Laravel\Ai\Prompts\AgentPrompt;
+
+test(&#x27;el agente devuelve la tarea elegida y el motivo&#x27;, function () {
+    TaskCoach::fake([
+        [&#x27;first&#x27; =&gt; &#x27;Pagar la luz&#x27;, &#x27;reason&#x27; =&gt; &#x27;Vence hoy.&#x27;],
+    ])-&gt;preventStrayPrompts();
+
+    $response = (new TaskCoach)-&gt;prompt(&quot;- Pagar la luz (vence hoy)\n- Ordenar el escritorio&quot;);
+
+    expect($response[&#x27;first&#x27;])-&gt;toBe(&#x27;Pagar la luz&#x27;);
+    expect($response[&#x27;reason&#x27;])-&gt;toBe(&#x27;Vence hoy.&#x27;);
+
+    TaskCoach::assertPrompted(fn (AgentPrompt $prompt) =&gt; $prompt-&gt;contains(&#x27;Pagar la luz&#x27;));
+});
+</code></pre></details>
+<h3>app/Jobs/LogPendingTasks.php</h3>
+<p>Lección 8. Trabajo en cola.</p>
+<details><summary>Ver <code>ejercicios/app/Jobs/LogPendingTasks.php</code></summary><pre><code>&lt;?php
+
+// Lección 8. Un trabajo en cola. Se crea con:  php artisan make:job LogPendingTasks
+// Se envía a la cola con:  LogPendingTasks::dispatch();
+// Lo ejecuta el trabajador:  php artisan queue:work   (composer run dev ya lo arranca)
+
+namespace App\Jobs;
+
+use App\Models\Task;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Attributes\Tries;
+use Illuminate\Support\Facades\Log;
+
+#[Tries(3)]          // si falla, se intenta hasta 3 veces
+class LogPendingTasks implements ShouldQueue
+{
+    use Queueable;
+
+    public function handle(): void
+    {
+        $pendientes = Task::where(&#x27;done&#x27;, false)-&gt;count();
+
+        Log::info(&quot;Tareas pendientes: {$pendientes}&quot;);   // queda en storage/logs/laravel.log
+    }
+}
+</code></pre></details>
+<h3>routes/console.php</h3>
+<p>Lección 8. Tarea programada.</p>
+<details><summary>Ver <code>ejercicios/routes/console.php</code></summary><pre><code>&lt;?php
+
+// Lección 8. Tareas programadas: se definen aquí, en routes/console.php.
+// En tu equipo:   php artisan schedule:work   (revisa cada minuto mientras esté abierto)
+// Ver la lista:   php artisan schedule:list
+
+use App\Jobs\LogPendingTasks;
+use Illuminate\Support\Facades\Schedule;
+
+// Todos los días a las 08:00 manda el trabajo a la cola.
+Schedule::job(new LogPendingTasks)-&gt;dailyAt(&#x27;08:00&#x27;);
+</code></pre></details>
+</section>
+<section id="chuleta">
+<h1>Chuleta</h1>
+<p>Para tener a la vista mientras practicas.</p>
+<h2>Empezar</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>laravel new nombre</code></td>
+<td>Crea un proyecto</td>
+</tr>
+<tr>
+<td><code>composer run dev</code></td>
+<td>Arranca servidor, colas y Vite</td>
+</tr>
+<tr>
+<td><code>npm install &amp;&amp; npm run build</code></td>
+<td>Instala y compila estilos y JavaScript</td>
+</tr>
+<tr>
+<td><code>php artisan list</code></td>
+<td>Todas las órdenes</td>
+</tr>
+<tr>
+<td><code>php artisan help migrate</code></td>
+<td>Ayuda de una orden</td>
+</tr>
+<tr>
+<td><code>php artisan tinker</code></td>
+<td>Consola para probar código</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Crear archivos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Crea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan make:controller TaskController</code></td>
+<td>Un controlador</td>
+</tr>
+<tr>
+<td><code>php artisan make:controller TaskController --model=Task --resource --requests</code></td>
+<td>Controlador de recurso con sus Form Requests</td>
+</tr>
+<tr>
+<td><code>php artisan make:model Task -mf</code></td>
+<td>Modelo, migración y fábrica</td>
+</tr>
+<tr>
+<td><code>php artisan make:migration add_priority_to_tasks_table</code></td>
+<td>Una migración</td>
+</tr>
+<tr>
+<td><code>php artisan make:request StoreTaskRequest</code></td>
+<td>Un Form Request</td>
+</tr>
+<tr>
+<td><code>php artisan make:test TaskTest</code></td>
+<td>Una prueba en <code>tests/Feature</code></td>
+</tr>
+<tr>
+<td><code>php artisan make:test TaskTest --unit</code></td>
+<td>Una prueba en <code>tests/Unit</code></td>
+</tr>
+<tr>
+<td><code>php artisan make:job LogPendingTasks</code></td>
+<td>Un trabajo en cola</td>
+</tr>
+<tr>
+<td><code>php artisan make:agent TaskCoach --structured</code></td>
+<td>Un agente del AI SDK</td>
+</tr>
+<tr>
+<td><code>php artisan make:tool NombreDeLaHerramienta</code></td>
+<td>Una herramienta para un agente</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Base de datos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan migrate</code></td>
+<td>Aplica lo pendiente</td>
+</tr>
+<tr>
+<td><code>php artisan migrate:status</code></td>
+<td>Qué se aplicó</td>
+</tr>
+<tr>
+<td><code>php artisan migrate:rollback</code></td>
+<td>Deshace el último grupo</td>
+</tr>
+<tr>
+<td><code>php artisan migrate:fresh</code></td>
+<td>Borra todo y vuelve a crear. Solo en tu equipo</td>
+</tr>
+<tr>
+<td><code>php artisan migrate --force</code></td>
+<td>Aplica en el servidor sin preguntar</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Mirar y comprobar</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan route:list</code></td>
+<td>Todas las rutas</td>
+</tr>
+<tr>
+<td><code>php artisan test</code></td>
+<td>Todas las pruebas</td>
+</tr>
+<tr>
+<td><code>php artisan test --testsuite=Feature --stop-on-failure</code></td>
+<td>Solo Feature, y para en la primera falla</td>
+</tr>
+<tr>
+<td><code>php artisan schedule:list</code></td>
+<td>Tareas programadas</td>
+</tr>
+<tr>
+<td><code>php artisan queue:work</code></td>
+<td>Arranca el trabajador de colas</td>
+</tr>
+<tr>
+<td><code>php artisan queue:failed</code></td>
+<td>Trabajos que fallaron</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Agente e IA</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>composer require laravel/boost --dev</code></td>
+<td>Instala Laravel Boost</td>
+</tr>
+<tr>
+<td><code>php artisan boost:install</code></td>
+<td>Lo configura para tu agente</td>
+</tr>
+<tr>
+<td><code>php artisan boost:update</code></td>
+<td>Actualiza sus reglas</td>
+</tr>
+<tr>
+<td><code>claude mcp add -s local -t stdio laravel-boost php artisan boost:mcp</code></td>
+<td>Registra Boost en Claude Code a mano</td>
+</tr>
+<tr>
+<td><code>composer require laravel/ai</code></td>
+<td>Instala el Laravel AI SDK</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Publicar</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan optimize</code></td>
+<td>Guarda en caché configuración, rutas y vistas</td>
+</tr>
+<tr>
+<td><code>php artisan optimize:clear</code></td>
+<td>Borra esas cachés</td>
+</tr>
+<tr>
+<td><code>php artisan reload</code></td>
+<td>Reinicia los procesos que siguen con el código viejo</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Conceptos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>En una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruta</td>
+<td>Une una dirección y un verbo con el código que responde</td>
+</tr>
+<tr>
+<td>Controlador</td>
+<td>Clase que agrupa las respuestas de un tema</td>
+</tr>
+<tr>
+<td>Middleware</td>
+<td>Filtro por el que pasa la petición antes de llegar al controlador. Ejemplo: <code>auth</code></td>
+</tr>
+<tr>
+<td>Vista</td>
+<td>La página. Con Blade, un archivo <code>.blade.php</code></td>
+</tr>
+<tr>
+<td>Blade</td>
+<td>Plantillas de Laravel: HTML con marcas <code>@</code> y datos entre <code>{{ }}</code></td>
+</tr>
+<tr>
+<td>Inertia</td>
+<td>Puente entre Laravel y React, Vue o Svelte</td>
+</tr>
+<tr>
+<td>Livewire</td>
+<td>Partes de página que cambian sin recargar, escritas en PHP</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td>Clase que representa una tabla. Una fila es un objeto</td>
+</tr>
+<tr>
+<td>Eloquent</td>
+<td>La forma de Laravel de leer y guardar con modelos</td>
+</tr>
+<tr>
+<td>Migración</td>
+<td>Archivo que describe un cambio en la base de datos</td>
+</tr>
+<tr>
+<td>Fábrica</td>
+<td>Crea registros de mentira para las pruebas</td>
+</tr>
+<tr>
+<td>Form Request</td>
+<td>Clase con las reglas de validación de un formulario</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td>Etiqueta <code>#[...]</code> encima de una clase o método. Laravel 13 los usa mucho</td>
+</tr>
+<tr>
+<td>Kit de inicio</td>
+<td>Proyecto nuevo que ya trae registro e inicio de sesión</td>
+</tr>
+<tr>
+<td>Cola</td>
+<td>Lista de trabajos que se hacen después, fuera de la petición</td>
+</tr>
+<tr>
+<td>Artisan</td>
+<td>La herramienta de órdenes de Laravel</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>Datos propios de cada equipo. No se sube</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Protocolo por el que un agente usa herramientas externas</td>
+</tr>
+<tr>
+<td>Laravel Boost</td>
+<td>Servidor MCP que le muestra tu proyecto al agente</td>
+</tr>
+<tr>
+<td>Laravel AI SDK</td>
+<td>Paquete para usar modelos de IA desde tu aplicación</td>
+</tr>
+</tbody>
+</table></div>
+<h2>El pedido al agente</h2>
+<p>Un buen pedido tiene cinco partes:</p>
+<ol>
+<li><strong>Qué quieres</strong>, en una cosa pequeña.</li>
+<li><strong>Dónde</strong>: archivos o nombres exactos.</li>
+<li><strong>Qué no</strong>: lo que no debe tocar ni instalar.</li>
+<li><strong>De dónde saca la información</strong>: «busca en la documentación con Boost».</li>
+<li><strong>Cómo se comprueba</strong>: «ejecuta <code>php artisan test</code> y muéstrame el resultado».</li>
+</ol>
+<h2>La revisión</h2>
+<p>Antes de cada commit:</p>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-0"> <span>Leí el <code>git diff</code> entero</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-1"> <span>Solo cambió lo que pedí</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-2"> <span>No hay claves ni contraseñas en el código</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-3"> <span>Los datos del formulario pasan por validación</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-4"> <span>Las páginas privadas piden inicio de sesión y comprueban el dueño</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="chuleta.md-5"> <span>Ejecuté yo <code>php artisan test</code> y terminó en verde</span></label></li>
+</ul>
+</section>
+<section id="recursos">
+<h1>Recursos</h1>
+<p>Todos son oficiales, salvo donde se indica. Casi todo está en inglés. Tu agente puede traducir y resumir una
+página, pero para datos exactos (versiones, nombres de órdenes) lee tú el original.</p>
+<h2>Laravel 13</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x">Documentación de Laravel 13</a></td>
+<td>El punto de partida. Elige la versión 13.x en el menú</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/releases">Notas de la versión</a></td>
+<td>Qué trae Laravel 13, fechas de soporte y versión de PHP</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/installation">Instalación</a></td>
+<td>PHP, Composer, el instalador y Herd</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/structure">Estructura de carpetas</a></td>
+<td>Qué va en cada carpeta</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/routing">Rutas</a> y <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/controllers">controladores</a></td>
+<td>Lección 2</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/blade">Blade</a> y <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/frontend">frontend</a></td>
+<td>Lección 3</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/eloquent">Eloquent</a> y <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/migrations">migraciones</a></td>
+<td>Lección 4</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/validation">Validación</a></td>
+<td>Lección 5. Incluye la lista completa de reglas</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/starter-kits">Kits de inicio</a>, <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/authentication">autenticación</a> y <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/authorization">autorización</a></td>
+<td>Lección 6</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/testing">Pruebas</a>, <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/http-tests">pruebas HTTP</a> y <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/database-testing">pruebas con base de datos</a></td>
+<td>Lección 7</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/queues">Colas</a> y <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/scheduling">tareas programadas</a></td>
+<td>Lección 8</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/deployment">Despliegue</a></td>
+<td>Lección 8</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/upgrade">Guía de actualización</a></td>
+<td>Si vienes de Laravel 12</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Laravel con IA</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/ai">Desarrollo asistido por IA</a></td>
+<td>Por qué Laravel se lleva bien con los agentes</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/boost">Laravel Boost</a></td>
+<td>Instalación, herramientas, reglas y habilidades para el agente</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://github.com/laravel/boost">Laravel Boost en GitHub</a></td>
+<td>El código y los cambios recientes</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/ai-sdk">Laravel AI SDK</a></td>
+<td>Agentes, herramientas, salida estructurada y pruebas</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/ai">Presentación del AI SDK</a></td>
+<td>Resumen con ejemplos</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/mcp">Laravel MCP</a></td>
+<td>Para que tu propia aplicación sea un servidor MCP</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/for/agents">Instrucciones de Laravel para agentes</a></td>
+<td>La página que un agente lee para instalar Laravel</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io">Model Context Protocol</a></td>
+<td>Qué es MCP</td>
+</tr>
+</tbody>
+</table></div>
+<h2>El agente</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://code.claude.com/docs">Documentación de Claude Code</a></td>
+<td>Instalación, permisos, el archivo <code>CLAUDE.md</code> y servidores MCP</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Herramientas alrededor</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://www.php.net/manual/es/">Manual de PHP en español</a></td>
+<td>El lenguaje</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://getcomposer.org/doc/">Composer</a></td>
+<td>El instalador de paquetes de PHP</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://pestphp.com/docs/installation">Pest</a></td>
+<td>La herramienta de pruebas de este curso</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://inertiajs.com">Inertia</a></td>
+<td>Laravel con React, Vue o Svelte</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://livewire.laravel.com/docs">Livewire</a></td>
+<td>Páginas dinámicas en PHP</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://herd.laravel.com">Laravel Herd</a></td>
+<td>PHP y Laravel con instalador, en Windows y macOS</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/pint">Laravel Pint</a></td>
+<td>Ordena el formato del código</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://cloud.laravel.com">Laravel Cloud</a> y <a target="_blank" rel="noopener" href="https://forge.laravel.com">Laravel Forge</a></td>
+<td>Publicar la aplicación</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Para seguir (no oficiales)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laracasts.com">Laracasts</a></td>
+<td>Cursos en video. La documentación de Laravel lo recomienda</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://laravel-news.com">Laravel News</a></td>
+<td>Novedades</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Cómo leer la documentación con el agente</h2>
+<ul>
+<li>Pide siempre la versión: «según la documentación de Laravel 13».</li>
+<li>Con Boost instalado, pide que <strong>busque</strong> antes de responder: «busca en la documentación con Boost».</li>
+<li>Si te da una orden o un nombre de clase que no conoces, pídele la página de donde lo sacó y ábrela.</li>
+<li>Lo que no encuentres en la documentación, trátalo como dudoso.</li>
+</ul>
+</section>
+<section id="progreso">
+<h1>Progreso</h1>
+<h2>Semana 1</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-0"> <span>1. Instalación: el proyecto <code>tareas</code> abre en el navegador</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-1"> <span>1. Laravel Boost instalado y el agente respondió una pregunta sobre mi proyecto</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-2"> <span>2. Rutas: tres rutas escritas a mano y vistas en <code>php artisan route:list</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-3"> <span>2. Controlador de recurso hecho por el agente y revisado con la lista</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-4"> <span>Repaso sin mirar de las lecciones 1 y 2</span></label></li>
+</ul>
+<h2>Semana 2</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-5"> <span>3. Vistas: lista y formulario con Blade</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-6"> <span>3. Sé explicar cuándo usar Blade, Livewire o Inertia con React</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-7"> <span>4. Migración y modelo <code>Task</code> escritos a mano</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-8"> <span>4. Crear, buscar, cambiar y borrar desde <code>tinker</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-9"> <span>Repaso sin mirar de las lecciones 3 y 4</span></label></li>
+</ul>
+<h2>Semana 3</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-10"> <span>5. Validación con Form Request y mensajes propios</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-11"> <span>5. Probé tres datos malos y ninguno entró</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-12"> <span>6. Proyecto con kit de inicio: registro e inicio de sesión funcionan</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-13"> <span>6. Cada persona ve solo sus tareas (probado con dos usuarios)</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-14"> <span>Repaso sin mirar de las lecciones 5 y 6</span></label></li>
+</ul>
+<h2>Semana 4</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-15"> <span>7. Primera prueba escrita a mano y en verde</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-16"> <span>7. Rompí el código a propósito y una prueba lo notó</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-17"> <span>8. Agente <code>TaskCoach</code> probado con <code>fake()</code></span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-18"> <span>8. Un trabajo en cola y una tarea programada funcionando</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-19"> <span>8. Lista de despliegue repasada</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-20"> <span>Repaso sin mirar de las lecciones 7 y 8</span></label></li>
+</ul>
+<h2>Semana 5</h2>
+<ul>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-21"> <span>Proyecto final: alcance escrito en media página</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-22"> <span>Proyecto final: funciona, con validación e inicio de sesión</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-23"> <span>Proyecto final: pruebas en verde</span></label></li>
+<li class="tarea"><label><input type="checkbox" data-id="progreso.md-24"> <span>Repaso general sin mirar</span></label></li>
+</ul>
+<h2>Horas</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Lectura</th>
+<th>Práctica</th>
+<th>Repaso</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Mi equipo</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Versión de PHP (<code>php -v</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Versión de Laravel (<code>php artisan --version</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Sistema operativo</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lo que el agente hizo mal</h2>
+<p>Anotarlo ayuda a pedir mejor la próxima vez.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Qué pedí</th>
+<th>Qué falló</th>
+<th>Cómo lo noté</th>
+<th>Qué cambié en el pedido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Notas</h2>
+<p>Fecha, qué hice, qué no entendí.</p><h2>Mis notas</h2><p class="nota">Las casillas y estas notas se guardan en este navegador (no en el archivo <code>progreso.md</code>).</p><textarea id="notas" rows="10" placeholder="Fecha, qué hice, qué no entendí..."></textarea>
+</section>
+</main>
+</div>
+<script>
+document.documentElement.classList.add("js");
+// Cambia el icono y el texto de un botón del menú.
+window.rotular = (boton, icono, texto) => {
+  boton.querySelector("use").setAttribute("href", "#i-" + icono);
+  boton.querySelector(".txt").textContent = texto;
+};
+const secciones = [...document.querySelectorAll("section")];
+const enlaces = [...document.querySelectorAll(".enlaces a")];
+function mostrar() {
+  const id = location.hash.slice(1);
+  const actual = secciones.find(s => s.id === id) || secciones[0];
+  secciones.forEach(s => s.classList.toggle("visible", s === actual));
+  enlaces.forEach(a => a.classList.toggle("activo", a.getAttribute("href") === "#" + actual.id));
+  window.scrollTo(0, 0);
+  const marcado = enlaces.find(a => a.classList.contains("activo"));
+  if (marcado && marcado.parentElement.scrollWidth > marcado.parentElement.clientWidth)
+    marcado.parentElement.scrollLeft = marcado.offsetLeft - marcado.parentElement.clientWidth / 2 + marcado.offsetWidth / 2;
+}
+addEventListener("hashchange", mostrar);
+mostrar();
+
+let datos = {};
+try { datos = JSON.parse(localStorage.getItem("laravel-curso") || "{}"); } catch (e) {}
+const guardar = () => { try { localStorage.setItem("laravel-curso", JSON.stringify(datos)); } catch (e) {} };
+const todas = [...document.querySelectorAll("input[data-id]")];
+const casillas = todas.filter(c => c.dataset.id.startsWith("progreso.md"));   // el avance cuenta solo la página Progreso
+function avance() {
+  const hechas = casillas.filter(c => c.checked).length;
+  document.getElementById("avance").textContent = hechas + " de " + casillas.length + " pasos";
+  document.getElementById("barra").style.width = (100 * hechas / casillas.length) + "%";
+}
+todas.forEach(c => {
+  c.checked = !!datos[c.dataset.id];
+  c.addEventListener("change", () => { datos[c.dataset.id] = c.checked; guardar(); avance(); });
+});
+avance();
+const notas = document.getElementById("notas");
+notas.value = datos.notas || "";
+notas.addEventListener("input", () => { datos.notas = notas.value; guardar(); });
+document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(b.dataset.copiar).then(() => {
+    b.textContent = "Copiado"; setTimeout(() => b.textContent = "Copiar", 1500);
+  });
+}));
+</script>
+<script>window.GRABADO = {};</script>
+<script>// Música de fondo opcional. Tres fuentes, que se eligen en una lista y se recuerdan:
+//   - "libre": pistas con licencia libre guardadas en musica/ (funcionan sin internet);
+//   - "compuesta": música generada en el navegador (Web Audio), sin archivos;
+//   - "youtube": un video incrustado de YouTube (necesita internet).
+// La pieza compuesta se compone una vez, se guarda en memoria como audio y la reproduce un <audio> en bucle:
+// así sigue sonando al cambiar de ventana o con el celular bloqueado, cosa que el navegador no
+// permite a un programa que va tocando nota por nota.
+// (window.sonido, al final, viene del sitio de origen y aquí no se usa.)
+(function () {
+  if (typeof document === "undefined") return;
+  const boton = document.getElementById("musica");
+  const Contexto = window.AudioContext || window.webkitAudioContext;
+  const Fuera = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!boton || !Contexto) { if (boton) boton.hidden = true; return; }
+
+  const frecuencia = midi => 440 * Math.pow(2, (midi - 69) / 12);
+  const ACORDES = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 59, 64], [55, 59, 62, 64]];
+  const PASO = 0.42;                                  // segundos; 16 pasos por acorde
+  const PASOS = 16 * ACORDES.length * 4;              // la pieza: cuatro vueltas a los acordes
+  const LARGO = PASOS * PASO, COLA = 4;               // la cola (ecos finales) se mezcla con el inicio
+  const VOLUMEN = 0.8;
+
+  let ctx, salida, eco, reloj, siguiente = 0, paso = 0;   // sonido en directo (laboratorio)
+  let activo = false, preparando = false, pista = null, grabada = false, enVivo = false, subida;
+
+  // Pistas libres: Kevin MacLeod (incompetech.com), licencia CC BY 4.0. Ver musica/CREDITOS.md.
+  const PISTAS = [
+    ["Deliberate Thought", "musica/deliberate-thought.mp3"],
+    ["Floating Cities", "musica/floating-cities.mp3"],
+    ["Dreamy Flashback", "musica/dreamy-flashback.mp3"],
+    ["Chill Wave", "musica/chill-wave.mp3"],
+    ["Ether Vox", "musica/ether-vox.mp3"],
+    ["Dream Culture", "musica/dream-culture.mp3"],
+  ];
+  const VIDEO = "xAR6N9N8e6U";                        // "Music for Work — Deep Focus Mix", Chill Music Lab
+  const FUENTES = ["libre", "compuesta", "youtube"];
+  const caja = document.getElementById("musica-caja"), lista = document.getElementById("musica-cual");
+  const credito = document.getElementById("musica-credito"), video = document.getElementById("musica-yt");
+  let fuente = "libre", libre = null, numero = Math.floor(Math.random() * PISTAS.length);
+  let cambiando = false, aviso = "";
+  try { fuente = localStorage.getItem("laravel-musica") || fuente; } catch (e) {}
+  if (!FUENTES.includes(fuente)) fuente = "libre";
+  if (lista) lista.value = fuente;
+
+  // Volumen de la música (0 a 100), igual para las tres fuentes; se recuerda.
+  const barra = document.getElementById("musica-vol"), nivel = document.getElementById("musica-nivel");
+  const menos = document.getElementById("musica-menos"), mas = document.getElementById("musica-mas");
+  let volumen = 60;
+  try { const v = parseInt(localStorage.getItem("laravel-volumen"), 10); if (v >= 0 && v <= 100) volumen = v; } catch (e) {}
+  // Al video de YouTube se le habla con mensajes: es la forma oficial de mandar su reproductor.
+  // Sin "id" y "channel" el reproductor no hace caso a la orden (comprobado con setVolume).
+  function alVideo(orden, datos) {
+    const marco = video && video.querySelector("iframe");
+    if (!marco || !marco.contentWindow) return;
+    try { marco.contentWindow.postMessage(JSON.stringify(Object.assign({ event: orden, id: 1, channel: "widget" }, datos)), "https://www.youtube-nocookie.com"); } catch (e) {}
+  }
+  function aplicarVolumen() {
+    if (libre) libre.volume = volumen / 100;
+    if (pista && grabada) { clearInterval(subida); pista.volume = volumen / 100; }
+    alVideo("command", { func: "setVolume", args: [volumen] });
+    if (!nivel) return;
+    nivel.textContent = volumen + "%";
+    menos.disabled = volumen <= 0;
+    mas.disabled = volumen >= 100;
+  }
+  function cambiarVolumen(paso) {
+    volumen = Math.max(0, Math.min(100, volumen + paso));
+    try { localStorage.setItem("laravel-volumen", volumen); } catch (e) {}
+    aplicarVolumen();
+  }
+  if (menos) menos.addEventListener("click", () => cambiarVolumen(-10));
+  if (mas) mas.addEventListener("click", () => cambiarVolumen(10));
+
+  function nota(c, midi, cuando, dura, volumen, onda, ataque, destino) {
+    const osc = c.createOscillator(), gan = c.createGain();
+    osc.type = onda;
+    osc.frequency.value = frecuencia(midi);
+    gan.gain.setValueAtTime(0.0001, cuando);
+    gan.gain.linearRampToValueAtTime(volumen, cuando + ataque);
+    gan.gain.exponentialRampToValueAtTime(0.0001, cuando + dura);
+    osc.connect(gan);
+    gan.connect(destino);
+    osc.start(cuando);
+    osc.stop(cuando + dura + 0.05);
+  }
+
+  // Salida con una entrada de eco suave.
+  function cadena(c, volumen) {
+    const sal = c.createGain(), ent = c.createGain();
+    const retardo = c.createDelay(1), vuelta = c.createGain(), mezcla = c.createGain();
+    sal.gain.value = volumen;
+    sal.connect(c.destination);
+    retardo.delayTime.value = 0.33;
+    vuelta.gain.value = 0.35;
+    mezcla.gain.value = 0.5;
+    ent.connect(sal);
+    ent.connect(retardo);
+    retardo.connect(vuelta);
+    vuelta.connect(retardo);
+    retardo.connect(mezcla);
+    mezcla.connect(sal);
+    return { sal, ent };
+  }
+
+  // Las notas de un paso: el acorde de fondo al empezar cada compás y, a veces, una nota suelta.
+  function tocarPaso(c, k, cuando, sal, ent) {
+    const acorde = ACORDES[Math.floor(k / 16) % ACORDES.length], p = k % 16;
+    if (p === 0) acorde.forEach(m => nota(c, m, cuando, 16 * PASO + 1.5, 0.035, "sine", 1.6, sal));
+    if (Math.random() < (p % 2 === 0 ? 0.85 : 0.3)) {
+      const m = acorde[Math.floor(Math.random() * 4)] + (Math.random() < 0.5 ? 12 : 24);
+      nota(c, m, cuando, 1.4, 0.05, "triangle", 0.01, ent);
+    }
+  }
+
+  function wav(muestras, tasa) {
+    const datos = new DataView(new ArrayBuffer(44 + muestras.length * 2));
+    const letras = (pos, t) => { for (let i = 0; i < t.length; i++) datos.setUint8(pos + i, t.charCodeAt(i)); };
+    letras(0, "RIFF"); datos.setUint32(4, 36 + muestras.length * 2, true); letras(8, "WAVEfmt ");
+    datos.setUint32(16, 16, true); datos.setUint16(20, 1, true); datos.setUint16(22, 1, true);
+    datos.setUint32(24, tasa, true); datos.setUint32(28, tasa * 2, true);
+    datos.setUint16(32, 2, true); datos.setUint16(34, 16, true);
+    letras(36, "data"); datos.setUint32(40, muestras.length * 2, true);
+    for (let i = 0; i < muestras.length; i++)
+      datos.setInt16(44 + i * 2, Math.max(-1, Math.min(1, muestras[i])) * 32767, true);
+    return URL.createObjectURL(new Blob([datos], { type: "audio/wav" }));
+  }
+
+  // Compone la pieza entera fuera de línea y la devuelve como audio que empalma consigo mismo.
+  function grabar() {
+    let c, tasa = 24000;
+    try { c = new Fuera(1, Math.ceil((LARGO + COLA) * tasa), tasa); }
+    catch (e) { tasa = 44100; c = new Fuera(1, Math.ceil((LARGO + COLA) * tasa), tasa); }
+    const { sal, ent } = cadena(c, VOLUMEN);
+    for (let k = 0; k < PASOS; k++) tocarPaso(c, k, k * PASO, sal, ent);
+    return new Promise((bien, mal) => {
+      c.oncomplete = e => bien(e.renderedBuffer);
+      const promesa = c.startRendering();
+      if (promesa && promesa.catch) promesa.catch(mal);
+    }).then(bufer => {
+      const d = bufer.getChannelData(0), n = Math.round(LARGO * tasa);
+      for (let i = 0; i + n < d.length; i++) d[i] += d[n + i];
+      let pico = 0;
+      for (let i = 0; i < n; i++) pico = Math.max(pico, Math.abs(d[i]));
+      if (pico > 0) for (let i = 0; i < n; i++) d[i] *= 0.4 / pico;   // volumen parejo, sin saturar
+      return wav(d.subarray(0, n), tasa);
+    });
+  }
+
+  function pintar() {
+    window.rotular(boton, "nota", preparando && fuente === "compuesta" ? "Preparando…" : "Música");
+    boton.setAttribute("aria-pressed", activo);
+    boton.classList.toggle("elegido", activo);
+    if (barra) barra.hidden = !activo;
+    if (!caja) return;
+    caja.hidden = !activo && !aviso;
+    if (aviso) credito.textContent = aviso;
+    else if (fuente === "libre")
+      credito.innerHTML = "«" + PISTAS[numero][0] + "», de Kevin MacLeod (incompetech.com). Licencia " +
+        '<a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>.';
+    else if (fuente === "youtube")
+      credito.textContent = "Video de Chill Music Lab en YouTube. Necesita internet y se corta al bloquear la pantalla.";
+    else credito.textContent = "Música generada por la página. Funciona sin internet.";
+  }
+
+  // Pistas libres: un <audio> que pasa de una pista a la siguiente.
+  function ponerPista() {
+    cambiando = true;
+    libre.src = PISTAS[numero][1];
+    if ("mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({ title: PISTAS[numero][0], artist: "Kevin MacLeod (incompetech.com)" });
+  }
+  function tocarLibre() {
+    if (!libre) {
+      libre = document.createElement("audio");
+      libre.preload = "none";
+      libre.volume = volumen / 100;
+      libre.addEventListener("ended", () => {
+        numero = (numero + 1) % PISTAS.length;
+        ponerPista();
+        libre.play().catch(() => {});
+        pintar();
+      });
+      libre.addEventListener("playing", () => { cambiando = false; });
+      libre.addEventListener("error", () => {
+        if (fuente !== "libre" || !activo) return;
+        apagar();
+        aviso = "No se pudo cargar la pista. Elige otra música o revisa la conexión.";
+        pintar();
+      });
+      libre.addEventListener("pause", () => {          // pausada desde fuera
+        if (activo && fuente === "libre" && !libre.ended && !cambiando) { activo = false; pintar(); }
+      });
+      libre.addEventListener("play", () => { if (!activo && fuente === "libre") { activo = true; pintar(); } });
+      document.body.append(libre);
+      ponerPista();
+    }
+    libre.play().catch(() => {});
+  }
+
+  // YouTube: el reproductor oficial, a la vista (no se descarga nada del video).
+  function tocarVideo() {
+    if (location.protocol === "file:" || navigator.onLine === false)
+      aviso = location.protocol === "file:"
+        ? "YouTube solo funciona en el sitio publicado, no al abrir el archivo desde el disco."
+        : "Sin internet: YouTube no está disponible. Elige otra música.";
+    video.hidden = false;
+    video.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO + "?autoplay=1&loop=1&playlist=" + VIDEO +
+      "&enablejsapi=1" + (location.origin && location.origin !== "null" ? "&origin=" + encodeURIComponent(location.origin) : "") +
+      '" title="Música para concentrarse (YouTube)" allow="autoplay; encrypted-media; picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    // El reproductor tarda en estar listo: se le dice el volumen al cargar y un poco después.
+    const marco = video.querySelector("iframe"), decir = () => { if (marco.isConnected) { alVideo("listening"); aplicarVolumen(); } };
+    marco.addEventListener("load", () => [0, 1500, 4000].forEach(ms => setTimeout(decir, ms)));
+  }
+
+  // Calla la fuente que esté sonando, sin cambiar si la música está activada.
+  function callar() {
+    clearInterval(subida);
+    clearInterval(reloj);
+    enVivo = false;
+    if (pista) pista.pause();
+    if (libre) { cambiando = true; libre.pause(); }
+    if (video) { video.innerHTML = ""; video.hidden = true; }
+  }
+
+  // Respaldo (navegadores sin grabación fuera de línea): toca en directo, como antes.
+  function programar() {
+    while (siguiente < ctx.currentTime + 0.6) {
+      tocarPaso(ctx, paso, siguiente, salida, eco);
+      siguiente += PASO;
+      paso++;
+    }
+  }
+  function tocarEnVivo() {
+    enVivo = true;
+    siguiente = ctx.currentTime + 0.1;
+    programar();
+    reloj = setInterval(programar, 200);
+  }
+
+  function sonar() {
+    if ("mediaSession" in navigator && window.MediaMetadata)
+      navigator.mediaSession.metadata = new MediaMetadata({ title: "Música ambiental", artist: "Laravel 13 con un agente" });
+    clearInterval(subida);
+    pista.volume = 0;
+    const tope = volumen / 100;
+    subida = setInterval(() => {                       // entrada suave
+      pista.volume = Math.min(tope, pista.volume + 0.05);
+      if (pista.volume >= tope) clearInterval(subida);
+    }, 75);
+    return pista.play();
+  }
+
+  function encender() {
+    activo = true;
+    if (!ctx) {
+      ctx = new Contexto();
+      const partes = cadena(ctx, VOLUMEN);
+      salida = partes.sal;
+      eco = partes.ent;
+    }
+    ctx.resume();
+    aviso = "";
+    if (fuente === "libre") return tocarLibre();
+    if (fuente === "youtube") return tocarVideo();
+    if (grabada) { sonar().catch(() => {}); return; }
+    if (!Fuera) { if (!enVivo) tocarEnVivo(); return; }
+    if (preparando) return;
+    preparando = true;
+    // El <audio> debe arrancar dentro del clic: empieza con un instante de silencio y luego cambia.
+    pista = document.createElement("audio");
+    pista.loop = true;
+    pista.src = wav(new Float32Array(2400), 24000);
+    pista.play().catch(() => {});
+    document.body.append(pista);
+    grabar().then(url => {
+      preparando = false;
+      grabada = true;
+      pista.src = url;
+      pista.addEventListener("pause", () => { if (activo && fuente === "compuesta") { activo = false; pintar(); } });   // pausada desde fuera
+      pista.addEventListener("play", () => { if (!activo && fuente === "compuesta") { activo = true; pintar(); } });
+      if (activo && fuente === "compuesta") return sonar();
+    }).catch(() => {                                   // no se pudo grabar o reproducir: en directo
+      preparando = false;
+      if (!grabada && activo && fuente === "compuesta" && !enVivo) tocarEnVivo();
+    }).then(pintar);
+  }
+
+  function apagar() {
+    activo = false;
+    aviso = "";
+    callar();
+    setTimeout(() => { if (!activo && ctx) ctx.suspend(); }, 1600);
+  }
+
+  boton.addEventListener("click", () => {
+    activo ? apagar() : encender();
+    pintar();
+  });
+  // Cambiar de música: se recuerda y, si estaba sonando, sigue con la nueva.
+  if (lista) lista.addEventListener("change", () => {
+    const sonaba = activo;
+    callar();
+    fuente = FUENTES.includes(lista.value) ? lista.value : "libre";
+    try { localStorage.setItem("laravel-musica", fuente); } catch (e) {}
+    aviso = "";
+    if (sonaba) encender();
+    pintar();
+  });
+  // Al volver a la página, reactiva el sonido del laboratorio si el navegador lo había dormido.
+  document.addEventListener("visibilitychange", () => {
+    if (ctx && activo && !document.hidden) ctx.resume();
+  });
+  aplicarVolumen();
+  pintar();
+
+  // Sonido del laboratorio: una nota por resultado posible; más probable = más fuerte;
+  // amplitud negativa = una octava más grave.
+  const escala = n => (n === 2 ? [72, 79] : [72, 76, 79, 84]);
+  window.sonido = {
+    estado(est) {
+      if (!activo || !ctx) return;
+      const notas = escala(est.length);
+      est.forEach((a, i) => {
+        const p = a * a;
+        if (p > 0.001) nota(ctx, notas[i] - (a < 0 ? 12 : 0), ctx.currentTime + 0.02 + i * 0.07, 1.2,
+                            0.03 + 0.15 * p, a < 0 ? "triangle" : "sine", 0.01, eco);
+      });
+    },
+    medida(i, total) {
+      if (!activo || !ctx) return;
+      const m = escala(total)[i] + 12;
+      nota(ctx, m, ctx.currentTime + 0.02, 0.9, 0.16, "sine", 0.005, eco);
+      nota(ctx, m + 7, ctx.currentTime + 0.1, 0.9, 0.08, "sine", 0.005, eco);
+    },
+  };
+})();
+</script>
+<script>// Voz que lee las páginas. Usa la voz en español del propio navegador
+// (Web Speech API): no hay archivos de audio ni servicios externos.
+(function () {
+  if (typeof document === "undefined") return;
+  const boton = document.getElementById("voz");
+  if (!boton) return;
+  if (!("speechSynthesis" in window)) { boton.hidden = true; return; }
+
+  let activa = false, voz = null, muda = false;
+  const lista = document.getElementById("voz-cual");
+  const HOMBRE = /ra[uú]l|pablo|jorge|diego|[aá]lvaro|juan|carlos|enrique|miguel|andr[eé]s|(?<!fe)male/i;
+  const recordada = () => { try { return localStorage.getItem("laravel-voz"); } catch (e) { return null; } };
+
+  // Orden: primero las voces de mujer (por nombre), luego por país. Si el usuario eligió una, esa.
+  function elegirVoz() {
+    const voces = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("es"));
+    const preferida = ["es-mx", "es-us", "es-419", "es-bo", "es-ar", "es-co", "es-es"];
+    const orden = v => {
+      const i = preferida.indexOf(v.lang.toLowerCase().replace("_", "-"));
+      return (HOMBRE.test(v.name) ? 100 : 0) + (i < 0 ? preferida.length : i);
+    };
+    voces.sort((a, b) => orden(a) - orden(b));
+    voz = voces.find(v => v.name === recordada()) || voces[0] || null;
+    if (!lista) return;
+    lista.replaceChildren(...voces.map(v => {
+      const o = document.createElement("option");
+      o.value = v.name;
+      o.textContent = v.name.replace(/^(Microsoft|Google) /, "").replace(/ Online \(Natural\)/, "") +
+        (v.name.includes(v.lang) ? "" : " · " + v.lang);
+      o.selected = v === voz;
+      return o;
+    }));
+    lista.hidden = !activa || voces.length < 2;
+  }
+  elegirVoz();
+  speechSynthesis.addEventListener("voiceschanged", elegirVoz);
+  if (lista) lista.addEventListener("change", () => {
+    try { localStorage.setItem("laravel-voz", lista.value); } catch (e) {}
+    elegirVoz();
+    decir("Esta es la voz elegida.");
+  });
+
+  // Adapta el texto de pantalla para que se lea bien en voz alta.
+  // bits = true en el laboratorio: "01" se lee "cero uno" y no "uno".
+  const SOLO = "(?<![\\d.,])", SIGUE = "(?![.,]?\\d| ve[cz]| %)";
+  const PAR = new RegExp(SOLO + "\\b([01])([01])\\b" + SIGUE, "g");
+  const CERO = new RegExp(SOLO + "\\b0\\b" + SIGUE, "g"), UNO = new RegExp(SOLO + "\\b1\\b" + SIGUE, "g");
+  const paraVoz = (t, bits) => (bits ? t.replace(PAR, "$1 $2").replace(CERO, "cero").replace(UNO, "uno") : t)
+    .replace(/https?:\/\/\S+/g, "enlace en pantalla")
+    .replace(/\|([^|>\s]+)>/g, "ket $1")
+    .replace(/⊗/g, " tensor ").replace(/√/g, "raíz de ").replace(/²/g, " al cuadrado").replace(/†/g, " daga")
+    .replace(/[«»]/g, "")
+    .replace(/·/g, ", ")
+    .replace(/→/g, ", entonces, ")
+    .replace(/f\(x\)/g, "efe de equis")
+    .replace(/\.py\b/g, " punto pai").replace(/\.md\b/g, " punto eme de").replace(/\.jsonl?\b/g, " punto yeison")
+    .replace(/\*/g, " ").replace(/≥/g, " mayor o igual a ").replace(/≤/g, " menor o igual a ")
+    .replace(/\bCNOT\b/g, "ce not")
+    .replace(/\bq0\b/g, "q cero")
+    .replace(/\bq1\b/g, "q uno");
+
+  let pendiente = Promise.resolve();          // termina cuando acaba la frase en curso
+
+  let lectura = 0;
+
+  function decir(texto, bits) {
+    if (!activa || muda || !texto) return (pendiente = Promise.resolve());
+    speechSynthesis.cancel();                 // si pulsan rápido, se queda con lo último
+    const frase = new SpeechSynthesisUtterance(paraVoz(texto, bits));
+    frase.lang = voz ? voz.lang : "es-ES";
+    if (voz) frase.voice = voz;
+    frase.rate = 1.05;
+    pendiente = new Promise(listo => {
+      frase.onend = frase.onerror = listo;
+      setTimeout(listo, 5000 + texto.length * 110);   // por si el navegador no avisa del final
+    });
+    speechSynthesis.speak(frase);
+    return pendiente;
+  }
+
+  // Texto largo: frase por frase (algunos navegadores cortan las frases muy largas).
+  async function leer(texto, bits) {
+    const mia = ++lectura;
+    for (const trozo of texto.split(/(?<=[.!?:;])\s+/)) {
+      if (mia !== lectura || !activa) return;
+      await decir(trozo, bits);
+    }
+  }
+
+  function poner(valor) {
+    activa = valor;
+    boton.setAttribute("aria-pressed", activa);
+    boton.classList.toggle("elegido", activa);
+    if (!activa) speechSynthesis.cancel();
+    if (lista) lista.hidden = !activa || lista.options.length < 2;
+  }
+
+  boton.addEventListener("click", () => {
+    poner(!activa);
+    if (activa) decir("Voz activada. Pulsa Narración guiada y te leo esta página.");
+  });
+  addEventListener("pagehide", () => speechSynthesis.cancel());
+
+  window.narrador = {
+    decir, leer, paraVoz,
+    fin: () => pendiente,
+    activa: () => activa,
+    activar: () => { if (!activa) poner(true); },
+    callar: () => { lectura++; speechSynthesis.cancel(); },
+    silenciar: valor => { muda = valor; if (muda) { lectura++; speechSynthesis.cancel(); } },   // mientras suena la narración grabada
+  };
+})();
+</script>
+<script>// Narración guiada (controles en el menú): lee en voz alta la página que se está viendo, bloque
+// por bloque, resaltando lo que lee. Cuando llega a un simulador, ejecuta su recorrido y sigue.
+//
+// Dos formas de sonar:
+//  - Grabada: si existe audio/<sección>.mp3 (lo crea generar_audio.py) se reproduce ese archivo.
+//    Es audio normal, así que sigue sonando con el celular bloqueado; la página se pone al día
+//    (resaltado y botones del simulador) según el segundo por el que va.
+//  - Voz del navegador: si no hay grabación o el texto cambió desde que se grabó.
+(function () {
+  if (typeof document === "undefined") return;
+  const boton = document.getElementById("narrar");
+  const atras = document.getElementById("narra-atras"), adelante = document.getElementById("narra-adelante");
+  const pausaBoton = document.getElementById("narra-pausa");
+  if (!boton) return;
+  const pausa = ms => new Promise(listo => setTimeout(listo, ms));
+  const N = () => window.narrador;
+  const GRABADO = window.GRABADO || {};
+
+  let activo = false, lista = [], indice = 0, vuelta = 0, simulador = null, cortar = () => {};
+  let pausado = false, reanudar = () => {};
+  let candado = null, pidiendo = false, pausaSola = false;
+  let pista = null, grab = null, marcas = [], labActual = null, hechos = 0, reloj;   // narración grabada
+
+  function textoDe(el) {
+    if (el.tagName === "TR") return [...el.cells].map(c => c.textContent.trim()).filter(Boolean).join(". ");
+    return el.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  // En el laboratorio "10" es un resultado de dos qubits: se lee "uno cero", no "diez".
+  const conBits = el => !!el.closest("#laboratorio");
+
+  function bloques(seccion) {
+    return [...seccion.querySelectorAll("h1,h2,h3,p,li,tr,.lab")].filter(el => {
+      if (el.closest("details,.lab-guia")) return false;
+      if (el.matches(".lab")) return !!el.guia;
+      if (el.closest(".lab")) return false;
+      if (el.parentElement.closest("li,p,tr")) return false;      // ya se lee con su contenedor
+      return textoDe(el).length > 0;
+    });
+  }
+
+  // Huella del texto de una página: si cambia, la grabación ya no corresponde y no se usa.
+  function huella(bloquesDe) {
+    const texto = JSON.stringify(bloquesDe.map(el =>
+      el.matches(".lab") ? el.guia.pasos.map(p => p.di || "#" + p.pulsa) : textoDe(el)));
+    let h = 5381;
+    for (let i = 0; i < texto.length; i++) h = (Math.imul(h, 33) ^ texto.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  // En la grabación no se puede decir un resultado que sale al azar: se dice que se mire la pantalla.
+  function sinAzar(texto) {
+    if (texto.startsWith("100 mediciones"))
+      return "100 mediciones, cada una partiendo de este mismo estado. Mira en la pantalla cuántas veces salió cada resultado.";
+    if (texto.includes("al azar"))
+      return "Salió un resultado al azar: míralo en la pantalla. El estado quedó en ese valor y la superposición se perdió.";
+    return texto;
+  }
+
+  // Guion completo para grabar (lo usa generar_audio.py abriendo la página con ?guion).
+  function guion() {
+    const decir = (t, bits) => (N() ? N().paraVoz(t, bits) : t);
+    const todo = {};
+    document.querySelectorAll("main > section").forEach(seccion => {
+      const bs = bloques(seccion);
+      todo[seccion.id] = { h: huella(bs), clips: bs.map(el => {
+        if (!el.matches(".lab")) return decir(textoDe(el), conBits(el));
+        el.guia.reiniciar();
+        const pasos = el.guia.pasos.map((p, k) => {
+          if (p.di) return decir(p.di, true);
+          el.guia.aplicar(k);
+          return decir(sinAzar(el.querySelector(".lab-msg").textContent), true);
+        });
+        el.guia.reiniciar();
+        return pasos;
+      }) };
+    });
+    return todo;
+  }
+  if (/[?&]guion\b/.test(location.search)) {
+    const caja = document.createElement("pre");
+    caja.id = "guion";
+    caja.textContent = JSON.stringify(guion());
+    document.body.append(caja);
+    return;
+  }
+
+  // Con la voz del navegador, pide al celular que no apague la pantalla: bloqueada, se corta.
+  // (Solo funciona en páginas https.) Con la narración grabada no hace falta.
+  function vigilia() {
+    const hace = activo && !grab && !pausado && !document.hidden;
+    if (!hace) {
+      if (candado) { candado.release().catch(() => {}); candado = null; }
+    } else if (!candado && !pidiendo && navigator.wakeLock) {
+      pidiendo = true;
+      navigator.wakeLock.request("screen").then(c => {
+        pidiendo = false;
+        candado = c;
+        c.addEventListener("release", () => { if (candado === c) candado = null; });
+        vigilia();                    // por si se detuvo mientras se pedía
+      }, () => { pidiendo = false; });
+    }
+  }
+
+  function limpiar() {
+    document.querySelectorAll(".leyendo").forEach(el => el.classList.remove("leyendo"));
+    if (simulador) { simulador.guia.detener(); simulador = null; }
+  }
+
+  function pintar() {
+    window.rotular(boton, activo ? "stop" : "play", activo ? "Detener narración" : "Narración guiada");
+    boton.classList.toggle("elegido", activo);
+    boton.setAttribute("aria-pressed", activo);
+    atras.disabled = adelante.disabled = pausaBoton.disabled = !activo;
+    window.rotular(pausaBoton, pausado ? "play" : "pausa", pausado ? "Continuar" : "Pausa");
+    pausaBoton.setAttribute("aria-label", pausado ? "Continuar" : "Pausa");
+    pausaBoton.classList.toggle("elegido", pausado);
+    pausaBoton.setAttribute("aria-pressed", pausado);
+    vigilia();
+  }
+
+  // Deja marcado (sin leer) el bloque donde está la narración.
+  function marcar() {
+    const el = lista[indice];
+    if (!el) return;
+    if (!el.matches(".lab")) el.classList.add("leyendo");
+    el.scrollIntoView({ behavior: "smooth", block: el.matches(".lab") ? "start" : "center" });
+  }
+
+  // ---------- Narración grabada ----------
+  const inicioDe = b => (Array.isArray(b) ? b[0] : b);
+
+  // Pone la página al día con el segundo por el que va el audio.
+  function sincronizar() {
+    if (!activo || !grab) return;
+    const t = pista.currentTime + 0.05;
+    let i = 0;
+    while (i + 1 < grab.b.length && inicioDe(grab.b[i + 1]) <= t) i++;
+    const el = lista[i], esLab = el.matches(".lab");
+    if (i !== indice) {
+      document.querySelectorAll(".leyendo").forEach(x => x.classList.remove("leyendo"));
+      indice = i;
+      if (!esLab) el.classList.add("leyendo");
+      el.scrollIntoView({ behavior: "smooth", block: esLab ? "start" : "center" });
+    }
+    if (esLab) {
+      const tiempos = grab.b[i];
+      let k = 0;
+      while (k < tiempos.length && tiempos[k] <= t) k++;
+      if (labActual !== el || k < hechos) { el.guia.reiniciar(); labActual = el; hechos = 0; }
+      while (hechos < k) el.guia.aplicar(hechos++);
+    }
+  }
+
+  function soltarGrabado() {
+    clearInterval(reloj);
+    if (pista) pista.pause();
+    if (N()) N().silenciar(false);
+    grab = null;
+    labActual = null;
+  }
+
+  // Si el archivo no está o no se puede reproducir, sigue con la voz del navegador.
+  function alFallar(id) {
+    if (!activo || !grab) return;
+    delete GRABADO[id];
+    soltarGrabado();
+    limpiar();
+    indice = 0;
+    correrVoz();
+  }
+
+  function correrGrabado(id) {
+    grab = GRABADO[id];
+    indice = -1;
+    labActual = null;
+    marcas = [];                                       // puntos a los que saltan Atrás y Adelante
+    grab.b.forEach((b, i) => {
+      if (!Array.isArray(b)) marcas.push(b);
+      else b.forEach((t, k) => { if (k === 0 || lista[i].guia.pasos[k].di) marcas.push(t); });
+    });
+    if (!pista) {
+      pista = document.createElement("audio");
+      pista.preload = "auto";
+      document.body.append(pista);
+      pista.addEventListener("timeupdate", sincronizar);
+      pista.addEventListener("ended", detener);
+      pista.addEventListener("error", () => alFallar(pista.dataset.seccion));
+      // Pausa o reanudación hechas desde fuera (pantalla de bloqueo, auriculares).
+      pista.addEventListener("pause", () => { if (activo && grab && !pausado && !pista.ended) { pausado = true; pintar(); } });
+      pista.addEventListener("play", () => { if (activo && grab && pausado) { pausado = false; pintar(); } });
+    }
+    if (N()) N().silenciar(true);                      // los botones del simulador no hablan encima
+    pista.dataset.seccion = id;
+    if (pista.getAttribute("src") !== grab.a) pista.src = grab.a;
+    else pista.currentTime = 0;
+    pista.play().catch(e => { if (e && e.name !== "AbortError") alFallar(id); });
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      const titulo = lista[0] ? textoDe(lista[0]) : "Narración";
+      navigator.mediaSession.metadata = new MediaMetadata({ title: titulo, artist: "Laravel 13 con un agente" });
+    }
+    reloj = setInterval(sincronizar, 200);
+    sincronizar();
+  }
+
+  // ---------- Controles ----------
+  function alternarPausa() {
+    if (!activo) return;
+    pausado = !pausado;
+    if (grab) {                       // la grabación continúa en el mismo segundo
+      pausado ? pista.pause() : pista.play().catch(() => {});
+    } else if (pausado) {
+      vuelta++;                       // corta el bloque en curso; al continuar se repite desde su inicio
+      if (N()) N().callar();
+      limpiar();
+      cortar();
+      marcar();
+    } else {
+      limpiar();
+      reanudar();
+    }
+    pintar();
+  }
+
+  function detener() {
+    if (!activo) return;
+    activo = false;
+    pausado = false;
+    pausaSola = false;
+    if (grab) soltarGrabado();
+    reanudar();
+    vuelta++;
+    if (N()) N().callar();
+    limpiar();
+    cortar();
+    pintar();
+    if (window.detenerGuia === detener) window.detenerGuia = null;
+  }
+
+  function saltar(cuanto) {
+    if (!activo) return;
+    if (grab) {
+      const t = pista.currentTime;
+      const destino = cuanto > 0 ? marcas.find(m => m > t + 0.1)
+                                 : [...marcas].reverse().find(m => m < t - 2) || 0;
+      if (destino == null) { detener(); return; }
+      pista.currentTime = destino;
+      sincronizar();
+      return;
+    }
+    indice = Math.max(0, indice + cuanto);
+    vuelta++;                         // invalida el bloque en curso
+    if (N()) N().callar();
+    limpiar();
+    cortar();
+    if (pausado) marcar();
+  }
+
+  async function correrVoz() {
+    if (N()) N().activar();
+    pintar();
+    while (activo && indice < lista.length) {
+      if (pausado) { await new Promise(listo => (reanudar = listo)); continue; }
+      const el = lista[indice], mia = ++vuelta;
+      const corte = new Promise(listo => (cortar = listo));
+      let trabajo;
+      if (el.matches(".lab")) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        simulador = el;
+        trabajo = el.guia.correr(true).then(() => pausa(700));
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("leyendo");
+        const texto = textoDe(el);
+        trabajo = Promise.all([N() ? N().leer(texto, conBits(el)) : Promise.resolve(),
+          pausa(N() && N().activa() ? 350 : Math.max(1500, texto.length * 55))]);
+      }
+      await Promise.race([trabajo, corte]);
+      if (mia !== vuelta) continue;   // saltaron o detuvieron: el índice ya está donde debe
+      el.classList.remove("leyendo");
+      simulador = null;
+      indice++;
+    }
+    if (activo && !grab) detener();
+  }
+
+  function correr() {
+    if (window.detenerGuia) window.detenerGuia();
+    const seccion = document.querySelector("main > section.visible") || document.querySelector("main > section");
+    lista = bloques(seccion);
+    indice = 0;
+    activo = true;
+    window.detenerGuia = detener;
+    const g = GRABADO[seccion.id];
+    if (g && g.b.length === lista.length && g.h === huella(lista)) correrGrabado(seccion.id);
+    pintar();
+    if (!grab) correrVoz();
+  }
+
+  boton.addEventListener("click", () => (activo ? detener() : correr()));
+  atras.addEventListener("click", () => saltar(-1));
+  pausaBoton.addEventListener("click", () => { pausaSola = false; alternarPausa(); });
+  adelante.addEventListener("click", () => saltar(1));
+  // Con la voz del navegador, si bloquean el celular o cambian de aplicación la voz se corta:
+  // se pausa sola en ese párrafo y continúa al volver. La grabación sigue sonando.
+  document.addEventListener("visibilitychange", () => {
+    if (!activo) return;
+    if (grab) { if (!document.hidden) sincronizar(); return; }
+    if (document.hidden && !pausado) { pausaSola = true; alternarPausa(); }
+    else if (!document.hidden && pausado && pausaSola) { pausaSola = false; alternarPausa(); }
+    else vigilia();
+  });
+  addEventListener("hashchange", detener);
+  pintar();
+})();
+</script>
+<script>// Temporizador de estudio: bloques cortos con una meta, descanso de 5 minutos y consejos para no
+// adormecerse. El botón del menú abre y cierra el panel; con el reloj en marcha, el botón muestra
+// el tiempo que falta. Todo se guarda en el navegador: si se recarga la página, el reloj sigue.
+(function () {
+  if (typeof document === "undefined") return;
+  const $ = id => document.getElementById(id);
+  const boton = $("estudio"), caja = $("estudio-caja");
+  if (!boton || !caja) return;
+  const reloj = $("estudio-reloj"), rotulo = $("estudio-fase"), meta = $("estudio-meta"), largo = $("estudio-largo");
+  const accion = $("estudio-accion"), parar = $("estudio-parar"), consejo = $("estudio-consejo"), cuenta = $("estudio-cuenta");
+
+  const DESCANSO = 5, CLAVE = "laravel-estudio", TITULO = document.title;
+  const CONSEJOS = [
+    "Lee un párrafo, tapa la pantalla y explícalo con tus palabras.",
+    "Antes de ver un resultado, intenta adivinarlo.",
+    "¿Bostezas? El paso es muy grande: vuelve a algo más simple.",
+    "Haz algo con las manos: escribe una orden artisan o avanza en la práctica.",
+    "Falta poco. Piensa qué frase dirás al terminar.",
+  ];
+  // fase: "quieto", "estudio", "descanso" o "listo" (terminó el descanso y espera otro bloque).
+  let e = { fase: "quieto", fin: 0, resto: 0, pausado: false, minutos: 20, meta: "", dia: "", bloques: 0 };
+  let abierta = false, tictac = null, ctx = null;
+
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(e)); } catch (x) {} };
+  try { e = Object.assign(e, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (x) {}
+  if (![10, 20, 25, 30, 40].includes(e.minutos)) e.minutos = 20;
+  if (!["quieto", "estudio", "descanso", "listo"].includes(e.fase)) e.fase = "quieto";
+  meta.value = e.meta || "";
+  largo.value = e.minutos;
+
+  const enMarcha = () => e.fase === "estudio" || e.fase === "descanso";
+  const falta = () => (e.pausado ? e.resto : Math.max(0, e.fin - Date.now()));
+  const total = () => (e.fase === "descanso" ? DESCANSO : e.minutos) * 60000;
+  const texto = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+  // Aviso suave de tres notas (y vibración en el celular) al terminar un bloque o un descanso.
+  function avisar() {
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (x) {}
+    if (!ctx) return;
+    ctx.resume();
+    [72, 76, 79].forEach((m, i) => {
+      const osc = ctx.createOscillator(), gan = ctx.createGain(), t = ctx.currentTime + 0.05 + i * 0.28;
+      osc.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+      gan.gain.setValueAtTime(0.0001, t);
+      gan.gain.linearRampToValueAtTime(0.25, t + 0.02);
+      gan.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      osc.connect(gan); gan.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 1);
+    });
+  }
+
+  function empezar(fase) {
+    e.fase = fase;
+    e.pausado = false;
+    e.fin = Date.now() + total();
+  }
+
+  function pintar() {
+    const marcha = enMarcha(), ms = marcha ? falta() : e.minutos * 60000;
+    reloj.textContent = texto(ms);
+    rotulo.textContent = e.pausado ? "En pausa" : e.fase === "estudio" ? "Estudio" : e.fase === "descanso" ? "Descanso" : "Listo para empezar";
+    window.rotular(boton, "reloj", marcha ? texto(ms) : "Estudiar");
+    boton.classList.toggle("elegido", marcha);
+    boton.classList.toggle("quieto", !marcha);
+    boton.setAttribute("aria-expanded", abierta);
+    caja.hidden = !abierta;
+    accion.textContent = !marcha ? (e.fase === "listo" ? "Empezar otro bloque" : "Empezar") : e.pausado ? "Seguir" : "Pausa";
+    parar.hidden = !marcha;
+    largo.disabled = marcha;
+    if (e.fase === "estudio")
+      consejo.textContent = CONSEJOS[Math.floor((total() - ms) / 300000) % CONSEJOS.length];
+    else if (e.fase === "descanso")
+      consejo.textContent = "Bloque terminado. Di en voz alta, en una frase, qué aprendiste. Ahora párate, toma agua y deja el celular.";
+    else if (e.fase === "listo")
+      consejo.textContent = "Se acabó el descanso. Escribe la meta del siguiente bloque y empieza.";
+    else consejo.textContent = "Escribe una meta pequeña y empieza. Estudia sentado derecho o de pie, con agua cerca.";
+    cuenta.textContent = "Bloques de hoy: " + e.bloques;
+    document.title = marcha ? texto(ms) + " · " + (e.fase === "estudio" ? "Estudio" : "Descanso") + " — " + TITULO : TITULO;
+  }
+
+  function tic() {
+    if (e.dia !== hoy()) { e.dia = hoy(); e.bloques = 0; guardar(); }
+    if (enMarcha() && !e.pausado && falta() <= 0) {
+      if (e.fase === "estudio") { e.bloques++; empezar("descanso"); }   // el descanso empieza solo
+      else e.fase = "listo";                                            // el estudio no: espera a la persona
+      abierta = true;
+      guardar();
+      avisar();
+    }
+    if (enMarcha() && !e.pausado) { if (!tictac) tictac = setInterval(tic, 500); }
+    else { clearInterval(tictac); tictac = null; }
+    pintar();
+  }
+
+  boton.addEventListener("click", () => { abierta = !abierta; pintar(); });
+  accion.addEventListener("click", () => {
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (!ctx && Contexto) ctx = new Contexto();          // se crea dentro de un clic para que pueda sonar después
+    if (!enMarcha()) empezar("estudio");
+    else if (e.pausado) { e.pausado = false; e.fin = Date.now() + e.resto; }
+    else { e.resto = falta(); e.pausado = true; }
+    guardar();
+    tic();
+  });
+  parar.addEventListener("click", () => { e.fase = "quieto"; e.pausado = false; guardar(); tic(); });
+  meta.addEventListener("input", () => { e.meta = meta.value; guardar(); });
+  largo.addEventListener("change", () => { e.minutos = parseInt(largo.value, 10) || 20; guardar(); pintar(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tic(); });
+  tic();
+})();
+</script>
+</body>
+</html>
