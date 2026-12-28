@@ -232,14 +232,25 @@ textarea { width: 100%; font: inherit; padding: 12px; border-radius: 10px;
   <div class="enlaces">
   <a href="#inicio">Inicio</a>
   <a href="#ruta">Ruta y carga horaria</a>
-  <a href="#leccion1">1 · Instalación y estructura</a>
-  <a href="#leccion2">2 · Rutas y controladores</a>
-  <a href="#leccion3">3 · Vistas: Blade o Inertia</a>
-  <a href="#leccion4">4 · Eloquent y migraciones</a>
-  <a href="#leccion5">5 · Validación</a>
-  <a href="#leccion6">6 · Autenticación</a>
-  <a href="#leccion7">7 · Pruebas</a>
-  <a href="#leccion8">8 · IA, colas y despliegue</a>
+  <a href="#leccion1">1 · Instalación y estructura (1/3)</a>
+  <a href="#leccion1-2">1 · Instalación y estructura (2/3)</a>
+  <a href="#leccion1-3">1 · Instalación y estructura (3/3)</a>
+  <a href="#leccion2">2 · Rutas y controladores (1/2)</a>
+  <a href="#leccion2-2">2 · Rutas y controladores (2/2)</a>
+  <a href="#leccion3">3 · Vistas: Blade o Inertia (1/2)</a>
+  <a href="#leccion3-2">3 · Vistas: Blade o Inertia (2/2)</a>
+  <a href="#leccion4">4 · Eloquent y migraciones (1/2)</a>
+  <a href="#leccion4-2">4 · Eloquent y migraciones (2/2)</a>
+  <a href="#leccion5">5 · Validación (1/2)</a>
+  <a href="#leccion5-2">5 · Validación (2/2)</a>
+  <a href="#leccion6">6 · Autenticación (1/2)</a>
+  <a href="#leccion6-2">6 · Autenticación (2/2)</a>
+  <a href="#leccion7">7 · Pruebas (1/2)</a>
+  <a href="#leccion7-2">7 · Pruebas (2/2)</a>
+  <a href="#leccion8">8 · IA, colas y despliegue (1/4)</a>
+  <a href="#leccion8-2">8 · IA, colas y despliegue (2/4)</a>
+  <a href="#leccion8-3">8 · IA, colas y despliegue (3/4)</a>
+  <a href="#leccion8-4">8 · IA, colas y despliegue (4/4)</a>
   <a href="#ejercicios">Ejercicios</a>
   <a href="#chuleta">Chuleta</a>
   <a href="#recursos">Recursos</a>
@@ -257,6 +268,9 @@ El agente escribe buena parte del código. Tú decides qué se hace, lo revisas 
 <h2>Leerlo como página</h2>
 <p>Abre <code>index.html</code> en el navegador: tiene todas las lecciones, <strong>narración guiada</strong> (te lee la página en voz alta),
 música de fondo opcional y un temporizador de estudio. Funciona sin internet.</p>
+<p>Cada lección está partida en <strong>capítulos de unos 4 minutos</strong>. Cada capítulo se puede escuchar con la
+narración grabada y termina con un examen de 3 preguntas: el capítulo siguiente se abre al acertarlas todas.
+Si fallas una, el botón «Repasar» te lleva a la parte que lo explica.</p>
 <h2>Por qué aprenderlo ahora</h2>
 <ul>
 <li><strong>Laravel 13</strong> salió el 17 de marzo de 2026. Pide PHP 8.3 o más nuevo. Cambia poco respecto a la versión 12, así que lo que aprendas dura.</li>
@@ -816,6 +830,9 @@ consultorio, inventario de un almacén, biblioteca de una escuela.</p>
 </section>
 <section id="leccion1">
 <h1>1. Instalación y estructura</h1>
+<p class="cap-info">Capítulo 1 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 3 horas (45 minutos de lectura, 2 horas 15 minutos de práctica).
 <strong>Al terminar tendrás:</strong> un proyecto Laravel 13 funcionando y un agente que conoce ese proyecto.</p>
 <h2>Qué es</h2>
@@ -893,6 +910,21 @@ npm -v
 <p>Otra opción en Windows y macOS es <strong>Laravel Herd</strong>: un instalador con ventanas que trae PHP, Composer y la orden <code>laravel</code>. Está en <a target="_blank" rel="noopener" href="https://herd.laravel.com">herd.laravel.com</a>.</p>
 <p>Si ya tienes un PHP viejo (por ejemplo, el de XAMPP), <code>php -v</code> puede mostrar ese. Laravel 13 no funciona con PHP 8.2 o anterior. Estas órdenes cambian con el tiempo: si alguna falla, compruébala en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/installation">la página de instalación</a>.</p>
 </blockquote>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion1" data-sigue="leccion1-2" data-titulo="1 · Instalación y estructura (2/3)">
+<div class="pregunta" data-correcta="PHP 8.3" data-opciones="PHP 8.2|PHP 8.3|PHP 7.4" data-bien="Correcto. Laravel 13 pide PHP 8.3 o más nuevo. Con PHP 8.2 o anterior no funciona." data-mal="No. Mira la tabla de datos de Laravel 13: una fila dice qué PHP necesita." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> ¿Qué versión de PHP necesitas como mínimo para Laravel 13?</p></div>
+<div class="pregunta" data-correcta="El agente consulta tu proyecto y la documentación de tus versiones, en lugar de responder de memoria" data-opciones="El agente escribe el código más rápido|El agente consulta tu proyecto y la documentación de tus versiones, en lugar de responder de memoria|El agente ya no necesita que apruebes lo que hace" data-bien="Correcto. Boost le deja ver la base de datos, los errores y la documentación de la versión exacta de cada paquete." data-mal="No. Piensa en qué hace el agente sin Boost: responde de memoria y a veces usa código viejo." data-repaso="Qué es"><p><strong>Pregunta 2:</strong> ¿Qué cambia cuando el agente tiene Laravel Boost?</p></div>
+<div class="pregunta" data-correcta="No funciona si ese PHP es 8.2 o anterior" data-opciones="Funciona igual, solo va más lento|No funciona si ese PHP es 8.2 o anterior|Laravel instala solo el PHP correcto" data-bien="Correcto. La terminal puede estar usando ese PHP viejo, y Laravel 13 no funciona con él." data-mal="No. Relee el aviso que está al final de la parte de instalación." data-repaso="Qué necesitas instalar"><p><strong>Pregunta 3:</strong> Escribes php -v y aparece un PHP viejo, por ejemplo el de XAMPP. ¿Qué pasa con Laravel 13?</p></div>
+</div>
+</section>
+<section id="leccion1-2">
+<h1>1. Instalación y estructura <small>(2 de 3)</small></h1>
+<p class="cap-info">Capítulo 2 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Ejemplo mínimo</h2>
 <p>Crea el proyecto. El instalador hace preguntas: elige <strong>PHP</strong> como lenguaje y, por ahora, <strong>sin kit de inicio</strong>
 (los kits se ven en la lección 6). Si las opciones que ves son distintas, compruébalas en la documentación.</p>
@@ -988,6 +1020,21 @@ indica esta orden:</p>
 <pre><code>git add -A
 git commit -m &quot;Proyecto nuevo con Laravel Boost&quot;
 </code></pre>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion1-2" data-sigue="leccion1-3" data-titulo="1 · Instalación y estructura (3/3)">
+<div class="pregunta" data-correcta="El servidor web, el trabajador de colas y Vite" data-opciones="Solo el servidor web|El servidor web, el trabajador de colas y Vite|La base de datos MySQL" data-bien="Correcto. Arranca las tres cosas a la vez. Se detiene con Ctrl + C." data-mal="No. La orden arranca más de una cosa a la vez. Relee el párrafo que sigue a las órdenes." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 1:</strong> ¿Qué arranca la orden composer run dev?</p></div>
+<div class="pregunta" data-correcta=".env" data-opciones="routes/web.php|.env|artisan" data-bien="Correcto. .env tiene los datos propios de tu equipo, como claves y la base de datos." data-mal="No. Busca en la tabla de carpetas el archivo que guarda las claves." data-repaso="Las carpetas"><p><strong>Pregunta 2:</strong> ¿Qué archivo nunca se sube al repositorio?</p></div>
+<div class="pregunta" data-correcta="Conecta al agente con tu proyecto, como un servidor MCP" data-opciones="Conecta al agente con tu proyecto, como un servidor MCP|Compila los estilos y el JavaScript|Crea la base de datos SQLite" data-bien="Correcto. Al instalarlo eliges Claude Code y crea un CLAUDE.md y un .mcp.json con la conexión." data-mal="No. Relee qué crea boost:install y para quién son esos archivos." data-repaso="Conectar el agente"><p><strong>Pregunta 3:</strong> ¿Para qué sirve Laravel Boost en tu proyecto?</p></div>
+</div>
+</section>
+<section id="leccion1-3">
+<h1>1. Instalación y estructura <small>(3 de 3)</small></h1>
+<p class="cap-info">Capítulo 3 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <p>Abre Claude Code en la carpeta del proyecto (orden <code>claude</code>) y pide algo que solo se pueda responder mirando
 tu proyecto:</p>
@@ -1025,9 +1072,18 @@ hasta que veo la página de bienvenida. Nombra cada archivo que participa.
 <li>¿Dónde quedan escritos los errores de la aplicación?</li>
 </ol>
 <p>Siguiente: <a href="#leccion2">2. Rutas y controladores</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion1-3" data-sigue="leccion2" data-titulo="2 · Rutas y controladores (1/2)">
+<div class="pregunta" data-correcta="La comparas con lo que dice php artisan --version" data-opciones="Le crees, porque el agente no se equivoca|La comparas con lo que dice php artisan --version|Le preguntas otra vez lo mismo" data-bien="Correcto. Lo que dice el agente se comprueba con una orden o mirando los archivos." data-mal="No. Revisar es comparar lo que dijo con algo que puedes ver tú mismo." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 1:</strong> Le pides al agente la versión de Laravel de tu proyecto. ¿Cómo compruebas su respuesta?</p></div>
+<div class="pregunta" data-correcta="Con git status: debe decir que no hay cambios" data-opciones="Con git status: debe decir que no hay cambios|Reiniciando el servidor|Abriendo la página de bienvenida" data-bien="Correcto. Por eso guardaste antes el punto de partida con un commit." data-mal="No. Busca en la lista de revisión la orden que muestra los archivos cambiados." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> Le pediste al agente que no cambiara ningún archivo. ¿Cómo compruebas que cumplió?</p></div>
+<div class="pregunta" data-correcta="Para que responda con datos reales de tu proyecto y no de memoria" data-opciones="Para que el agente trabaje más rápido|Para que responda con datos reales de tu proyecto y no de memoria|Para que instale Boost otra vez" data-bien="Correcto. Es una pregunta que solo se puede responder mirando tu proyecto." data-mal="No. Fíjate en qué tipo de pregunta se le hace al agente en ese pedido." data-repaso="Pídeselo al agente"><p><strong>Pregunta 3:</strong> ¿Por qué el primer pedido dice «Usa las herramientas de Laravel Boost»?</p></div>
+</div>
 </section>
 <section id="leccion2">
 <h1>2. Rutas y controladores</h1>
+<p class="cap-info">Capítulo 4 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 4 horas (45 minutos de lectura, 3 horas 15 minutos de práctica).
 <strong>Al terminar tendrás:</strong> las direcciones de la aplicación de tareas y el controlador que las atiende.</p>
 <h2>Qué es</h2>
@@ -1178,6 +1234,21 @@ class TaskController extends Controller
 }
 </code></pre>
 <p>Lo usarás en la lección 6.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion2" data-sigue="leccion2-2" data-titulo="2 · Rutas y controladores (2/2)">
+<div class="pregunta" data-correcta="GET" data-opciones="GET|POST|DELETE" data-bien="Correcto. GET pide una página y no cambia nada." data-mal="No. Busca en la tabla de verbos cuál sirve para pedir una página sin cambiar nada." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> Una persona quiere ver la lista de tareas. ¿Qué verbo usa esa ruta?</p></div>
+<div class="pregunta" data-correcta="store" data-opciones="index|store|update" data-bien="Correcto. POST /tasks es guardar, y eso lo hace store." data-mal="No. Busca en la tabla de rutas de recurso la fila con POST y /tasks." data-repaso="Rutas de recurso"><p><strong>Pregunta 2:</strong> Con Route::resource, ¿qué método del controlador atiende POST /tasks?</p></div>
+<div class="pregunta" data-correcta="Porque si un día cambias la dirección, los enlaces siguen funcionando" data-opciones="Porque es más corto|Porque si un día cambias la dirección, los enlaces siguen funcionando|Porque las direcciones escritas a mano no funcionan en Laravel" data-bien="Correcto. El nombre de la ruta no cambia aunque cambie la dirección." data-mal="No. Piensa en qué pasa con los enlaces cuando cambias una dirección." data-repaso="Rutas de recurso"><p><strong>Pregunta 3:</strong> ¿Por qué conviene escribir route(&#x27;tasks.index&#x27;) en las páginas en lugar de la dirección?</p></div>
+</div>
+</section>
+<section id="leccion2-2">
+<h1>2. Rutas y controladores <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 5 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <p>Antes haz un commit, para poder comparar.</p>
 <pre><code>Convierte TaskController en un controlador de recurso para tareas. Usa solo las acciones
@@ -1212,9 +1283,18 @@ con Boost antes de escribir. Al terminar ejecuta php artisan route:list y muést
 <li>¿Qué verbo se usa para borrar?</li>
 </ol>
 <p>Siguiente: <a href="#leccion3">3. Vistas: Blade o Inertia</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion2-2" data-sigue="leccion3" data-titulo="3 · Vistas: Blade o Inertia (1/2)">
+<div class="pregunta" data-correcta="Qué quieres, qué no quieres todavía y cómo comprobarlo" data-opciones="Qué quieres, qué no quieres todavía y cómo comprobarlo|El nombre del archivo, la línea y el error|Un saludo, el pedido y un agradecimiento" data-bien="Correcto. Así el agente no inventa de más y tú sabes cómo revisar el resultado." data-mal="No. Relee la frase que está justo debajo del pedido." data-repaso="Pídeselo al agente"><p><strong>Pregunta 1:</strong> ¿Qué tres cosas tiene un buen pedido al agente, según esta lección?</p></div>
+<div class="pregunta" data-correcta="Cinco" data-opciones="Siete|Cinco|Una" data-bien="Correcto. Con only() quedan solo las cinco que pediste, sin rutas repetidas." data-mal="No. Cuenta las acciones que pediste en el pedido." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> Pediste solo cinco acciones. ¿Cuántas rutas tasks.* debe mostrar php artisan route:list?</p></div>
+<div class="pregunta" data-correcta="Porque escribir la dirección solo hace peticiones GET" data-opciones="Porque escribir la dirección solo hace peticiones GET|Porque la ruta está rota|Porque hace falta reiniciar el servidor" data-bien="Correcto. POST, PATCH y DELETE se prueban con formularios o con pruebas." data-mal="No. Piensa en qué verbo usa el navegador cuando escribes una dirección." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> ¿Por qué no puedes probar la ruta DELETE escribiendo la dirección en el navegador?</p></div>
+</div>
 </section>
 <section id="leccion3">
 <h1>3. Vistas: Blade o Inertia con React</h1>
+<p class="cap-info">Capítulo 6 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
 <strong>Al terminar tendrás:</strong> la lista y el formulario de tareas, y un criterio para elegir cómo hacer las páginas.</p>
 <h2>Qué es</h2>
@@ -1264,6 +1344,21 @@ página de Inertia con sus datos.</p>
 en los tres caminos. Cambiar después es cambiar solo la capa de las páginas.</p>
 <p>En este curso las lecciones 3 a 5 usan Blade. En la lección 6 verás un kit de inicio, y ahí eliges
 Livewire o React.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion3" data-sigue="leccion3-2" data-titulo="3 · Vistas: Blade o Inertia (2/2)">
+<div class="pregunta" data-correcta="Blade" data-opciones="Blade|Inertia con React|Laravel como API" data-bien="Correcto. La regla práctica es empezar con Blade. Lo demás que aprendes sirve igual en los tres caminos." data-mal="No. Mira la primera fila de la tabla «Cuándo cada uno»." data-repaso="Cuándo cada uno"><p><strong>Pregunta 1:</strong> ¿Qué camino recomienda la lección si estás aprendiendo Laravel?</p></div>
+<div class="pregunta" data-correcta="Un componente de React (o Vue o Svelte)" data-opciones="Un archivo de Blade|Un componente de React (o Vue o Svelte)|Una ruta de Laravel" data-bien="Correcto. Las rutas y los controladores siguen en Laravel; la página es un componente." data-mal="No. Relee qué une Inertia y qué sigue en Laravel." data-repaso="Qué es"><p><strong>Pregunta 2:</strong> Con Inertia, ¿qué es cada página?</p></div>
+<div class="pregunta" data-correcta="Solo la capa de las páginas" data-opciones="Todo: rutas, modelos y validación|Solo la capa de las páginas|Nada, Blade ya es React" data-bien="Correcto. Rutas, controladores, modelos y validación son iguales en los tres caminos." data-mal="No. Relee la regla práctica que está debajo de la tabla." data-repaso="Cuándo cada uno"><p><strong>Pregunta 3:</strong> Empezaste con Blade y después quieres pasar a React. ¿Qué tienes que cambiar?</p></div>
+</div>
+</section>
+<section id="leccion3-2">
+<h1>3. Vistas: Blade o Inertia con React <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 7 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Ejemplo mínimo</h2>
 <p>Las vistas de Blade están en <code>resources/views/</code> y terminan en <code>.blade.php</code>.</p>
 <p>Crea <code>resources/views/tasks/index.blade.php</code>:</p>
@@ -1395,9 +1490,18 @@ No toques el método store todavía.
 <li>Con Inertia, ¿qué sigue igual y qué cambia?</li>
 </ol>
 <p>Siguiente: <a href="#leccion4">4. Eloquent y migraciones</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion3-2" data-sigue="leccion4" data-titulo="4 · Eloquent y migraciones (1/2)">
+<div class="pregunta" data-correcta="resources/views/tasks/index.blade.php" data-opciones="resources/views/tasks.index.php|resources/views/tasks/index.blade.php|app/tasks/index.blade.php" data-bien="Correcto. El punto es una carpeta, y las vistas terminan en .blade.php." data-mal="No. Recuerda qué significa el punto dentro del nombre de la vista." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 1:</strong> ¿Qué archivo busca view(&#x27;tasks.index&#x27;)?</p></div>
+<div class="pregunta" data-correcta="@csrf" data-opciones="@csrf|@method(&#x27;PATCH&#x27;)|@extends" data-bien="Correcto. Todo formulario que no sea GET necesita ese campo oculto de seguridad." data-mal="No. Busca en la tabla de Blade la marca que todo formulario que no sea GET necesita." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> Envías un formulario y Laravel responde con el error 419. ¿Qué falta?</p></div>
+<div class="pregunta" data-correcta="Porque muestra el dato sin escapar: si alguien escribió HTML, se ejecuta" data-opciones="Porque es más lento que {{ }}|Porque muestra el dato sin escapar: si alguien escribió HTML, se ejecuta|Porque no funciona en Laravel 13" data-bien="Correcto. Solo sirve para HTML que escribiste tú. Para datos se usa {{ }}." data-mal="No. Compara con lo que hace {{ }} con el HTML que escribe una persona." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> ¿Por qué hay que desconfiar de {!! !!}?</p></div>
+</div>
 </section>
 <section id="leccion4">
 <h1>4. Eloquent y migraciones</h1>
+<p class="cap-info">Capítulo 8 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
 <strong>Al terminar tendrás:</strong> la tabla de tareas, su modelo y la aplicación guardando datos de verdad.</p>
 <h2>Qué es</h2>
@@ -1531,6 +1635,21 @@ public function update(Task $task)
 existe, responde 404 solo.</p>
 <p>El código completo está en <a href="#ejercicios">ejercicios/app/Models/Task.php</a> y en la migración
 de <a href="#ejercicios">ejercicios</a>.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion4" data-sigue="leccion4-2" data-titulo="4 · Eloquent y migraciones (2/2)">
+<div class="pregunta" data-correcta="tasks" data-opciones="Task|tasks|task_table" data-bien="Correcto. Laravel deduce la tabla: el modelo en singular, la tabla en plural y en minúsculas." data-mal="No. Relee la regla con la que Laravel deduce el nombre de la tabla." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> ¿Qué tabla usa el modelo Task?</p></div>
+<div class="pregunta" data-correcta="Creas una migración nueva" data-opciones="Editas esa migración|Creas una migración nueva|Cambias la tabla a mano en la base de datos" data-bien="Correcto. Una migración compartida no se edita: los cambios van en otra migración." data-mal="No. Relee la regla que está debajo de la tabla de órdenes de migración." data-repaso="Órdenes de migración"><p><strong>Pregunta 2:</strong> Una migración ya se subió al repositorio y quieres agregar una columna. ¿Qué haces?</p></div>
+<div class="pregunta" data-correcta="Ese campo se ignora" data-opciones="Ese campo se ignora|Se guarda igual|La aplicación se detiene con un error" data-bien="Correcto. #[Fillable] es una protección: solo esos campos se llenan de una vez." data-mal="No. Relee para qué sirve la lista de #[Fillable]." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 3:</strong> Un formulario trae un campo que no está en #[Fillable]. ¿Qué pasa con Task::create()?</p></div>
+</div>
+</section>
+<section id="leccion4-2">
+<h1>4. Eloquent y migraciones <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 9 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <pre><code>Conecta TaskController con el modelo Task. index muestra las tareas, la más nueva primero.
 store guarda una tarea con los datos del formulario (la validación la haremos después: por
@@ -1563,9 +1682,18 @@ Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones
 <li>¿Qué orden borra todas las tablas y cuándo no hay que usarla?</li>
 </ol>
 <p>Siguiente: <a href="#leccion5">5. Validación</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion4-2" data-sigue="leccion5" data-titulo="5 · Validación (1/2)">
+<div class="pregunta" data-correcta="Porque guarda lo que llegue del formulario sin comprobarlo: es un riesgo" data-opciones="Porque es más lento|Porque guarda lo que llegue del formulario sin comprobarlo: es un riesgo|Porque $request-&gt;all() no existe" data-bien="Correcto. Hay que guardar con datos validados." data-mal="No. Piensa en qué puede traer un formulario si nadie lo comprueba." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 1:</strong> El agente guardó la tarea con $request-&gt;all() sin validar. ¿Por qué es un problema?</p></div>
+<div class="pregunta" data-correcta="Un formulario con @csrf y @method" data-opciones="Un enlace común|Un formulario con @csrf y @method|Un texto que diga «borrar»" data-bien="Correcto. Un enlace común no puede borrar: borrar necesita otro verbo y el campo de seguridad." data-mal="No. Recuerda qué verbo usa un enlace común." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> ¿Cómo debe ser el botón de borrar una tarea?</p></div>
+<div class="pregunta" data-correcta="Siguen ahí después de reiniciar el servidor" data-opciones="Siguen ahí después de reiniciar el servidor|Aparecen una vez en la página|El agente dice que funciona" data-bien="Correcto. También puedes mirarlas con tinker." data-mal="No. Mira la lista «Listo cuando…»." data-repaso="Listo cuando"><p><strong>Pregunta 3:</strong> ¿Cómo sabes que las tareas se guardan de verdad en la base de datos?</p></div>
+</div>
 </section>
 <section id="leccion5">
 <h1>5. Validación y Form Requests</h1>
+<p class="cap-info">Capítulo 10 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 3 horas (30 minutos de lectura, 2 horas 30 minutos de práctica).
 <strong>Al terminar tendrás:</strong> un formulario que rechaza datos malos y le explica a la persona qué corregir.</p>
 <h2>Qué es</h2>
@@ -1685,6 +1813,21 @@ public function rules(): array
 <p>Los mensajes de Laravel vienen en inglés. Para tenerlos en español hay que agregar los archivos de idioma y cambiar el idioma de la aplicación. Pídeselo al agente y dile que busque el procedimiento en la documentación de «Localization» de tu versión.</p>
 <p>Laravel 13 agrega atributos para los Form Requests, como <code>#[StopOnFirstFailure]</code>, que detiene la validación en el primer error. Están en la página de validación de la documentación.</p>
 </blockquote>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion5" data-sigue="leccion5-2" data-titulo="5 · Validación (2/2)">
+<div class="pregunta" data-correcta="Porque esa validación se salta fácilmente: la que protege es la del servidor" data-opciones="Porque el navegador no la entiende|Porque esa validación se salta fácilmente: la que protege es la del servidor|Porque Laravel la borra" data-bien="Correcto. La del navegador ayuda a la persona, pero no protege." data-mal="No. Relee qué dice la lección sobre la validación del navegador." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> ¿Por qué no basta con poner required en el HTML del formulario?</p></div>
+<div class="pregunta" data-correcta="Solo los campos validados" data-opciones="Todos los campos que llegaron|Solo los campos validados|true o false" data-bien="Correcto. Eso es lo que se guarda. Nunca $request-&gt;all()." data-mal="No. Relee la línea que está justo debajo del primer ejemplo." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 2:</strong> ¿Qué devuelve $request-&gt;validate([...])?</p></div>
+<div class="pregunta" data-correcta="403" data-opciones="404|403|419" data-bien="Correcto. authorize responde si esta persona puede enviar el formulario. Si no puede, 403." data-mal="No. Relee qué hace el método authorize del Form Request." data-repaso="Con un Form Request"><p><strong>Pregunta 3:</strong> En un Form Request, el método authorize devuelve false. ¿Qué responde Laravel?</p></div>
+</div>
+</section>
+<section id="leccion5-2">
+<h1>5. Validación y Form Requests <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 11 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <pre><code>Pasa la validación de TaskController@store a un Form Request llamado StoreTaskRequest.
 Reglas: title obligatorio, texto, máximo 120; notes opcional, texto, máximo 2000;
@@ -1717,9 +1860,18 @@ Busca en la documentación de validación de Laravel 13 con Boost antes de escri
 <li>Escribe de memoria las reglas para un correo obligatorio que no se repita en la tabla <code>users</code>.</li>
 </ol>
 <p>Siguiente: <a href="#leccion6">6. Autenticación</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion5-2" data-sigue="leccion6" data-titulo="6 · Autenticación (1/2)">
+<div class="pregunta" data-correcta="No aparece en validated() y no se guarda" data-opciones="Se guarda igual|No aparece en validated() y no se guarda|Laravel le pone reglas solo" data-bien="Correcto. Por eso cada campo del formulario necesita sus reglas." data-mal="No. Recuerda qué devuelve validated()." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 1:</strong> Un campo del formulario no tiene reglas. ¿Qué pasa al guardar con $request-&gt;validated()?</p></div>
+<div class="pregunta" data-correcta="Porque sin límite alguien puede enviar un texto enorme" data-opciones="Porque sin límite alguien puede enviar un texto enorme|Porque sin max el campo no se valida|Porque Laravel lo exige" data-bien="Correcto. max pone un largo máximo al texto." data-mal="No. Piensa en qué puede enviar alguien si no hay límite." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> ¿Por qué cada campo con reglas debe tener max?</p></div>
+<div class="pregunta" data-correcta="Vuelven al formulario con su mensaje y sin perder lo demás" data-opciones="Se guardan y luego se borran|Vuelven al formulario con su mensaje y sin perder lo demás|La página muestra un error del servidor" data-bien="Correcto. La persona ve qué corregir y ningún dato malo llega a la base de datos." data-mal="No. Relee la última línea de la lista de revisión." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> Envías tres datos malos a mano. ¿Qué debe pasar con cada uno?</p></div>
+</div>
 </section>
 <section id="leccion6">
 <h1>6. Autenticación con los kits de inicio</h1>
+<p class="cap-info">Capítulo 12 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 4 horas (1 hora de lectura, 3 horas de práctica).
 <strong>Al terminar tendrás:</strong> una aplicación con registro e inicio de sesión, donde cada persona ve solo sus tareas.</p>
 <h2>Qué es</h2>
@@ -1767,6 +1919,21 @@ un proyecto nuevo y pasas ahí lo que hiciste.</p>
 <blockquote>
 <p>Los kits cambian seguido. Las versiones de esta tabla son las de la documentación de Laravel 13 al escribir el curso. Compruébalas en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/starter-kits">la página de kits de inicio</a>.</p>
 </blockquote>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion6" data-sigue="leccion6-2" data-titulo="6 · Autenticación (2/2)">
+<div class="pregunta" data-correcta="Autenticación es saber quién es la persona; autorización es decidir qué puede hacer" data-opciones="Son lo mismo|Autenticación es saber quién es la persona; autorización es decidir qué puede hacer|Autenticación es decidir qué puede hacer; autorización es saber quién es" data-bien="Correcto. Primero se sabe quién es; después se decide qué puede hacer." data-mal="No. Relee las dos primeras frases de la lección." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> ¿Qué diferencia hay entre autenticación y autorización?</p></div>
+<div class="pregunta" data-correcta="Al crear el proyecto" data-opciones="Al crear el proyecto|Cuando quieras, con una orden de artisan|Al subir la aplicación al servidor" data-bien="Correcto. No se agrega después. Por eso en esta lección creas un proyecto nuevo." data-mal="No. Relee por qué la lección te pide crear un proyecto nuevo." data-repaso="Qué es"><p><strong>Pregunta 2:</strong> ¿Cuándo se elige el kit de inicio?</p></div>
+<div class="pregunta" data-correcta="Laravel Fortify" data-opciones="Laravel Boost|Laravel Fortify|Laravel Forge" data-bien="Correcto. Fortify da inicio de sesión, registro, recuperación de contraseña y más." data-mal="No. Relee el párrafo que está debajo de la tabla de kits." data-repaso="Qué es"><p><strong>Pregunta 3:</strong> ¿Qué usan por debajo los cuatro kits de inicio para el inicio de sesión y el registro?</p></div>
+</div>
+</section>
+<section id="leccion6-2">
+<h1>6. Autenticación con los kits de inicio <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 13 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Ejemplo mínimo</h2>
 <p>Crea el proyecto nuevo. Cuando pregunte por el kit, elige <strong>Livewire</strong> si quieres seguir con Blade, o
 <strong>React</strong> si quieres probar Inertia (repasa la tabla de la lección 3).</p>
@@ -1876,9 +2043,18 @@ No agregues user_id a Fillable: que se asigne por la relación.
 <li>¿Qué responde la aplicación si alguien intenta borrar una tarea ajena y qué línea lo logra?</li>
 </ol>
 <p>Siguiente: <a href="#leccion7">7. Pruebas</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion6-2" data-sigue="leccion7" data-titulo="7 · Pruebas (1/2)">
+<div class="pregunta" data-correcta="Si la persona no inició sesión, la manda a la página de entrada" data-opciones="Si la persona no inició sesión, la manda a la página de entrada|Crea usuarios nuevos|Cifra las contraseñas" data-bien="Correcto. Es un filtro que protege las rutas." data-mal="No. Relee la parte que explica cómo proteger rutas." data-repaso="Proteger rutas"><p><strong>Pregunta 1:</strong> ¿Qué hace el middleware auth?</p></div>
+<div class="pregunta" data-correcta="Que alguien borre tareas ajenas adivinando un número en la dirección" data-opciones="Que se borre una tarea sin título|Que alguien borre tareas ajenas adivinando un número en la dirección|Que la página tarde mucho" data-bien="Correcto. Si la tarea no es tuya, responde 403. Es la autorización." data-mal="No. Fíjate en qué compara esa línea: el dueño de la tarea y la persona que inició sesión." data-repaso="Cada persona, sus tareas"><p><strong>Pregunta 2:</strong> ¿Qué evita la línea abort_unless en el método destroy?</p></div>
+<div class="pregunta" data-correcta="Porque alguien podría crear tareas a nombre de otro" data-opciones="Porque alguien podría crear tareas a nombre de otro|Porque el formulario no tiene lugar para ese campo|Porque user_id no existe en la tabla" data-bien="Correcto. Se asigna por la relación: $request-&gt;user()-&gt;tasks()-&gt;create(...)." data-mal="No. Piensa en qué pasaría si la persona pudiera elegir el user_id." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> ¿Por qué user_id no debe aceptarse desde el formulario?</p></div>
+</div>
 </section>
 <section id="leccion7">
 <h1>7. Pruebas</h1>
+<p class="cap-info">Capítulo 14 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
 <strong>Al terminar tendrás:</strong> pruebas que comprueban solas lo que antes revisabas a mano.</p>
 <h2>Qué es</h2>
@@ -2017,6 +2193,21 @@ php artisan test --filter=TaskTest
 <blockquote>
 <p>Si tu proyecto usa PHPUnit, las mismas comprobaciones se escriben como métodos de una clase. La documentación muestra cada ejemplo en las dos formas.</p>
 </blockquote>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion7" data-sigue="leccion7-2" data-titulo="7 · Pruebas (2/2)">
+<div class="pregunta" data-correcta="Porque el agente escribe rápido y a veces rompe algo que ya funcionaba" data-opciones="Porque el agente escribe rápido y a veces rompe algo que ya funcionaba|Porque el agente no puede escribir código sin pruebas|Porque Laravel no arranca sin pruebas" data-bien="Correcto. Una orden de diez segundos te dice si todo sigue en pie." data-mal="No. Relee el segundo párrafo de «Qué es»." data-repaso="Qué es"><p><strong>Pregunta 1:</strong> ¿Por qué las pruebas importan tanto cuando trabajas con un agente?</p></div>
+<div class="pregunta" data-correcta="tests/Feature/" data-opciones="tests/Unit/|tests/Feature/|app/Tests/" data-bien="Correcto. Ahí se prueba la aplicación como la usa una persona: una petición y su respuesta." data-mal="No. Mira la tabla de las dos carpetas." data-repaso="Qué es"><p><strong>Pregunta 2:</strong> ¿En qué carpeta van la mayoría de tus pruebas?</p></div>
+<div class="pregunta" data-correcta="Hace que cada prueba empiece con la base de datos limpia" data-opciones="Borra la base de datos de trabajo para siempre|Hace que cada prueba empiece con la base de datos limpia|Crea tareas de mentira" data-bien="Correcto. Así una prueba no depende de lo que dejó otra." data-mal="No. Busca RefreshDatabase en la tabla «Qué es cada cosa»." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 3:</strong> ¿Qué hace RefreshDatabase en una prueba?</p></div>
+</div>
+</section>
+<section id="leccion7-2">
+<h1>7. Pruebas <small>(2 de 2)</small></h1>
+<p class="cap-info">Capítulo 15 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <pre><code>Escribe pruebas de Feature con Pest para las tareas, en tests/Feature/TaskTest.php.
 Casos: sin sesión, /tasks redirige a la entrada; un usuario ve sus tareas y no las de otro;
@@ -2051,9 +2242,18 @@ Ejecuta php artisan test y muéstrame el resultado completo.
 <li>¿Cómo sabes si una parte del código está realmente probada?</li>
 </ol>
 <p>Siguiente: <a href="#leccion8">8. IA, colas y despliegue</a></p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion7-2" data-sigue="leccion8" data-titulo="8 · IA, colas y despliegue (1/4)">
+<div class="pregunta" data-correcta="Que te lo diga y no la arregle" data-opciones="Que cambie la prueba para que pase|Que te lo diga y no la arregle|Que borre la prueba" data-bien="Correcto. Un agente apurado puede «arreglar» una prueba cambiando la prueba." data-mal="No. Relee la última parte del pedido y la frase que la sigue." data-repaso="Pídeselo al agente"><p><strong>Pregunta 1:</strong> Una prueba falla porque la aplicación está mal. ¿Qué le pides al agente?</p></div>
+<div class="pregunta" data-correcta="Que esa parte no está probada" data-opciones="Que el código está bien|Que esa parte no está probada|Que la línea no servía" data-bien="Correcto. Si rompes algo y ninguna prueba falla, esa parte no está probada." data-mal="No. Relee el punto «Rompe el código a propósito»." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> Quitas a propósito la línea abort_unless y todas las pruebas siguen pasando. ¿Qué significa?</p></div>
+<div class="pregunta" data-correcta="Porque siempre pasa, aunque el código esté mal" data-opciones="Porque siempre pasa, aunque el código esté mal|Porque siempre falla|Porque Pest no la ejecuta" data-bien="Correcto. Si no comprueba nada, no puede avisarte de un error." data-mal="No. Piensa en qué comprueba una prueba que no tiene comprobaciones." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> ¿Por qué no sirve una prueba sin ningún assert ni expect?</p></div>
+</div>
 </section>
 <section id="leccion8">
 <h1>8. IA, colas y despliegue</h1>
+<p class="cap-info">Capítulo 16 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (1 hora 15 minutos de lectura, 2 horas 15 minutos de práctica).
 <strong>Al terminar tendrás:</strong> una función con IA probada sin gastar, un trabajo en segundo plano, una tarea
 programada y la lista para publicar.</p>
@@ -2141,6 +2341,21 @@ reales.</p>
 que se van mostrando mientras llegan (<code>stream</code>), conversaciones que se recuerdan, aprobación humana antes de
 que una herramienta actúe, y cambio automático de proveedor si uno falla. El SDK cambia rápido: antes de usar
 algo, compruébalo en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/ai-sdk">la documentación</a>.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion8" data-sigue="leccion8-2" data-titulo="8 · IA, colas y despliegue (2/4)">
+<div class="pregunta" data-correcta="Instrucciones, herramientas y la forma de la respuesta" data-opciones="Instrucciones, herramientas y la forma de la respuesta|Rutas, vistas y modelos|Una clave, un correo y una contraseña" data-bien="Correcto. Las herramientas y la forma de la respuesta son opcionales." data-mal="No. Relee el párrafo que explica qué es un agente en el SDK." data-repaso="Parte 1"><p><strong>Pregunta 1:</strong> En el Laravel AI SDK, ¿qué tres cosas puede tener un agente?</p></div>
+<div class="pregunta" data-correcta="Para definir la forma exacta de la respuesta" data-opciones="Para crear las tablas de la base de datos|Para definir la forma exacta de la respuesta|Para elegir el proveedor de IA" data-bien="Correcto. Con schema recibes datos con nombre, como first y reason, en lugar de un párrafo libre." data-mal="No. Relee qué recibes con schema y qué recibes sin él." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 2:</strong> ¿Para qué sirve el método schema del agente?</p></div>
+<div class="pregunta" data-correcta="Tu código: qué le envías al agente y qué haces con la respuesta" data-opciones="Si el modelo de IA responde bien|Tu código: qué le envías al agente y qué haces con la respuesta|Si la clave del proveedor es correcta" data-bien="Correcto. No gasta ni necesita internet. Si el modelo responde bien se mira a mano." data-mal="No. fake() reemplaza al modelo por respuestas que tú escribes. ¿Qué queda por comprobar?" data-repaso="Probarlo sin llamar"><p><strong>Pregunta 3:</strong> ¿Qué comprueba una prueba que usa fake()?</p></div>
+</div>
+</section>
+<section id="leccion8-2">
+<h1>8. IA, colas y despliegue <small>(2 de 4)</small></h1>
+<p class="cap-info">Capítulo 17 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Parte 2: colas y tareas programadas</h2>
 <h3>Qué es</h3>
 <p>Una <strong>cola</strong> es una lista de trabajos pendientes que se hacen <strong>después</strong>, fuera de la petición. Enviar un
@@ -2211,6 +2426,21 @@ Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
 <pre><code>* * * * * cd /ruta-de-tu-proyecto &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
 </code></pre>
 <p>El AI SDK usa las colas: <code>(new TaskCoach)-&gt;queue($lista)</code> hace la llamada al modelo en segundo plano.</p>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion8-2" data-sigue="leccion8-3" data-titulo="8 · IA, colas y despliegue (3/4)">
+<div class="pregunta" data-correcta="Para hacer trabajos lentos después, sin hacer esperar a la persona" data-opciones="Para hacer trabajos lentos después, sin hacer esperar a la persona|Para ordenar las tareas por fecha|Para guardar las contraseñas" data-bien="Correcto. La aplicación anota el trabajo, responde enseguida y el trabajador lo hace." data-mal="No. Piensa en enviar un correo que tarda varios segundos." data-repaso="Parte 2"><p><strong>Pregunta 1:</strong> ¿Para qué sirve una cola?</p></div>
+<div class="pregunta" data-correcta="Que si falla, se intenta hasta tres veces" data-opciones="Que se ejecuta tres veces al día|Que si falla, se intenta hasta tres veces|Que espera tres segundos antes de empezar" data-bien="Correcto. Es otro atributo de Laravel 13." data-mal="No. Relee la línea que está debajo del código del trabajo." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 2:</strong> ¿Qué significa #[Tries(3)] encima de un trabajo?</p></div>
+<div class="pregunta" data-correcta="routes/console.php" data-opciones="routes/web.php|routes/console.php|.env" data-bien="Correcto. Ahí va, por ejemplo, Schedule::job(...)-&gt;dailyAt(&#x27;08:00&#x27;)." data-mal="No. Busca el archivo que aparece antes del ejemplo con Schedule." data-repaso="Ejemplo mínimo"><p><strong>Pregunta 3:</strong> ¿En qué archivo se escriben las tareas programadas?</p></div>
+</div>
+</section>
+<section id="leccion8-3">
+<h1>8. IA, colas y despliegue <small>(3 de 4)</small></h1>
+<p class="cap-info">Capítulo 18 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Parte 3: despliegue</h2>
 <h3>Qué es</h3>
 <p><strong>Desplegar</strong> es poner la aplicación en un servidor para que otros la usen. Hay tres caminos:</p>
@@ -2258,6 +2488,21 @@ Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
 <blockquote>
 <p>Después de <code>php artisan optimize</code>, la configuración queda guardada y el archivo <code>.env</code> ya no se lee en cada petición. Si cambias el <code>.env</code>, vuelve a ejecutar la orden.</p>
 </blockquote>
+
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion8-3" data-sigue="leccion8-4" data-titulo="8 · IA, colas y despliegue (4/4)">
+<div class="pregunta" data-correcta="Laravel Cloud" data-opciones="Laravel Cloud|Servidor propio|Laravel Forge" data-bien="Correcto. Es la plataforma oficial que maneja servidores, base de datos y colas." data-mal="No. Mira la columna «Para quién» de la tabla de caminos." data-repaso="Parte 3"><p><strong>Pregunta 1:</strong> No quieres administrar servidores. ¿Qué camino de despliegue te conviene?</p></div>
+<div class="pregunta" data-correcta="Porque con true un error muestra tus claves a cualquiera" data-opciones="Porque con true un error muestra tus claves a cualquiera|Porque con true la aplicación no arranca|Porque con true no se guardan los errores" data-bien="Correcto. En el servidor va APP_ENV=production y APP_DEBUG=false." data-mal="No. Relee el punto de la lista sobre el .env del servidor." data-repaso="Lista mínima"><p><strong>Pregunta 2:</strong> ¿Por qué APP_DEBUG debe ser false en el servidor?</p></div>
+<div class="pregunta" data-correcta="Vuelves a ejecutar php artisan optimize" data-opciones="Nada, el cambio se lee solo|Vuelves a ejecutar php artisan optimize|Borras el .env" data-bien="Correcto. Después de optimize la configuración queda guardada y el .env ya no se lee en cada petición." data-mal="No. Relee el aviso que está al final de la lista." data-repaso="Lista mínima"><p><strong>Pregunta 3:</strong> Ejecutaste php artisan optimize y después cambiaste el .env. ¿Qué haces?</p></div>
+</div>
+</section>
+<section id="leccion8-4">
+<h1>8. IA, colas y despliegue <small>(4 de 4)</small></h1>
+<p class="cap-info">Capítulo 19 de 19. Unos 2 minutos. Al final hay un examen corto.</p>
+<div class="cap-escuchar"></div>
+
+
+
 <h2>Pídeselo al agente</h2>
 <pre><code>Instala el Laravel AI SDK siguiendo la documentación de Laravel 13 (búscala con Boost).
 Crea el agente TaskCoach con salida estructurada: recibe la lista de tareas pendientes del
@@ -2295,6 +2540,12 @@ pruebas. No ejecutes nada que llame al proveedor real.
 <li>¿Por qué <code>APP_DEBUG</code> debe ser <code>false</code> en el servidor?</li>
 </ol>
 <p>Terminaste las lecciones. Sigue el proyecto final de la <a href="#ruta">ruta</a> y marca tu <a href="#progreso">progreso</a>.</p>
+<h2>Examen del capítulo</h2>
+<div class="examen" data-cap="leccion8-4" data-sigue="" data-titulo="">
+<div class="pregunta" data-correcta="Para que las pruebas no llamen al proveedor real" data-opciones="Para que las pruebas no llamen al proveedor real|Para que el agente responda mejor|Para no tener que escribir la vista" data-bien="Correcto. Así no gastan dinero ni necesitan internet." data-mal="No. Relee la última frase del pedido." data-repaso="Pídeselo al agente"><p><strong>Pregunta 1:</strong> En el pedido, ¿por qué se piden pruebas con TaskCoach::fake()?</p></div>
+<div class="pregunta" data-correcta="Que hay una clave en el código, y no debe estar ahí" data-opciones="Que todo está bien|Que hay una clave en el código, y no debe estar ahí|Que falta instalar el SDK" data-bien="Correcto. Solo deben aparecer nombres de variables. La clave va en .env." data-mal="No. Relee el primer punto de la lista de revisión." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 2:</strong> Revisas git diff y ves API_KEY= seguido de un valor. ¿Qué significa?</p></div>
+<div class="pregunta" data-correcta="Solo los títulos de las tareas del usuario que inició sesión" data-opciones="Todas las tareas de todos los usuarios|Solo los títulos de las tareas del usuario que inició sesión|Los correos de los usuarios" data-bien="Correcto. Nada de correos ni de tareas ajenas." data-mal="No. Busca en la lista de revisión la pregunta sobre qué datos se envían." data-repaso="Revisa lo que hizo"><p><strong>Pregunta 3:</strong> ¿Qué datos debe enviarle la aplicación al modelo de IA?</p></div>
+</div>
 </section>
 <section id="ejercicios">
 <h1>Ejercicios</h1>
@@ -3513,7 +3764,210 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   });
 }));
 </script>
-<script>window.GRABADO = {};</script>
+<script>window.GRABADO = {"inicio":{"h":"w8y1ip","a":"audio/inicio.mp3","d":396.77,"b":[0.0,3.41,8.04,22.82,30.89,33.24,46.97,49.42,62.18,72.62,85.15,94.97,97.37,106.49,108.36,115.08,125.06,133.08,142.37,150.65,158.23,166.54,174.26,185.28,191.64,193.68,201.86,211.51,218.62,225.91,233.16,239.23,245.5,252.22,254.71,268.2,278.9,292.1,302.62,305.52,307.94,311.88,317.71,322.49,330.34,336.74,341.52,346.03,353.35,356.06,359.4,364.63,367.9,373.3,375.17]},"ruta":{"h":"ajlnus","a":"audio/ruta.mp3","d":461.74,"b":[0.0,2.5,10.46,12.74,22.39,29.5,36.79,44.04,50.11,56.38,63.1,65.47,71.76,78.91,86.38,95.42,103.85,110.16,115.66,123.48,131.9,136.58,141.55,143.42,151.73,159.7,167.69,176.09,186.6,194.16,198.6,203.66,210.5,219.17,224.81,231.05,238.37,245.57,248.83,253.9,259.73,268.37,274.18,284.33,290.5,298.15,302.5,307.56,314.26,323.09,329.76,337.51,344.33,351.7,355.06,360.12,365.59,373.2,381.55,388.92,397.7,405.1,408.29,421.03,424.2,431.66,436.85,442.3,446.18,453.07,459.24]},"leccion1":{"h":"jj39at","a":"audio/leccion1.mp3","d":226.68,"b":[0.0,2.88,11.98,24.98,26.86,42.24,48.55,51.43,56.86,61.92,67.87,73.87,80.02,92.71,105.36,109.08,112.85,118.2,126.53,128.93,135.31,138.94,143.74,148.66,155.4,159.12,161.06,162.94,168.79,171.46,175.82,187.22,205.01,207.31,213.19,217.7]},"leccion1-2":{"h":"1bwrjwv","a":"audio/leccion1-2.mp3","d":205.58,"b":[0.0,3.84,12.79,14.86,30.72,43.8,55.87,57.96,61.75,68.54,78.12,85.56,92.04,100.42,105.41,109.82,118.61,124.75,135.31,141.91,147.7,152.35,157.03,160.34,163.22,181.7,187.2,189.86,192.17,196.56,201.17]},"leccion1-3":{"h":"u01gpc","a":"audio/leccion1-3.mp3","d":146.66,"b":[0.0,3.86,12.74,15.0,22.49,25.99,39.96,42.17,46.42,53.4,61.3,66.02,72.84,74.71,78.58,82.22,85.94,99.14,101.4,105.36,108.67,112.61,116.57,120.17,123.98,126.29,133.75,140.98]},"leccion2":{"h":"1ldvler","a":"audio/leccion2.mp3","d":289.39,"b":[0.0,3.07,12.19,25.13,27.0,40.2,45.86,50.42,58.08,64.49,71.09,76.3,94.58,108.19,110.26,116.09,123.22,127.73,135.7,137.9,140.98,143.11,150.26,156.43,163.46,172.08,179.04,187.01,194.54,202.94,211.39,226.39,242.64,246.22,263.23,265.97,268.27,275.11,282.31]},"leccion2-2":{"h":"xub34o","a":"audio/leccion2-2.mp3","d":137.5,"b":[0.0,4.01,13.03,15.29,18.7,24.82,27.02,36.98,44.76,49.06,54.02,61.49,71.93,73.8,79.25,83.64,88.51,91.13,93.38,96.65,100.34,103.18,106.32,108.98,113.4,115.7,121.42,131.16]},"leccion3":{"h":"121y379","a":"audio/leccion3.mp3","d":161.21,"b":[0.0,3.91,12.84,28.01,29.88,35.81,50.35,57.58,74.28,76.34,79.7,83.64,89.06,96.26,103.92,110.95,119.33,132.77,141.96,144.26,149.66,154.08]},"leccion3-2":{"h":"1cv9eez","a":"audio/leccion3-2.mp3","d":281.57,"b":[0.0,4.85,13.99,16.06,22.7,29.45,34.08,45.62,48.02,51.19,61.06,66.12,70.82,78.77,84.74,91.3,96.98,105.48,114.43,121.82,135.84,138.65,143.45,152.42,167.71,169.97,172.18,180.84,189.12,195.17,202.08,209.83,220.08,221.95,226.46,233.11,239.76,242.02,245.14,247.99,252.02,255.58,259.06,262.94,265.25,270.0,277.87]},"leccion4":{"h":"3c9yvn","a":"audio/leccion4.mp3","d":237.91,"b":[0.0,2.93,11.95,26.26,28.13,51.34,64.56,69.17,74.16,79.01,85.61,87.67,93.07,99.41,109.34,111.22,116.83,137.98,140.16,143.86,146.59,148.78,151.87,157.42,163.32,169.1,177.46,186.6,194.86,196.92,207.29,215.93,218.23,222.14,229.56]},"leccion4-2":{"h":"175n4dg","a":"audio/leccion4-2.mp3","d":125.09,"b":[0.0,3.86,12.89,15.14,17.35,25.78,33.5,40.2,47.71,56.3,63.77,65.64,70.8,75.94,80.59,82.85,87.48,90.34,93.46,97.46,101.45,104.69,106.99,115.01,119.42]},"leccion5":{"h":"168uquy","a":"audio/leccion5.mp3","d":235.15,"b":[0.0,3.34,12.29,24.98,26.86,48.53,60.79,69.6,71.66,75.1,83.74,86.18,89.28,93.55,97.3,102.67,109.82,113.52,119.5,124.39,129.84,135.41,141.48,144.77,148.99,151.37,159.14,167.76,175.8,187.61,202.42,215.02,217.32,223.32,227.5]},"leccion5-2":{"h":"1wqpjzm","a":"audio/leccion5-2.mp3","d":129.19,"b":[0.0,4.25,13.27,15.53,17.74,27.58,35.38,42.0,46.73,53.45,64.92,66.79,71.88,75.91,80.16,82.42,85.99,91.37,95.74,98.06,104.04,107.47,109.78,117.86,122.5]},"leccion6":{"h":"j9d9yj","a":"audio/leccion6.mp3","d":146.69,"b":[0.0,3.55,12.5,25.42,27.29,39.89,51.38,56.28,63.96,73.61,79.27,85.82,106.8,117.55,128.95,131.26,136.3,140.21]},"leccion6-2":{"h":"ngf8x0","a":"audio/leccion6-2.mp3","d":237.77,"b":[0.0,4.51,13.63,15.7,26.83,32.16,39.72,41.9,48.36,52.9,54.98,58.03,64.44,79.46,84.43,88.22,109.87,112.13,118.54,120.41,122.62,128.83,135.94,150.77,155.88,167.26,174.41,180.31,182.18,185.9,189.91,195.17,197.42,201.34,205.39,207.72,212.11,217.7,220.9,223.2,226.58,232.08]},"leccion7":{"h":"vvup1q","a":"audio/leccion7.mp3","d":237.0,"b":[0.0,2.33,11.52,24.55,26.42,37.97,50.28,68.93,71.18,74.52,85.54,92.83,107.98,110.04,113.45,115.32,122.3,124.51,127.66,133.1,139.34,148.27,152.66,157.97,163.99,169.85,175.87,180.86,187.08,192.74,194.9,200.18,209.74,220.37,222.67,228.05,232.61]},"leccion7-2":{"h":"tghuoc","a":"audio/leccion7-2.mp3","d":136.73,"b":[0.0,3.19,12.22,14.47,21.53,23.74,30.43,37.34,44.09,61.01,66.43,73.1,74.98,79.37,83.86,87.65,89.9,94.3,99.62,102.12,106.06,110.16,114.26,116.57,123.31,131.86]},"leccion8":{"h":"5ioizd","a":"audio/leccion8.mp3","d":230.57,"b":[0.0,3.19,12.53,28.73,39.19,42.67,44.54,60.07,86.71,100.85,113.28,115.34,118.66,128.14,131.35,137.26,148.22,150.96,153.7,161.3,176.59,189.58,213.43,215.74,221.83,226.27]},"leccion8-2":{"h":"1umtfzp","a":"audio/leccion8-2.mp3","d":154.63,"b":[0.0,4.15,13.44,17.3,19.18,39.14,46.9,48.96,55.42,63.41,65.62,82.51,87.67,90.77,96.55,102.14,108.34,115.42,122.81,129.72,137.76,140.06,143.5,149.88]},"leccion8-3":{"h":"kf50ct","a":"audio/leccion8-3.mp3","d":179.35,"b":[0.0,4.15,13.42,16.15,18.02,24.67,29.35,39.67,49.25,61.25,63.24,69.58,75.6,87.26,92.66,105.36,109.44,114.24,120.65,128.4,134.98,138.48,145.78,157.13,159.43,166.46,171.65]},"leccion8-4":{"h":"1jrezah","a":"audio/leccion8-4.mp3","d":155.71,"b":[0.0,4.37,12.19,14.45,16.66,27.07,31.78,37.85,47.93,54.17,63.82,76.56,78.43,81.65,88.42,93.14,102.72,106.51,108.77,112.46,116.5,120.7,124.3,128.42,134.93,137.23,142.97,150.72]},"ejercicios":{"h":"107axy","a":"audio/ejercicios.mp3","d":391.25,"b":[0.0,1.97,9.53,24.58,26.57,30.29,33.98,43.73,51.19,53.76,57.14,69.0,88.13,111.31,120.26,127.22,146.64,153.05,155.26,161.78,170.38,176.83,179.81,184.06,191.33,198.22,200.81,222.84,224.71,232.85,236.06,243.12,249.65,257.59,263.52,267.82,274.27,278.95,285.41,290.35,302.86,308.11,312.55,318.05,323.35,328.78,335.4,340.63,345.36,351.24,356.98,363.14,368.14,375.07,380.04,383.83,387.24]},"chuleta":{"h":"1550fny","a":"audio/chuleta.mp3","d":430.49,"b":[0.0,1.87,4.97,6.84,9.94,14.04,19.44,26.5,31.1,36.17,41.35,43.54,46.44,52.39,62.45,69.41,77.9,84.29,91.2,98.33,104.33,111.12,117.94,120.0,123.1,127.82,132.96,138.74,146.57,152.64,154.68,157.78,162.77,167.28,175.63,181.18,186.96,192.0,194.18,197.28,203.76,209.47,215.04,224.3,231.02,232.9,235.99,242.69,248.23,254.52,256.39,259.82,265.32,270.12,278.38,285.29,291.98,297.31,303.58,310.2,315.46,320.95,325.94,331.51,339.91,346.1,351.84,356.5,362.3,368.42,374.33,380.59,382.87,385.87,388.92,392.38,395.9,400.56,405.89,407.76,410.04,412.61,414.98,418.42,421.94,426.43]},"recursos":{"h":"kx4dtu","a":"audio/recursos.mp3","d":246.53,"b":[0.0,1.9,16.58,18.62,21.72,29.86,36.79,42.77,47.62,52.01,55.92,60.24,67.06,72.86,79.37,84.02,87.62,92.3,94.49,97.58,103.66,110.69,116.23,123.34,128.45,134.38,141.24,145.78,147.65,150.74,159.24,161.74,164.83,169.44,174.36,178.94,183.91,188.28,194.71,199.27,204.55,207.5,210.6,217.49,221.33,224.57,229.22,235.46,242.09]},"progreso":{"h":"10uj0wa","a":"audio/progreso.mp3","d":181.32,"b":[0.0,1.87,3.86,8.78,14.35,20.57,25.51,29.06,30.98,34.97,39.98,43.87,48.62,52.2,54.19,58.63,62.47,68.21,73.68,77.38,79.32,83.11,87.43,91.1,95.54,98.74,102.38,104.35,108.38,113.35,116.45,119.16,121.03,128.95,130.82,132.7,134.57,136.44,138.31,140.18,143.06,146.62,150.67,153.0,155.5,159.31,167.78,169.66,173.04,174.94]}};</script>
+<script>window.CAPITULOS = {"clave": "laravel-capitulos", "requisitos": {"leccion1-2": "leccion1", "leccion1-3": "leccion1-2", "leccion2": "leccion1-3", "leccion2-2": "leccion2", "leccion3": "leccion2-2", "leccion3-2": "leccion3", "leccion4": "leccion3-2", "leccion4-2": "leccion4", "leccion5": "leccion4-2", "leccion5-2": "leccion5", "leccion6": "leccion5-2", "leccion6-2": "leccion6", "leccion7": "leccion6-2", "leccion7-2": "leccion7", "leccion8": "leccion7-2", "leccion8-2": "leccion8", "leccion8-3": "leccion8-2", "leccion8-4": "leccion8-3"}};</script>
+<script>// Capítulos con examen (mismo archivo en todos los cursos; viene de 2026-claude-computacioncuantica).
+//
+// Cada capítulo dura unos 4 minutos de narración y termina en un examen corto. El siguiente capítulo
+// queda cerrado hasta acertar todas las preguntas. Si fallas una, la respuesta explica por qué y
+// ofrece un repaso: lleva a la parte del capítulo que lo explica, o lo vuelve a narrar.
+//
+// Marcado que usa (lo arma generar_html.py / capitulos.py, o se escribe a mano):
+//   <div class="cap-escuchar"></div>                               botones Escuchar y Música
+//   <div class="examen" data-cap="id" data-sigue="id" data-titulo="Título del siguiente">
+//     <div class="pregunta" data-correcta="B" data-opciones="A|B|C" data-bien="..." data-mal="..."
+//          data-repaso="Texto de un título del capítulo"><p>Pregunta</p></div>
+//   </div>
+// Configuración (opcional): window.CAPITULOS = { clave: "curso-practica", requisitos: {id: idPrevio} }.
+// Si la página ya trae su propio sistema de candados (window.cerrado), solo se guarda lo aprobado.
+(function () {
+  if (typeof document === "undefined") return;
+  const CONF = window.CAPITULOS || {};
+  const CLAVE = CONF.clave || "cuantica-practica";
+  const GUION = /[?&]guion\b/.test(location.search);
+
+  function leer() {
+    let d = {};
+    try { d = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch (e) {}
+    d.hechos = d.hechos || {}; d.completas = d.completas || {}; d.libre = d.libre || {};
+    return d;
+  }
+  function guardar(d) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) {}
+    if (window.candados) window.candados();
+  }
+  const crear = (tag, clase, texto) => {
+    const el = document.createElement(tag);
+    if (clase) el.className = clase;
+    if (texto != null) el.textContent = texto;
+    return el;
+  };
+  const boton = (padre, texto, clase, accion, titulo) => {
+    const b = crear("button", clase, texto);
+    b.type = "button";
+    if (titulo) b.title = titulo;
+    b.addEventListener("click", accion);
+    padre.append(b);
+    return b;
+  };
+
+  // ---------- Candados (si la página no trae los suyos) ----------
+  if (!window.cerrado && CONF.requisitos) {
+    const REQ = CONF.requisitos;
+    const enlaces = [...document.querySelectorAll(".enlaces a")];
+    window.cerrado = id => {
+      const falta = REQ[id], d = leer();
+      return falta && !d.completas[falta] ? falta : null;
+    };
+    window.candados = () => enlaces.forEach(a => {
+      const id = a.getAttribute("href").slice(1);
+      a.classList.toggle("cerrado", !!window.cerrado(id));
+      a.classList.toggle("hecho", !!leer().completas[id]);
+      a.title = window.cerrado(id) ? "Se abre al aprobar el examen del capítulo anterior" : "";
+    });
+    // Si piden un capítulo cerrado, se muestra el primero que falta aprobar.
+    const vigilar = () => {
+      if (GUION) return;
+      let id = location.hash.slice(1), falta = window.cerrado(id), vueltas = 0;
+      while (falta && vueltas++ < 200) { id = falta; falta = window.cerrado(id); }
+      if (id !== location.hash.slice(1)) location.replace("#" + id);
+    };
+    addEventListener("hashchange", vigilar);
+    window.candados();
+    vigilar();
+    const estilo = crear("style");
+    estilo.textContent = `.enlaces a.cerrado { color: var(--suave); }
+.enlaces a.cerrado::after { content: " 🔒"; font-size: 12px; }
+.enlaces a.hecho::after { content: " ✓"; font-weight: 700; }`;
+    document.head.append(estilo);
+  }
+
+  // ---------- Botones de arriba: narrar el capítulo y música de fondo ----------
+  const narrarCapitulo = () => {
+    const menu = document.getElementById("narrar");
+    if (menu && menu.getAttribute("aria-pressed") !== "true") menu.click();
+  };
+  document.querySelectorAll(".cap-escuchar").forEach(caja => {
+    boton(caja, "▶ Escuchar el capítulo", "principal", narrarCapitulo,
+      "Una voz grabada lee el capítulo; sigue sonando con el celular bloqueado");
+    boton(caja, "♪ Música de fondo", "", () => {
+      const menu = document.getElementById("musica");
+      if (menu) menu.click();
+    }, "Música tranquila mientras estudias (elige la pista en el menú)");
+  });
+
+  // ---------- Repaso: lleva a la parte del capítulo que explica la pregunta ----------
+  function repasar(seccion, titulo) {
+    const objetivo = titulo && [...seccion.querySelectorAll("h1,h2,h3")]
+      .find(h => h.textContent.trim().toLowerCase().startsWith(titulo.trim().toLowerCase()));
+    const destino = objetivo || seccion.querySelector("h1") || seccion;
+    destino.scrollIntoView({ behavior: "smooth", block: "start" });
+    destino.classList.add("repaso");
+    setTimeout(() => destino.classList.remove("repaso"), 2500);
+  }
+
+  // ---------- Preguntas (si nadie más las armó) ----------
+  document.querySelectorAll(".examen .pregunta").forEach(caja => {
+    if (caja.querySelector("button")) return;            // ya las armó otro guion (laboratorio.js)
+    const fila = crear("div", "lab-botones"), resp = crear("p", "resp");
+    resp.setAttribute("aria-live", "polite");
+    caja.dataset.opciones.split("|").forEach(op => boton(fila, op, "", e => {
+      [...fila.children].forEach(b => b.classList.toggle("elegido", b === e.currentTarget));
+      const bien = op === caja.dataset.correcta;
+      resp.textContent = bien ? caja.dataset.bien : caja.dataset.mal;
+      if (window.narrador && window.narrador.decir) window.narrador.decir(resp.textContent, true);
+      caja.dispatchEvent(new CustomEvent("respuesta", { bubbles: true, detail: { bien } }));
+    }));
+    caja.append(fila, resp);
+  });
+
+  // ---------- Exámenes ----------
+  document.querySelectorAll(".examen").forEach(examen => {
+    const cap = examen.dataset.cap, sigue = examen.dataset.sigue, titulo = examen.dataset.titulo;
+    const seccion = examen.closest("section") || document.body;
+    const preguntas = [...examen.querySelectorAll(".pregunta")];
+    const estado = crear("p", "examen-estado"), fin = crear("div", "examen-fin");
+    estado.setAttribute("aria-live", "polite");
+    examen.append(estado, fin);
+    const bien = new Set();
+
+    // Debajo de cada pregunta, un lugar para el repaso cuando se falla.
+    preguntas.forEach(caja => caja.append(crear("div", "repaso-caja")));
+
+    function pintar() {
+      const aprobado = !!leer().completas[cap];
+      estado.hidden = aprobado;
+      estado.textContent = aprobado ? "" : "Llevas " + bien.size + " de " + preguntas.length +
+        " respuestas correctas." + (sigue ? " Acierta todas para abrir " + titulo + "." : "");
+      fin.hidden = !aprobado;
+      fin.replaceChildren();
+      if (aprobado) {
+        fin.append(crear("strong", "", "Capítulo aprobado. "));
+        if (sigue) {
+          const a = crear("a", "", "Sigue con " + titulo + " →");
+          a.href = "#" + sigue;
+          fin.append(a);
+        } else fin.append("Terminaste todos los capítulos.");
+      }
+    }
+
+    examen.addEventListener("respuesta", e => {
+      const caja = e.target.closest(".pregunta");
+      const acierto = e.detail.bien;
+      caja.classList.toggle("ok", acierto);
+      caja.classList.toggle("mal", !acierto);
+      acierto ? bien.add(caja) : bien.delete(caja);
+      const repaso = caja.querySelector(".repaso-caja");
+      repaso.replaceChildren();
+      if (!acierto) {
+        const tema = caja.dataset.repaso;
+        boton(repaso, tema ? "Repasar: " + tema : "Repasar el capítulo", "", () => repasar(seccion, tema),
+          "Vuelve a la parte del capítulo que lo explica");
+        boton(repaso, "▶ Escucharlo otra vez", "", () => { window.scrollTo(0, 0); narrarCapitulo(); },
+          "Vuelve a narrar el capítulo desde el principio");
+      }
+      if (bien.size === preguntas.length) {
+        const d = leer();
+        if (!d.completas[cap]) {
+          d.completas[cap] = true;
+          guardar(d);
+          if (window.narrador && window.narrador.decir)
+            window.narrador.decir(sigue ? "Capítulo aprobado. Ya puedes seguir con " + titulo + "." : "Capítulo aprobado.");
+        }
+      }
+      pintar();
+    });
+    addEventListener("hashchange", pintar);
+    pintar();
+  });
+
+  const estilo = crear("style");
+  estilo.textContent = `.cap-info { color: var(--suave); font-size: 15px; margin: -8px 0 6px; }
+.cap-escuchar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.cap-escuchar button { font-weight: 600; }
+.cap-escuchar button.principal { border-color: var(--acento); color: var(--acento); }
+.examen { border: 1px solid var(--borde); border-radius: 14px; padding: 6px 18px 14px; background: var(--papel); }
+.examen .pregunta { border-left: 4px solid var(--acento); background: var(--acento-suave); border-radius: 0 10px 10px 0;
+  padding: 12px 18px; margin: 14px 0; }
+.examen .pregunta p { margin: 0 0 10px; }
+.examen .pregunta .lab-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.examen .pregunta .lab-botones button.elegido { background: var(--acento-suave); border-color: var(--acento); color: var(--acento); }
+.examen .pregunta .resp { margin: 10px 0 0; }
+.examen .pregunta.ok { border-left-color: #1f8a4c; }
+.examen .pregunta.mal { border-left-color: #c2410c; }
+.repaso-caja { display: flex; flex-wrap: wrap; gap: 8px; }
+.repaso-caja:not(:empty) { margin-top: 10px; }
+.examen-estado { margin: 12px 0 0; font-size: 15px; color: var(--suave); }
+.examen-fin { margin: 14px 0 4px; padding: 12px 16px; border-left: 4px solid #1f8a4c; background: var(--acento-suave);
+  border-radius: 0 10px 10px 0; }
+.repaso { background: var(--acento-suave); box-shadow: 0 0 0 8px var(--acento-suave); border-radius: 4px; transition: background .4s; }
+@media (prefers-color-scheme: dark) {
+  .examen .pregunta.ok, .examen-fin { border-left-color: #5fd08f; }
+  .examen .pregunta.mal { border-left-color: #f59e0b; }
+}`;
+  document.head.append(estilo);
+})();
+</script>
 <script>// Música de fondo opcional. Tres fuentes, que se eligen en una lista y se recuerdan:
 //   - "libre": pistas con licencia libre guardadas en musica/ (funcionan sin internet);
 //   - "compuesta": música generada en el navegador (Web Audio), sin archivos;
@@ -3998,7 +4452,9 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
 
   function bloques(seccion) {
     return [...seccion.querySelectorAll("h1,h2,h3,p,li,tr,.lab")].filter(el => {
-      if (el.closest("details,.lab-guia")) return false;
+      // Lo que cambia al responder (respuestas, avance del examen) no se narra: si no, la página
+      // dejaría de coincidir con la grabación.
+      if (el.closest("details,.lab-guia,.resp,.examen-estado,.examen-fin,.repaso-caja")) return false;
       if (el.matches(".lab")) return !!el.guia;
       if (el.closest(".lab")) return false;
       if (el.parentElement.closest("li,p,tr")) return false;      // ya se lee con su contenedor

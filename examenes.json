@@ -1,0 +1,672 @@
+{
+ "leccion1": [
+  {
+   "p": "¿Qué versión de PHP necesitas como mínimo para Laravel 13?",
+   "ops": ["PHP 8.2", "PHP 8.3", "PHP 7.4"],
+   "ok": "PHP 8.3",
+   "bien": "Correcto. Laravel 13 pide PHP 8.3 o más nuevo. Con PHP 8.2 o anterior no funciona.",
+   "mal": "No. Mira la tabla de datos de Laravel 13: una fila dice qué PHP necesita.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Qué cambia cuando el agente tiene Laravel Boost?",
+   "ops": [
+    "El agente escribe el código más rápido",
+    "El agente consulta tu proyecto y la documentación de tus versiones, en lugar de responder de memoria",
+    "El agente ya no necesita que apruebes lo que hace"
+   ],
+   "ok": "El agente consulta tu proyecto y la documentación de tus versiones, en lugar de responder de memoria",
+   "bien": "Correcto. Boost le deja ver la base de datos, los errores y la documentación de la versión exacta de cada paquete.",
+   "mal": "No. Piensa en qué hace el agente sin Boost: responde de memoria y a veces usa código viejo.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "Escribes php -v y aparece un PHP viejo, por ejemplo el de XAMPP. ¿Qué pasa con Laravel 13?",
+   "ops": [
+    "Funciona igual, solo va más lento",
+    "No funciona si ese PHP es 8.2 o anterior",
+    "Laravel instala solo el PHP correcto"
+   ],
+   "ok": "No funciona si ese PHP es 8.2 o anterior",
+   "bien": "Correcto. La terminal puede estar usando ese PHP viejo, y Laravel 13 no funciona con él.",
+   "mal": "No. Relee el aviso que está al final de la parte de instalación.",
+   "repaso": "Qué necesitas instalar"
+  }
+ ],
+ "leccion1-2": [
+  {
+   "p": "¿Qué arranca la orden composer run dev?",
+   "ops": [
+    "Solo el servidor web",
+    "El servidor web, el trabajador de colas y Vite",
+    "La base de datos MySQL"
+   ],
+   "ok": "El servidor web, el trabajador de colas y Vite",
+   "bien": "Correcto. Arranca las tres cosas a la vez. Se detiene con Ctrl + C.",
+   "mal": "No. La orden arranca más de una cosa a la vez. Relee el párrafo que sigue a las órdenes.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿Qué archivo nunca se sube al repositorio?",
+   "ops": ["routes/web.php", ".env", "artisan"],
+   "ok": ".env",
+   "bien": "Correcto. .env tiene los datos propios de tu equipo, como claves y la base de datos.",
+   "mal": "No. Busca en la tabla de carpetas el archivo que guarda las claves.",
+   "repaso": "Las carpetas"
+  },
+  {
+   "p": "¿Para qué sirve Laravel Boost en tu proyecto?",
+   "ops": [
+    "Conecta al agente con tu proyecto, como un servidor MCP",
+    "Compila los estilos y el JavaScript",
+    "Crea la base de datos SQLite"
+   ],
+   "ok": "Conecta al agente con tu proyecto, como un servidor MCP",
+   "bien": "Correcto. Al instalarlo eliges Claude Code y crea un CLAUDE.md y un .mcp.json con la conexión.",
+   "mal": "No. Relee qué crea boost:install y para quién son esos archivos.",
+   "repaso": "Conectar el agente"
+  }
+ ],
+ "leccion1-3": [
+  {
+   "p": "Le pides al agente la versión de Laravel de tu proyecto. ¿Cómo compruebas su respuesta?",
+   "ops": [
+    "Le crees, porque el agente no se equivoca",
+    "La comparas con lo que dice php artisan --version",
+    "Le preguntas otra vez lo mismo"
+   ],
+   "ok": "La comparas con lo que dice php artisan --version",
+   "bien": "Correcto. Lo que dice el agente se comprueba con una orden o mirando los archivos.",
+   "mal": "No. Revisar es comparar lo que dijo con algo que puedes ver tú mismo.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "Le pediste al agente que no cambiara ningún archivo. ¿Cómo compruebas que cumplió?",
+   "ops": [
+    "Con git status: debe decir que no hay cambios",
+    "Reiniciando el servidor",
+    "Abriendo la página de bienvenida"
+   ],
+   "ok": "Con git status: debe decir que no hay cambios",
+   "bien": "Correcto. Por eso guardaste antes el punto de partida con un commit.",
+   "mal": "No. Busca en la lista de revisión la orden que muestra los archivos cambiados.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Por qué el primer pedido dice «Usa las herramientas de Laravel Boost»?",
+   "ops": [
+    "Para que el agente trabaje más rápido",
+    "Para que responda con datos reales de tu proyecto y no de memoria",
+    "Para que instale Boost otra vez"
+   ],
+   "ok": "Para que responda con datos reales de tu proyecto y no de memoria",
+   "bien": "Correcto. Es una pregunta que solo se puede responder mirando tu proyecto.",
+   "mal": "No. Fíjate en qué tipo de pregunta se le hace al agente en ese pedido.",
+   "repaso": "Pídeselo al agente"
+  }
+ ],
+ "leccion2": [
+  {
+   "p": "Una persona quiere ver la lista de tareas. ¿Qué verbo usa esa ruta?",
+   "ops": ["GET", "POST", "DELETE"],
+   "ok": "GET",
+   "bien": "Correcto. GET pide una página y no cambia nada.",
+   "mal": "No. Busca en la tabla de verbos cuál sirve para pedir una página sin cambiar nada.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "Con Route::resource, ¿qué método del controlador atiende POST /tasks?",
+   "ops": ["index", "store", "update"],
+   "ok": "store",
+   "bien": "Correcto. POST /tasks es guardar, y eso lo hace store.",
+   "mal": "No. Busca en la tabla de rutas de recurso la fila con POST y /tasks.",
+   "repaso": "Rutas de recurso"
+  },
+  {
+   "p": "¿Por qué conviene escribir route('tasks.index') en las páginas en lugar de la dirección?",
+   "ops": [
+    "Porque es más corto",
+    "Porque si un día cambias la dirección, los enlaces siguen funcionando",
+    "Porque las direcciones escritas a mano no funcionan en Laravel"
+   ],
+   "ok": "Porque si un día cambias la dirección, los enlaces siguen funcionando",
+   "bien": "Correcto. El nombre de la ruta no cambia aunque cambie la dirección.",
+   "mal": "No. Piensa en qué pasa con los enlaces cuando cambias una dirección.",
+   "repaso": "Rutas de recurso"
+  }
+ ],
+ "leccion2-2": [
+  {
+   "p": "¿Qué tres cosas tiene un buen pedido al agente, según esta lección?",
+   "ops": [
+    "Qué quieres, qué no quieres todavía y cómo comprobarlo",
+    "El nombre del archivo, la línea y el error",
+    "Un saludo, el pedido y un agradecimiento"
+   ],
+   "ok": "Qué quieres, qué no quieres todavía y cómo comprobarlo",
+   "bien": "Correcto. Así el agente no inventa de más y tú sabes cómo revisar el resultado.",
+   "mal": "No. Relee la frase que está justo debajo del pedido.",
+   "repaso": "Pídeselo al agente"
+  },
+  {
+   "p": "Pediste solo cinco acciones. ¿Cuántas rutas tasks.* debe mostrar php artisan route:list?",
+   "ops": ["Siete", "Cinco", "Una"],
+   "ok": "Cinco",
+   "bien": "Correcto. Con only() quedan solo las cinco que pediste, sin rutas repetidas.",
+   "mal": "No. Cuenta las acciones que pediste en el pedido.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Por qué no puedes probar la ruta DELETE escribiendo la dirección en el navegador?",
+   "ops": [
+    "Porque escribir la dirección solo hace peticiones GET",
+    "Porque la ruta está rota",
+    "Porque hace falta reiniciar el servidor"
+   ],
+   "ok": "Porque escribir la dirección solo hace peticiones GET",
+   "bien": "Correcto. POST, PATCH y DELETE se prueban con formularios o con pruebas.",
+   "mal": "No. Piensa en qué verbo usa el navegador cuando escribes una dirección.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion3": [
+  {
+   "p": "¿Qué camino recomienda la lección si estás aprendiendo Laravel?",
+   "ops": ["Blade", "Inertia con React", "Laravel como API"],
+   "ok": "Blade",
+   "bien": "Correcto. La regla práctica es empezar con Blade. Lo demás que aprendes sirve igual en los tres caminos.",
+   "mal": "No. Mira la primera fila de la tabla «Cuándo cada uno».",
+   "repaso": "Cuándo cada uno"
+  },
+  {
+   "p": "Con Inertia, ¿qué es cada página?",
+   "ops": [
+    "Un archivo de Blade",
+    "Un componente de React (o Vue o Svelte)",
+    "Una ruta de Laravel"
+   ],
+   "ok": "Un componente de React (o Vue o Svelte)",
+   "bien": "Correcto. Las rutas y los controladores siguen en Laravel; la página es un componente.",
+   "mal": "No. Relee qué une Inertia y qué sigue en Laravel.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "Empezaste con Blade y después quieres pasar a React. ¿Qué tienes que cambiar?",
+   "ops": [
+    "Todo: rutas, modelos y validación",
+    "Solo la capa de las páginas",
+    "Nada, Blade ya es React"
+   ],
+   "ok": "Solo la capa de las páginas",
+   "bien": "Correcto. Rutas, controladores, modelos y validación son iguales en los tres caminos.",
+   "mal": "No. Relee la regla práctica que está debajo de la tabla.",
+   "repaso": "Cuándo cada uno"
+  }
+ ],
+ "leccion3-2": [
+  {
+   "p": "¿Qué archivo busca view('tasks.index')?",
+   "ops": [
+    "resources/views/tasks.index.php",
+    "resources/views/tasks/index.blade.php",
+    "app/tasks/index.blade.php"
+   ],
+   "ok": "resources/views/tasks/index.blade.php",
+   "bien": "Correcto. El punto es una carpeta, y las vistas terminan en .blade.php.",
+   "mal": "No. Recuerda qué significa el punto dentro del nombre de la vista.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "Envías un formulario y Laravel responde con el error 419. ¿Qué falta?",
+   "ops": ["@csrf", "@method('PATCH')", "@extends"],
+   "ok": "@csrf",
+   "bien": "Correcto. Todo formulario que no sea GET necesita ese campo oculto de seguridad.",
+   "mal": "No. Busca en la tabla de Blade la marca que todo formulario que no sea GET necesita.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Por qué hay que desconfiar de {!! !!}?",
+   "ops": [
+    "Porque es más lento que {{ }}",
+    "Porque muestra el dato sin escapar: si alguien escribió HTML, se ejecuta",
+    "Porque no funciona en Laravel 13"
+   ],
+   "ok": "Porque muestra el dato sin escapar: si alguien escribió HTML, se ejecuta",
+   "bien": "Correcto. Solo sirve para HTML que escribiste tú. Para datos se usa {{ }}.",
+   "mal": "No. Compara con lo que hace {{ }} con el HTML que escribe una persona.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion4": [
+  {
+   "p": "¿Qué tabla usa el modelo Task?",
+   "ops": ["Task", "tasks", "task_table"],
+   "ok": "tasks",
+   "bien": "Correcto. Laravel deduce la tabla: el modelo en singular, la tabla en plural y en minúsculas.",
+   "mal": "No. Relee la regla con la que Laravel deduce el nombre de la tabla.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "Una migración ya se subió al repositorio y quieres agregar una columna. ¿Qué haces?",
+   "ops": [
+    "Editas esa migración",
+    "Creas una migración nueva",
+    "Cambias la tabla a mano en la base de datos"
+   ],
+   "ok": "Creas una migración nueva",
+   "bien": "Correcto. Una migración compartida no se edita: los cambios van en otra migración.",
+   "mal": "No. Relee la regla que está debajo de la tabla de órdenes de migración.",
+   "repaso": "Órdenes de migración"
+  },
+  {
+   "p": "Un formulario trae un campo que no está en #[Fillable]. ¿Qué pasa con Task::create()?",
+   "ops": [
+    "Ese campo se ignora",
+    "Se guarda igual",
+    "La aplicación se detiene con un error"
+   ],
+   "ok": "Ese campo se ignora",
+   "bien": "Correcto. #[Fillable] es una protección: solo esos campos se llenan de una vez.",
+   "mal": "No. Relee para qué sirve la lista de #[Fillable].",
+   "repaso": "Ejemplo mínimo"
+  }
+ ],
+ "leccion4-2": [
+  {
+   "p": "El agente guardó la tarea con $request->all() sin validar. ¿Por qué es un problema?",
+   "ops": [
+    "Porque es más lento",
+    "Porque guarda lo que llegue del formulario sin comprobarlo: es un riesgo",
+    "Porque $request->all() no existe"
+   ],
+   "ok": "Porque guarda lo que llegue del formulario sin comprobarlo: es un riesgo",
+   "bien": "Correcto. Hay que guardar con datos validados.",
+   "mal": "No. Piensa en qué puede traer un formulario si nadie lo comprueba.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Cómo debe ser el botón de borrar una tarea?",
+   "ops": [
+    "Un enlace común",
+    "Un formulario con @csrf y @method",
+    "Un texto que diga «borrar»"
+   ],
+   "ok": "Un formulario con @csrf y @method",
+   "bien": "Correcto. Un enlace común no puede borrar: borrar necesita otro verbo y el campo de seguridad.",
+   "mal": "No. Recuerda qué verbo usa un enlace común.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Cómo sabes que las tareas se guardan de verdad en la base de datos?",
+   "ops": [
+    "Siguen ahí después de reiniciar el servidor",
+    "Aparecen una vez en la página",
+    "El agente dice que funciona"
+   ],
+   "ok": "Siguen ahí después de reiniciar el servidor",
+   "bien": "Correcto. También puedes mirarlas con tinker.",
+   "mal": "No. Mira la lista «Listo cuando…».",
+   "repaso": "Listo cuando"
+  }
+ ],
+ "leccion5": [
+  {
+   "p": "¿Por qué no basta con poner required en el HTML del formulario?",
+   "ops": [
+    "Porque el navegador no la entiende",
+    "Porque esa validación se salta fácilmente: la que protege es la del servidor",
+    "Porque Laravel la borra"
+   ],
+   "ok": "Porque esa validación se salta fácilmente: la que protege es la del servidor",
+   "bien": "Correcto. La del navegador ayuda a la persona, pero no protege.",
+   "mal": "No. Relee qué dice la lección sobre la validación del navegador.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Qué devuelve $request->validate([...])?",
+   "ops": [
+    "Todos los campos que llegaron",
+    "Solo los campos validados",
+    "true o false"
+   ],
+   "ok": "Solo los campos validados",
+   "bien": "Correcto. Eso es lo que se guarda. Nunca $request->all().",
+   "mal": "No. Relee la línea que está justo debajo del primer ejemplo.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "En un Form Request, el método authorize devuelve false. ¿Qué responde Laravel?",
+   "ops": ["404", "403", "419"],
+   "ok": "403",
+   "bien": "Correcto. authorize responde si esta persona puede enviar el formulario. Si no puede, 403.",
+   "mal": "No. Relee qué hace el método authorize del Form Request.",
+   "repaso": "Con un Form Request"
+  }
+ ],
+ "leccion5-2": [
+  {
+   "p": "Un campo del formulario no tiene reglas. ¿Qué pasa al guardar con $request->validated()?",
+   "ops": [
+    "Se guarda igual",
+    "No aparece en validated() y no se guarda",
+    "Laravel le pone reglas solo"
+   ],
+   "ok": "No aparece en validated() y no se guarda",
+   "bien": "Correcto. Por eso cada campo del formulario necesita sus reglas.",
+   "mal": "No. Recuerda qué devuelve validated().",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Por qué cada campo con reglas debe tener max?",
+   "ops": [
+    "Porque sin límite alguien puede enviar un texto enorme",
+    "Porque sin max el campo no se valida",
+    "Porque Laravel lo exige"
+   ],
+   "ok": "Porque sin límite alguien puede enviar un texto enorme",
+   "bien": "Correcto. max pone un largo máximo al texto.",
+   "mal": "No. Piensa en qué puede enviar alguien si no hay límite.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "Envías tres datos malos a mano. ¿Qué debe pasar con cada uno?",
+   "ops": [
+    "Se guardan y luego se borran",
+    "Vuelven al formulario con su mensaje y sin perder lo demás",
+    "La página muestra un error del servidor"
+   ],
+   "ok": "Vuelven al formulario con su mensaje y sin perder lo demás",
+   "bien": "Correcto. La persona ve qué corregir y ningún dato malo llega a la base de datos.",
+   "mal": "No. Relee la última línea de la lista de revisión.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion6": [
+  {
+   "p": "¿Qué diferencia hay entre autenticación y autorización?",
+   "ops": [
+    "Son lo mismo",
+    "Autenticación es saber quién es la persona; autorización es decidir qué puede hacer",
+    "Autenticación es decidir qué puede hacer; autorización es saber quién es"
+   ],
+   "ok": "Autenticación es saber quién es la persona; autorización es decidir qué puede hacer",
+   "bien": "Correcto. Primero se sabe quién es; después se decide qué puede hacer.",
+   "mal": "No. Relee las dos primeras frases de la lección.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Cuándo se elige el kit de inicio?",
+   "ops": [
+    "Al crear el proyecto",
+    "Cuando quieras, con una orden de artisan",
+    "Al subir la aplicación al servidor"
+   ],
+   "ok": "Al crear el proyecto",
+   "bien": "Correcto. No se agrega después. Por eso en esta lección creas un proyecto nuevo.",
+   "mal": "No. Relee por qué la lección te pide crear un proyecto nuevo.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Qué usan por debajo los cuatro kits de inicio para el inicio de sesión y el registro?",
+   "ops": ["Laravel Boost", "Laravel Fortify", "Laravel Forge"],
+   "ok": "Laravel Fortify",
+   "bien": "Correcto. Fortify da inicio de sesión, registro, recuperación de contraseña y más.",
+   "mal": "No. Relee el párrafo que está debajo de la tabla de kits.",
+   "repaso": "Qué es"
+  }
+ ],
+ "leccion6-2": [
+  {
+   "p": "¿Qué hace el middleware auth?",
+   "ops": [
+    "Si la persona no inició sesión, la manda a la página de entrada",
+    "Crea usuarios nuevos",
+    "Cifra las contraseñas"
+   ],
+   "ok": "Si la persona no inició sesión, la manda a la página de entrada",
+   "bien": "Correcto. Es un filtro que protege las rutas.",
+   "mal": "No. Relee la parte que explica cómo proteger rutas.",
+   "repaso": "Proteger rutas"
+  },
+  {
+   "p": "¿Qué evita la línea abort_unless en el método destroy?",
+   "ops": [
+    "Que se borre una tarea sin título",
+    "Que alguien borre tareas ajenas adivinando un número en la dirección",
+    "Que la página tarde mucho"
+   ],
+   "ok": "Que alguien borre tareas ajenas adivinando un número en la dirección",
+   "bien": "Correcto. Si la tarea no es tuya, responde 403. Es la autorización.",
+   "mal": "No. Fíjate en qué compara esa línea: el dueño de la tarea y la persona que inició sesión.",
+   "repaso": "Cada persona, sus tareas"
+  },
+  {
+   "p": "¿Por qué user_id no debe aceptarse desde el formulario?",
+   "ops": [
+    "Porque alguien podría crear tareas a nombre de otro",
+    "Porque el formulario no tiene lugar para ese campo",
+    "Porque user_id no existe en la tabla"
+   ],
+   "ok": "Porque alguien podría crear tareas a nombre de otro",
+   "bien": "Correcto. Se asigna por la relación: $request->user()->tasks()->create(...).",
+   "mal": "No. Piensa en qué pasaría si la persona pudiera elegir el user_id.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion7": [
+  {
+   "p": "¿Por qué las pruebas importan tanto cuando trabajas con un agente?",
+   "ops": [
+    "Porque el agente escribe rápido y a veces rompe algo que ya funcionaba",
+    "Porque el agente no puede escribir código sin pruebas",
+    "Porque Laravel no arranca sin pruebas"
+   ],
+   "ok": "Porque el agente escribe rápido y a veces rompe algo que ya funcionaba",
+   "bien": "Correcto. Una orden de diez segundos te dice si todo sigue en pie.",
+   "mal": "No. Relee el segundo párrafo de «Qué es».",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿En qué carpeta van la mayoría de tus pruebas?",
+   "ops": ["tests/Unit/", "tests/Feature/", "app/Tests/"],
+   "ok": "tests/Feature/",
+   "bien": "Correcto. Ahí se prueba la aplicación como la usa una persona: una petición y su respuesta.",
+   "mal": "No. Mira la tabla de las dos carpetas.",
+   "repaso": "Qué es"
+  },
+  {
+   "p": "¿Qué hace RefreshDatabase en una prueba?",
+   "ops": [
+    "Borra la base de datos de trabajo para siempre",
+    "Hace que cada prueba empiece con la base de datos limpia",
+    "Crea tareas de mentira"
+   ],
+   "ok": "Hace que cada prueba empiece con la base de datos limpia",
+   "bien": "Correcto. Así una prueba no depende de lo que dejó otra.",
+   "mal": "No. Busca RefreshDatabase en la tabla «Qué es cada cosa».",
+   "repaso": "Ejemplo mínimo"
+  }
+ ],
+ "leccion7-2": [
+  {
+   "p": "Una prueba falla porque la aplicación está mal. ¿Qué le pides al agente?",
+   "ops": [
+    "Que cambie la prueba para que pase",
+    "Que te lo diga y no la arregle",
+    "Que borre la prueba"
+   ],
+   "ok": "Que te lo diga y no la arregle",
+   "bien": "Correcto. Un agente apurado puede «arreglar» una prueba cambiando la prueba.",
+   "mal": "No. Relee la última parte del pedido y la frase que la sigue.",
+   "repaso": "Pídeselo al agente"
+  },
+  {
+   "p": "Quitas a propósito la línea abort_unless y todas las pruebas siguen pasando. ¿Qué significa?",
+   "ops": [
+    "Que el código está bien",
+    "Que esa parte no está probada",
+    "Que la línea no servía"
+   ],
+   "ok": "Que esa parte no está probada",
+   "bien": "Correcto. Si rompes algo y ninguna prueba falla, esa parte no está probada.",
+   "mal": "No. Relee el punto «Rompe el código a propósito».",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Por qué no sirve una prueba sin ningún assert ni expect?",
+   "ops": [
+    "Porque siempre pasa, aunque el código esté mal",
+    "Porque siempre falla",
+    "Porque Pest no la ejecuta"
+   ],
+   "ok": "Porque siempre pasa, aunque el código esté mal",
+   "bien": "Correcto. Si no comprueba nada, no puede avisarte de un error.",
+   "mal": "No. Piensa en qué comprueba una prueba que no tiene comprobaciones.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ],
+ "leccion8": [
+  {
+   "p": "En el Laravel AI SDK, ¿qué tres cosas puede tener un agente?",
+   "ops": [
+    "Instrucciones, herramientas y la forma de la respuesta",
+    "Rutas, vistas y modelos",
+    "Una clave, un correo y una contraseña"
+   ],
+   "ok": "Instrucciones, herramientas y la forma de la respuesta",
+   "bien": "Correcto. Las herramientas y la forma de la respuesta son opcionales.",
+   "mal": "No. Relee el párrafo que explica qué es un agente en el SDK.",
+   "repaso": "Parte 1"
+  },
+  {
+   "p": "¿Para qué sirve el método schema del agente?",
+   "ops": [
+    "Para crear las tablas de la base de datos",
+    "Para definir la forma exacta de la respuesta",
+    "Para elegir el proveedor de IA"
+   ],
+   "ok": "Para definir la forma exacta de la respuesta",
+   "bien": "Correcto. Con schema recibes datos con nombre, como first y reason, en lugar de un párrafo libre.",
+   "mal": "No. Relee qué recibes con schema y qué recibes sin él.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿Qué comprueba una prueba que usa fake()?",
+   "ops": [
+    "Si el modelo de IA responde bien",
+    "Tu código: qué le envías al agente y qué haces con la respuesta",
+    "Si la clave del proveedor es correcta"
+   ],
+   "ok": "Tu código: qué le envías al agente y qué haces con la respuesta",
+   "bien": "Correcto. No gasta ni necesita internet. Si el modelo responde bien se mira a mano.",
+   "mal": "No. fake() reemplaza al modelo por respuestas que tú escribes. ¿Qué queda por comprobar?",
+   "repaso": "Probarlo sin llamar"
+  }
+ ],
+ "leccion8-2": [
+  {
+   "p": "¿Para qué sirve una cola?",
+   "ops": [
+    "Para hacer trabajos lentos después, sin hacer esperar a la persona",
+    "Para ordenar las tareas por fecha",
+    "Para guardar las contraseñas"
+   ],
+   "ok": "Para hacer trabajos lentos después, sin hacer esperar a la persona",
+   "bien": "Correcto. La aplicación anota el trabajo, responde enseguida y el trabajador lo hace.",
+   "mal": "No. Piensa en enviar un correo que tarda varios segundos.",
+   "repaso": "Parte 2"
+  },
+  {
+   "p": "¿Qué significa #[Tries(3)] encima de un trabajo?",
+   "ops": [
+    "Que se ejecuta tres veces al día",
+    "Que si falla, se intenta hasta tres veces",
+    "Que espera tres segundos antes de empezar"
+   ],
+   "ok": "Que si falla, se intenta hasta tres veces",
+   "bien": "Correcto. Es otro atributo de Laravel 13.",
+   "mal": "No. Relee la línea que está debajo del código del trabajo.",
+   "repaso": "Ejemplo mínimo"
+  },
+  {
+   "p": "¿En qué archivo se escriben las tareas programadas?",
+   "ops": ["routes/web.php", "routes/console.php", ".env"],
+   "ok": "routes/console.php",
+   "bien": "Correcto. Ahí va, por ejemplo, Schedule::job(...)->dailyAt('08:00').",
+   "mal": "No. Busca el archivo que aparece antes del ejemplo con Schedule.",
+   "repaso": "Ejemplo mínimo"
+  }
+ ],
+ "leccion8-3": [
+  {
+   "p": "No quieres administrar servidores. ¿Qué camino de despliegue te conviene?",
+   "ops": ["Laravel Cloud", "Servidor propio", "Laravel Forge"],
+   "ok": "Laravel Cloud",
+   "bien": "Correcto. Es la plataforma oficial que maneja servidores, base de datos y colas.",
+   "mal": "No. Mira la columna «Para quién» de la tabla de caminos.",
+   "repaso": "Parte 3"
+  },
+  {
+   "p": "¿Por qué APP_DEBUG debe ser false en el servidor?",
+   "ops": [
+    "Porque con true un error muestra tus claves a cualquiera",
+    "Porque con true la aplicación no arranca",
+    "Porque con true no se guardan los errores"
+   ],
+   "ok": "Porque con true un error muestra tus claves a cualquiera",
+   "bien": "Correcto. En el servidor va APP_ENV=production y APP_DEBUG=false.",
+   "mal": "No. Relee el punto de la lista sobre el .env del servidor.",
+   "repaso": "Lista mínima"
+  },
+  {
+   "p": "Ejecutaste php artisan optimize y después cambiaste el .env. ¿Qué haces?",
+   "ops": [
+    "Nada, el cambio se lee solo",
+    "Vuelves a ejecutar php artisan optimize",
+    "Borras el .env"
+   ],
+   "ok": "Vuelves a ejecutar php artisan optimize",
+   "bien": "Correcto. Después de optimize la configuración queda guardada y el .env ya no se lee en cada petición.",
+   "mal": "No. Relee el aviso que está al final de la lista.",
+   "repaso": "Lista mínima"
+  }
+ ],
+ "leccion8-4": [
+  {
+   "p": "En el pedido, ¿por qué se piden pruebas con TaskCoach::fake()?",
+   "ops": [
+    "Para que las pruebas no llamen al proveedor real",
+    "Para que el agente responda mejor",
+    "Para no tener que escribir la vista"
+   ],
+   "ok": "Para que las pruebas no llamen al proveedor real",
+   "bien": "Correcto. Así no gastan dinero ni necesitan internet.",
+   "mal": "No. Relee la última frase del pedido.",
+   "repaso": "Pídeselo al agente"
+  },
+  {
+   "p": "Revisas git diff y ves API_KEY= seguido de un valor. ¿Qué significa?",
+   "ops": [
+    "Que todo está bien",
+    "Que hay una clave en el código, y no debe estar ahí",
+    "Que falta instalar el SDK"
+   ],
+   "ok": "Que hay una clave en el código, y no debe estar ahí",
+   "bien": "Correcto. Solo deben aparecer nombres de variables. La clave va en .env.",
+   "mal": "No. Relee el primer punto de la lista de revisión.",
+   "repaso": "Revisa lo que hizo"
+  },
+  {
+   "p": "¿Qué datos debe enviarle la aplicación al modelo de IA?",
+   "ops": [
+    "Todas las tareas de todos los usuarios",
+    "Solo los títulos de las tareas del usuario que inició sesión",
+    "Los correos de los usuarios"
+   ],
+   "ok": "Solo los títulos de las tareas del usuario que inició sesión",
+   "bien": "Correcto. Nada de correos ni de tareas ajenas.",
+   "mal": "No. Busca en la lista de revisión la pregunta sobre qué datos se envían.",
+   "repaso": "Revisa lo que hizo"
+  }
+ ]
+}

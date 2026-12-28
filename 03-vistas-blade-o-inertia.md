@@ -33,6 +33,8 @@ en los tres caminos. Cambiar después es cambiar solo la capa de las páginas.
 En este curso las lecciones 3 a 5 usan Blade. En la lección 6 verás un kit de inicio, y ahí eliges
 Livewire o React.
 
+<!-- capitulo -->
+
 ## Ejemplo mínimo
 
 Las vistas de Blade están en `resources/views/` y terminan en `.blade.php`.

@@ -114,6 +114,8 @@ class TaskController extends Controller
 
 Lo usarás en la lección 6.
 
+<!-- capitulo -->
+
 ## Pídeselo al agente
 
 Antes haz un commit, para poder comparar.

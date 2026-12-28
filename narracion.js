@@ -31,7 +31,9 @@
 
   function bloques(seccion) {
     return [...seccion.querySelectorAll("h1,h2,h3,p,li,tr,.lab")].filter(el => {
-      if (el.closest("details,.lab-guia")) return false;
+      // Lo que cambia al responder (respuestas, avance del examen) no se narra: si no, la página
+      // dejaría de coincidir con la grabación.
+      if (el.closest("details,.lab-guia,.resp,.examen-estado,.examen-fin,.repaso-caja")) return false;
       if (el.matches(".lab")) return !!el.guia;
       if (el.closest(".lab")) return false;
       if (el.parentElement.closest("li,p,tr")) return false;      // ya se lee con su contenedor

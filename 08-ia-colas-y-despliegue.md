@@ -117,6 +117,8 @@ que se van mostrando mientras llegan (`stream`), conversaciones que se recuerdan
 que una herramienta actúe, y cambio automático de proveedor si uno falla. El SDK cambia rápido: antes de usar
 algo, compruébalo en [la documentación](https://laravel.com/docs/13.x/ai-sdk).
 
+<!-- capitulo -->
+
 ## Parte 2: colas y tareas programadas
 
 ### Qué es
@@ -187,6 +189,8 @@ En el servidor, las tareas programadas necesitan una sola línea de cron que lla
 
 El AI SDK usa las colas: `(new TaskCoach)->queue($lista)` hace la llamada al modelo en segundo plano.
 
+<!-- capitulo -->
+
 ## Parte 3: despliegue
 
 ### Qué es
@@ -215,6 +219,8 @@ El AI SDK usa las colas: `(new TaskCoach)->queue($lista)` hace la llamada al mod
 - La dirección `/up` responde 200 si la aplicación arrancó bien. Sirve para vigilarla.
 
 > Después de `php artisan optimize`, la configuración queda guardada y el archivo `.env` ya no se lee en cada petición. Si cambias el `.env`, vuelve a ejecutar la orden.
+
+<!-- capitulo -->
 
 ## Pídeselo al agente
 

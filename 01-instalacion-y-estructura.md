@@ -84,6 +84,8 @@ npm -v
 
 > Si ya tienes un PHP viejo (por ejemplo, el de XAMPP), `php -v` puede mostrar ese. Laravel 13 no funciona con PHP 8.2 o anterior. Estas órdenes cambian con el tiempo: si alguna falla, compruébala en [la página de instalación](https://laravel.com/docs/13.x/installation).
 
+<!-- capitulo -->
+
 ## Ejemplo mínimo
 
 Crea el proyecto. El instalador hace preguntas: elige **PHP** como lenguaje y, por ahora, **sin kit de inicio**
@@ -153,6 +155,8 @@ Guarda este punto de partida:
 git add -A
 git commit -m "Proyecto nuevo con Laravel Boost"
 ```
+
+<!-- capitulo -->
 
 ## Pídeselo al agente
 

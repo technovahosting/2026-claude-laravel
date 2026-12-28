@@ -12,6 +12,10 @@ Es para quien ya programa algo de PHP pero no conoce el Laravel de hoy. No hace 
 Abre `index.html` en el navegador: tiene todas las lecciones, **narración guiada** (te lee la página en voz alta),
 música de fondo opcional y un temporizador de estudio. Funciona sin internet.
 
+Cada lección está partida en **capítulos de unos 4 minutos**. Cada capítulo se puede escuchar con la
+narración grabada y termina con un examen de 3 preguntas: el capítulo siguiente se abre al acertarlas todas.
+Si fallas una, el botón «Repasar» te lleva a la parte que lo explica.
+
 ## Por qué aprenderlo ahora
 
 - **Laravel 13** salió el 17 de marzo de 2026. Pide PHP 8.3 o más nuevo. Cambia poco respecto a la versión 12, así que lo que aprendas dura.

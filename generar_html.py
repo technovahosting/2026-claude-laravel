@@ -9,6 +9,8 @@ from pathlib import Path
 
 import markdown
 
+import capitulos
+
 AQUI = Path(__file__).parent
 
 # (ancla, título del menú, fuente). La fuente es un .md o una de las páginas armadas más abajo.
@@ -94,15 +96,18 @@ def pagina_ejercicios():
 
 ARMADAS = {"@ejercicios": pagina_ejercicios}
 
-secciones, menu = [], []
+paginas = []
 for ancla, titulo, archivo in PAGINAS:
     cuerpo = ARMADAS[archivo]() if archivo in ARMADAS else md_a_html(archivo)
     if ancla == "progreso":
         cuerpo += ('<h2>Mis notas</h2><p class="nota">Las casillas y estas notas se guardan en este '
                    "navegador (no en el archivo <code>progreso.md</code>).</p>"
                    '<textarea id="notas" rows="10" placeholder="Fecha, qué hice, qué no entendí..."></textarea>')
-    secciones.append(f'<section id="{ancla}">\n{cuerpo}\n</section>')
-    menu.append(f'<a href="#{ancla}">{titulo}</a>')
+    paginas.append((ancla, titulo, cuerpo))
+# Lecciones -> capítulos de unos 4 minutos con examen (capitulos.py, examenes.json).
+paginas, REQUISITOS = capitulos.procesar(paginas, AQUI / "examenes.json", lambda a: a.startswith("leccion"))
+secciones = [f'<section id="{a}">\n{c}\n</section>' for a, _, c in paginas]
+menu = [f'<a href="#{a}">{t}</a>' for a, t, _ in paginas]
 
 PLANTILLA = """<!DOCTYPE html>
 <html lang="es">
@@ -397,10 +402,12 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
 INDICE_AUDIO = AQUI / "audio" / "indice.json"     # lo crea generar_audio.py (narración grabada)
 GRABADO = INDICE_AUDIO.read_text(encoding="utf-8") if INDICE_AUDIO.exists() else "{}"
 GUIONES = "<script>window.GRABADO = " + GRABADO.strip() + ";</script>\n"
+GUIONES += capitulos.configuracion("laravel-capitulos", REQUISITOS)
+GUIONES += "<script>" + (AQUI / "capitulos.js").read_text(encoding="utf-8") + "</script>\n"
 GUIONES += "".join("<script>" + (AQUI / nombre).read_text(encoding="utf-8") + "</script>\n"
                    for nombre in ("musica.js", "voz.js", "narracion.js", "estudio.js"))
 PLANTILLA = PLANTILLA.replace("</script>\n</body>", "</script>\n" + GUIONES + "</body>")
 PLANTILLA = re.sub(r"__I_(\w+?)__", r'<svg class="ico" aria-hidden="true"><use href="#i-\1"/></svg>', PLANTILLA)
 salida = PLANTILLA.replace("__MENU__", "\n  ".join(menu)).replace("__SECCIONES__", "\n".join(secciones))
 (AQUI / "index.html").write_text(salida, encoding="utf-8")
-print(f"index.html generado ({len(salida) // 1024} KB, {len(PAGINAS)} secciones)")
+print(f"index.html generado ({len(salida) // 1024} KB, {len(paginas)} secciones)")

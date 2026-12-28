@@ -129,6 +129,8 @@ existe, responde 404 solo.
 El código completo está en [ejercicios/app/Models/Task.php](ejercicios/app/Models/Task.php) y en la migración
 de [ejercicios](ejercicios/README.md).
 
+<!-- capitulo -->
+
 ## Pídeselo al agente
 
 ```

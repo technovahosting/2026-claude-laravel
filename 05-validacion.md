@@ -108,6 +108,8 @@ Los mensajes propios van en un método `messages()`. Está en
 
 > Laravel 13 agrega atributos para los Form Requests, como `#[StopOnFirstFailure]`, que detiene la validación en el primer error. Están en la página de validación de la documentación.
 
+<!-- capitulo -->
+
 ## Pídeselo al agente
 
 ```

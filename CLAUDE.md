@@ -18,13 +18,17 @@ escribe, la persona revisa y prueba. Para quien ya programa algo de PHP y no con
 | `ejercicios/` | Código PHP y Blade de las lecciones, en las mismas rutas que un proyecto Laravel. `ejercicios/README.md` es el texto de la página «Ejercicios» |
 | `generar_html.py` | Plantilla, estilos y menú; une todo en `index.html` (un solo archivo generado: no se edita a mano) |
 | `voz.js`, `narracion.js` | Narración guiada (atrás, pausa, adelante). Usa el audio grabado de `audio/` si existe y el texto no cambió; si no, la voz del navegador |
-| `generar_audio.py`, `audio/` | Graba la narración con edge-tts (envía el texto de las lecciones a ese servicio). Todavía no se ejecutó: no hay `audio/`. Caché en `.cache-voz/`, que no se sube |
+| `generar_audio.py`, `audio/` | Graba la narración con edge-tts (envía el texto de las lecciones a ese servicio). Voz `es-MX-DaliaNeural`. Si cambia un texto narrado: `python generar_audio.py` y subir `audio/` (caché en `.cache-voz/`, que no se sube) |
+| `capitulos.py`, `capitulos.js`, `examenes.json` | Capítulos de unos 4 minutos: cada lección se parte donde tenga `<!-- capitulo -->` (`leccion2`, `leccion2-2`…). Cada capítulo lleva arriba «Escuchar el capítulo» y «Música de fondo», y al final el examen de `examenes.json` (3 preguntas con `repaso`: título de la parte que lo explica). El siguiente capítulo no se abre hasta acertarlas todas. `capitulos.js` es el mismo archivo en todos los cursos |
 | `musica.js`, `musica/` | Música opcional: pistas libres (CC BY 4.0, ver `musica/CREDITOS.md`), música generada o YouTube |
 | `estudio.js` | Temporizador de estudio (botón «Estudiar»): bloques de 10 a 40 minutos |
 | `practica/` | Donde cada quien crea su proyecto Laravel. No se versiona |
 
 ## Reglas
 
+- Capítulos: si uno pasa de 5 minutos narrado (lo dice `generar_audio.py`), agregar una marca `<!-- capitulo -->`
+  antes de un `##` y escribir el examen del capítulo nuevo en `examenes.json`. Cada `repaso` debe ser el comienzo
+  de un título de ese capítulo. Probar en Chrome sin ventana: candado, repaso al fallar, desbloqueo y audio grabado.
 - Después de cambiar un `.md` o un archivo de `ejercicios/`: `python generar_html.py` y subir también `index.html`
   (`pip install -r requirements.txt` la primera vez).
 - Añadir una página: agregarla a `PAGINAS`. Añadir un archivo de ejercicio: agregarlo a `EJERCICIOS`
@@ -53,4 +57,3 @@ escribe, la persona revisa y prueba. Para quien ya programa algo de PHP y no con
   `ejercicios/README.md`).
 - Sin comprobar en la documentación: las opciones exactas que pregunta `laravel new` (si existe «sin kit de
   inicio» y cómo se elige Pest o PHPUnit) y las opciones de `composer install` para el servidor.
-- La narración grabada (`python generar_audio.py`) no se hizo.

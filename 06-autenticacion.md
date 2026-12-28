@@ -28,6 +28,8 @@ un proyecto nuevo y pasas ahí lo que hiciste.
 
 > Los kits cambian seguido. Las versiones de esta tabla son las de la documentación de Laravel 13 al escribir el curso. Compruébalas en [la página de kits de inicio](https://laravel.com/docs/13.x/starter-kits).
 
+<!-- capitulo -->
+
 ## Ejemplo mínimo
 
 Crea el proyecto nuevo. Cuando pregunte por el kit, elige **Livewire** si quieres seguir con Blade, o
