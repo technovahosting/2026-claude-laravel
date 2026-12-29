@@ -403,7 +403,7 @@ INDICE_AUDIO = AQUI / "audio" / "indice.json"     # lo crea generar_audio.py (na
 GRABADO = INDICE_AUDIO.read_text(encoding="utf-8") if INDICE_AUDIO.exists() else "{}"
 GUIONES = "<script>window.GRABADO = " + GRABADO.strip() + ";</script>\n"
 GUIONES += capitulos.configuracion("laravel-capitulos", REQUISITOS)
-GUIONES += "<script>" + (AQUI / "capitulos.js").read_text(encoding="utf-8") + "</script>\n"
+GUIONES += "".join("<script>" + (AQUI / n).read_text(encoding="utf-8") + "</script>\n" for n in ("perfil.js", "capitulos.js"))
 GUIONES += "".join("<script>" + (AQUI / nombre).read_text(encoding="utf-8") + "</script>\n"
                    for nombre in ("musica.js", "voz.js", "narracion.js", "estudio.js"))
 PLANTILLA = PLANTILLA.replace("</script>\n</body>", "</script>\n" + GUIONES + "</body>")

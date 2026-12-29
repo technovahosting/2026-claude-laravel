@@ -57,3 +57,12 @@ escribe, la persona revisa y prueba. Para quien ya programa algo de PHP y no con
   `ejercicios/README.md`).
 - Sin comprobar en la documentación: las opciones exactas que pregunta `laravel new` (si existe «sin kit de
   inicio» y cómo se elige Pest o PHPUnit) y las opciones de `composer install` para el servidor.
+
+## Perfil del estudiante (`perfil.js`)
+
+`perfil.js` es el mismo archivo en todos los cursos (cuántica, Docker, Agentes, Laravel, Next.js, Rust e inglés).
+La primera vez pregunta nombre, correo y trato (masculino, femenino o neutro) y lo guarda **solo en el
+navegador** (`localStorage` "cursos-perfil", compartido por todos los cursos del sitio); no se envía a ningún lado.
+`capitulos.js` lo usa para hablar al estudiante por su nombre ("¡Capítulo aprobado, David!") y para el botón
+"Mi progreso" (resumen para copiar o enviar al correo o por WhatsApp). La narración grabada no dice el nombre:
+es la misma para todos. Si se cambia `perfil.js`, copiarlo igual a todos los cursos.
