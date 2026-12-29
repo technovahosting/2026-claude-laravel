@@ -80,6 +80,15 @@ Qué es cada cosa:
 | `assertForbidden()` | La respuesta fue 403 |
 | `$this->actingAs($user)` | Hace la petición como ese usuario |
 
+Casi toda prueba tiene tres pasos, en este orden. **Preparar**: crear los datos que hacen falta, como la
+tarea con la fábrica. **Actuar**: hacer la petición. **Comprobar**: revisar la respuesta y la base de datos.
+Si una prueba mezcla los pasos o hace varias acciones distintas, divídela en dos.
+
+Cuando una prueba falla, `php artisan test` la marca en rojo y dice tres cosas: el nombre de la prueba, lo
+que esperaba y lo que recibió, y el archivo con la línea donde falló. Lee esas tres cosas antes de tocar
+nada. Por ejemplo, si esperaba 200 y recibió 302, la página redirigió: quizá a la entrada, porque la prueba
+no inició sesión.
+
 Si ya protegiste las rutas (lección 6), cada prueba necesita un usuario:
 
 ```php
@@ -128,6 +137,41 @@ Ejecuta php artisan test y muéstrame el resultado completo.
 ```
 
 La última parte importa. Un agente apurado puede «arreglar» una prueba que falla cambiando la prueba.
+
+Mira también cómo está armada la lista de casos. Hay un caso feliz (guardar con datos válidos) y muchos casos
+malos. Es a propósito: el caso feliz lo pruebas tú sin querer cada vez que usas la aplicación. Los casos malos
+casi nunca los pruebas a mano, y son los que un agente rompe sin darse cuenta.
+
+### Cuando una prueba falla
+
+Antes de pedir un arreglo, decide quién tiene la razón: la prueba o la aplicación.
+
+1. Lee el nombre de la prueba. Dice lo que **debería** pasar.
+2. Lee lo que esperaba y lo que recibió.
+3. Pregúntate: ¿lo que esperaba la prueba es lo que tú quieres que haga la aplicación?
+
+Si la respuesta es sí, la aplicación está mal: pide que se arregle el código y que la prueba quede igual. Si
+la respuesta es no, la prueba está mal escrita: pide que se corrija la prueba y explica por qué. Nunca
+aceptes un cambio en una prueba sin entender qué comprobaba antes.
+
+### Pruebas que pasan por la razón equivocada
+
+Una prueba en verde no siempre comprueba lo que dice. Dos casos frecuentes:
+
+- La prueba espera un 403, pero se equivocó de dirección. La aplicación responde 404 y la prueba falla, y
+  el agente «la arregla» esperando un 404. Ahora pasa, pero ya no prueba el permiso.
+- La prueba comprueba que hubo un error de validación, pero no que la fila no se guardó. Agrega siempre
+  `assertDatabaseCount` o `assertDatabaseMissing` en los casos malos.
+
+Por eso, cuando el agente te muestre sus pruebas, léelas como lees el código: una por una. Pregúntate qué
+haría falta romper en la aplicación para que cada prueba falle. Si no se te ocurre nada, esa prueba no
+comprueba casi nada.
+
+Una última costumbre: el nombre de cada prueba debe leerse como una frase que dice lo que la aplicación
+hace. «una persona no puede borrar la tarea de otra» se entiende sin abrir el código. «test 3» o «prueba de
+borrar» no dicen nada. Cuando dentro de unos meses una prueba falle, su nombre será lo primero que leas, y
+te dirá qué regla de la aplicación se rompió. Pídele al agente nombres así, en español, y cámbialos si no
+lo hace.
 
 ## Revisa lo que hizo
 

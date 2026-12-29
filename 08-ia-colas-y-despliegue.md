@@ -109,6 +109,21 @@ La prueba no gasta, no necesita internet y da siempre lo mismo. Comprueba **tu**
 agente y qué haces con la respuesta. No comprueba si el modelo responde bien: eso se mira a mano, con casos
 reales.
 
+### No confíes a ciegas en la respuesta
+
+Un modelo de IA no es una función que da siempre el mismo resultado. Aunque las instrucciones digan «elige
+solo entre las tareas de la lista», alguna vez puede devolver un título un poco distinto, o una tarea que no
+estaba. El esquema asegura la **forma** de la respuesta, con sus dos datos; no asegura que el contenido sea
+correcto.
+
+Por eso tu código trata la respuesta como trata un formulario: como datos que vienen de afuera. Antes de
+mostrarla, comprueba que `first` sea de verdad una de las tareas pendientes. Si no lo es, muestra un mensaje
+neutro en lugar de una sugerencia inventada. Y escribe una prueba con `fake()` que devuelva una tarea que no
+está en la lista, para comprobar que tu aplicación lo maneja bien.
+
+Cada llamada tiene un costo que depende de cuánto texto envías y recibes. Envía solo lo necesario: aquí
+bastan los títulos, sin notas ni datos de la persona.
+
 El código está en [ejercicios/app/Ai/Agents/TaskCoach.php](ejercicios/app/Ai/Agents/TaskCoach.php) y
 [ejercicios/tests/Feature/TaskCoachTest.php](ejercicios/tests/Feature/TaskCoachTest.php).
 
@@ -173,6 +188,9 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::job(new LogPendingTasks)->dailyAt('08:00');
 ```
 
+Además de `dailyAt`, hay frecuencias como `everyFiveMinutes()`, `hourly()` o `daily()`. Si una tarea puede
+tardar más que el tiempo entre dos ejecuciones, agrega `withoutOverlapping()` para que no se pisen.
+
 | Orden | Qué hace |
 |---|---|
 | `php artisan queue:work` | Arranca el trabajador de colas |
@@ -188,6 +206,30 @@ En el servidor, las tareas programadas necesitan una sola línea de cron que lla
 ```
 
 El AI SDK usa las colas: `(new TaskCoach)->queue($lista)` hace la llamada al modelo en segundo plano.
+
+### Lo que cambia al trabajar en segundo plano
+
+Un trabajo se ejecuta en otro proceso, más tarde. Eso trae tres consecuencias que sorprenden al principio:
+
+- **No hay persona conectada.** Dentro de `handle` no existe `$request->user()`. Lo que el trabajo necesite
+  se le pasa al crearlo, como argumento del constructor. Si le pasas un modelo, por ejemplo una tarea, en la
+  cola se guarda solo su id, y el trabajador la vuelve a buscar en la base de datos cuando le toca.
+- **El trabajador guarda el código en memoria.** Con `queue:work`, si cambias el código de un trabajo, el
+  trabajador sigue usando la versión vieja hasta que lo reinicias. Por eso la lista de despliegue lo
+  reinicia. En tu equipo, mira la orden `dev` en `composer.json`: si usa `queue:listen`, el código se vuelve
+  a cargar en cada trabajo y no hace falta reiniciar.
+- **Los errores no se ven en la página.** Si un trabajo falla, la persona no ve nada. El error queda en
+  `storage/logs/laravel.log` y, después del último intento, en la lista de `queue:failed`.
+
+Para buscar un error, una ayuda es poner `QUEUE_CONNECTION=sync` en `.env`: así los trabajos se ejecutan en
+el momento, dentro de la petición, y el error aparece en pantalla. Vuelve a dejarlo como estaba al terminar.
+
+En las pruebas no hace falta ejecutar el trabajo. `Queue::fake()` evita que se ejecute, y
+`Queue::assertPushed(LogPendingTasks::class)` comprueba que tu código lo envió a la cola.
+
+¿Qué conviene mandar a la cola? Lo que tarda y la persona no necesita ver al instante: enviar un correo,
+generar un informe, llamar a un modelo de IA. Lo que no: guardar una tarea. La persona espera verla en la
+lista al volver, y eso se hace dentro de la petición, en milésimas de segundo.
 
 <!-- capitulo -->
 
@@ -220,6 +262,31 @@ El AI SDK usa las colas: `(new TaskCoach)->queue($lista)` hace la llamada al mod
 
 > Después de `php artisan optimize`, la configuración queda guardada y el archivo `.env` ya no se lee en cada petición. Si cambias el `.env`, vuelve a ejecutar la orden.
 
+Esto explica la regla de la lección 1: en tu código se pide `config('...')` y no se lee `.env` directamente.
+Con la configuración guardada en caché, una lectura directa de `.env` fuera de `config/` devuelve vacío, y
+el error solo aparece en el servidor.
+
+### Cada vez que publicas una versión nueva
+
+La lista de arriba se hace completa la primera vez. Después, cada actualización repite casi siempre los
+mismos pasos, en este orden:
+
+1. **Respaldar la base de datos.** Si una migración sale mal, es lo único que te salva.
+2. Poner la aplicación en mantenimiento con `php artisan down`. Las personas ven un aviso en lugar de
+   errores a medias.
+3. Traer el código nuevo, instalar paquetes, compilar estilos y aplicar migraciones.
+4. `php artisan optimize` y `php artisan reload`.
+5. Volver a abrir la aplicación con `php artisan up`, y entrar tú a comprobar que funciona.
+
+### Errores comunes al publicar
+
+- **Página en blanco o error 500 sin explicación.** Casi siempre son permisos: el servidor web necesita poder
+  escribir en `storage/` y en `bootstrap/cache/`. El detalle del error está en `storage/logs/laravel.log`.
+- **Todas las personas pierden la sesión.** Cambió `APP_KEY`. Esa clave se crea una sola vez en el servidor
+  y no se vuelve a cambiar: con ella se cifran las sesiones y las cookies.
+- **Se ve la lista de archivos del proyecto, o el `.env`.** El servidor web apunta a la raíz y no a
+  `public/`. Corrígelo de inmediato y cambia todas las claves.
+
 <!-- capitulo -->
 
 ## Pídeselo al agente
@@ -234,6 +301,35 @@ TaskCoach::fake() y preventStrayPrompts(): una con tareas y otra sin tareas, que
 con assertNeverPrompted() que no se llamó. No pongas ninguna clave en el código ni en las
 pruebas. No ejecutes nada que llame al proveedor real.
 ```
+
+Este pedido junta todo el curso: una ruta protegida, una vista, un controlador que trabaja a través del
+usuario y pruebas. Lo nuevo es el agente del SDK, y el pedido lo encierra con tres límites claros.
+
+- **Sin tareas, sin llamada.** Llamar al modelo con una lista vacía gasta dinero y devuelve una respuesta sin
+  sentido. La prueba con `assertNeverPrompted()` deja ese límite escrito: si alguien lo rompe más adelante,
+  la prueba falla.
+- **`preventStrayPrompts()`** hace fallar la prueba si alguna llamada no tiene respuesta preparada con
+  `fake()`. Así ninguna prueba llega al proveedor real por descuido.
+- **Ninguna clave y nada real.** Un agente que quiere comprobar su trabajo puede intentar una llamada de
+  verdad «para ver si anda». Lo dices antes para que no lo haga. Aun así, mira las órdenes que propone
+  ejecutar antes de aprobarlas.
+
+### Si el proveedor falla
+
+En tu equipo todo responde rápido. En la vida real, el proveedor a veces tarda, rechaza la llamada porque se
+acabó el saldo, o no responde. Si tu código no lo prevé, la persona ve una página de error.
+
+Después de que funcione lo básico, haz un segundo pedido: que el controlador atrape el error, lo anote en el
+registro y muestre un mensaje como «No pude preparar la sugerencia ahora. Prueba en unos minutos». Pide
+también una prueba para ese caso. Si la espera es larga, la otra salida es la cola: enviar el trabajo con
+`queue` y mostrar el resultado cuando esté listo.
+
+### Por qué importa el orden de las rutas
+
+Si la ruta de recurso tuviera la acción `show`, existiría `GET /tasks/{task}`. Esa ruta también acepta la
+dirección `/tasks/coach`, con `coach` en lugar del id. Laravel usa la primera ruta que coincide: si la de
+recurso está antes, buscaría una tarea con el id «coach» y respondería 404. Por eso la ruta fija se escribe
+antes. En este curso el recurso no tiene `show`, pero el agente no lo sabe si no lo comprueba.
 
 ## Revisa lo que hizo
 

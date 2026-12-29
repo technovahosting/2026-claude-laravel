@@ -84,6 +84,21 @@ npm -v
 
 > Si ya tienes un PHP viejo (por ejemplo, el de XAMPP), `php -v` puede mostrar ese. Laravel 13 no funciona con PHP 8.2 o anterior. Estas órdenes cambian con el tiempo: si alguna falla, compruébala en [la página de instalación](https://laravel.com/docs/13.x/installation).
 
+### Si una comprobación falla
+
+Las cuatro órdenes de arriba deben responder con un número de versión. Si alguna dice que no se reconoce la
+orden, casi siempre es una de estas tres cosas:
+
+- **No cerraste la terminal.** Los instaladores agregan carpetas al camino de búsqueda del sistema, pero solo
+  las terminales nuevas lo leen.
+- **Hay dos PHP instalados** y el sistema encuentra primero el viejo. En Windows, `where php` muestra todos
+  los que encuentra, en orden. En macOS y Linux, `which php` muestra el que se usa.
+- **Falta una extensión de PHP.** Composer avisa con un mensaje que nombra la extensión. Cópialo entero y
+  búscalo, o pégaselo al agente.
+
+No sigas a la parte siguiente hasta que las cuatro respondan. Casi todos los errores raros de las primeras
+horas vienen de una instalación a medias.
+
 <!-- capitulo -->
 
 ## Ejemplo mínimo
@@ -122,6 +137,20 @@ instalar ningún servidor de base de datos para aprender.
 | `bootstrap/app.php` | El arranque de la aplicación |
 | `artisan` | La herramienta de órdenes de Laravel |
 
+### El archivo .env
+
+Ábrelo. Cada línea es un nombre y un valor: `APP_NAME`, `APP_DEBUG`, `DB_CONNECTION=sqlite`. Ahí va todo lo
+que cambia de un equipo a otro: la base de datos, las claves de los servicios, si se muestran los errores.
+
+`APP_KEY` es la clave con la que Laravel cifra las sesiones y las cookies. El instalador ya la creó. Si
+alguna vez falta, se crea con `php artisan key:generate`.
+
+Junto a él está `.env.example`. Ese sí se sube al repositorio: tiene los mismos nombres pero sin valores
+secretos. Quien descarga el proyecto lo copia como `.env` y completa sus datos.
+
+Una regla que conviene saber desde el principio: en tu código no se lee `.env` directamente. Los archivos de
+`config/` lo leen, y tu código pide el dato con `config('app.name')`. Más adelante verás por qué importa.
+
 **Artisan** es la orden que más vas a usar. Prueba:
 
 ```
@@ -147,7 +176,8 @@ indica esta orden:
 claude mcp add -s local -t stdio laravel-boost php artisan boost:mcp
 ```
 
-Para actualizar las reglas más adelante: `php artisan boost:update`.
+Para actualizar las reglas más adelante: `php artisan boost:update`. Conviene hacerlo después de actualizar
+paquetes, para que las reglas que lee el agente sigan la versión que tienes instalada.
 
 Guarda este punto de partida:
 
@@ -177,6 +207,30 @@ hasta que veo la página de bienvenida. Nombra cada archivo que participa.
 
 > Para un proyecto que todavía no existe, la documentación de Laravel propone este pedido: «I'm building a new Laravel application. Fetch and follow the instructions from https://laravel.com/for/agents». Aquí lo hiciste a mano para entender cada paso.
 
+### Por qué estos dos pedidos
+
+El primero es una prueba de conexión. Las preguntas tienen una sola respuesta correcta, y está en tu equipo.
+Si el agente acierta y muestra que usó Boost, la conexión funciona. Si responde sin usar ninguna herramienta,
+está adivinando.
+
+El segundo es para que aprendas tú. La parte de «nombra cada archivo» es la importante: te deja comprobar
+cada paso abriendo un archivo, en lugar de creerle.
+
+Y fíjate en «No cambies ningún archivo». Cuando solo quieres una explicación, dilo. Un agente que ve algo
+mejorable tiende a mejorarlo sin que se lo pidas.
+
+### Una respuesta correcta, para comparar
+
+En un proyecto nuevo de Laravel 13 el recorrido es más o menos este. El servidor recibe la petición y la
+entrega a `public/index.php`. Ese archivo carga `bootstrap/app.php`, que arma la aplicación y le dice dónde
+están las rutas. Laravel busca en `routes/web.php` una ruta para la dirección `/`. Esa ruta devuelve la vista
+`welcome`, que es el archivo `resources/views/welcome.blade.php`. Laravel convierte la vista en HTML y la
+envía al navegador.
+
+Si la respuesta del agente se parece, va bien. Si nombra `app/Http/Kernel.php` o un `RouteServiceProvider`,
+está describiendo una versión vieja de Laravel: en un proyecto nuevo esos archivos ya no existen. Es la señal
+más clara de que respondió de memoria. Pídele que lo compruebe con Boost.
+
 ## Revisa lo que hizo
 
 - ¿La versión que dijo coincide con `php artisan --version`?
@@ -184,6 +238,12 @@ hasta que veo la página de bienvenida. Nombra cada archivo que participa.
 - ¿Las tablas que nombró existen? Compáralas con los archivos de `database/migrations/`.
 - ¿Cambió algún archivo? `git status` debe decir que no hay cambios.
 - Abre cada archivo que nombró en la explicación. ¿Existe? ¿Hace lo que dijo?
+- Si algo no coincide, no lo corrijas tú en silencio. Díselo al agente con el dato real: «php artisan
+  --version dice 13, no 12; vuelve a revisarlo con Boost». Así aprendes a corregirlo con pruebas y no con
+  opiniones, y el agente ajusta el resto de su respuesta.
+
+Esta forma de revisar, comparar lo que dice el agente con lo que muestra tu equipo, es la misma en todas las
+lecciones. Lo que cambia es qué se compara.
 
 ## Listo cuando…
 

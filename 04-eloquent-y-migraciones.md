@@ -126,6 +126,18 @@ public function update(Task $task)
 En `update`, el parámetro `Task $task` hace que Laravel busque la tarea con el id de la dirección. Si no
 existe, responde 404 solo.
 
+Eso se llama **vincular el modelo a la ruta**, y tiene una condición: el nombre del parámetro debe coincidir
+con el de la dirección. La ruta dice `{task}` y el método recibe `$task`. Si el método recibiera `$tarea`,
+Laravel no sabría qué buscar y te daría una tarea vacía, sin error. Es un fallo silencioso que cuesta
+encontrar.
+
+Lo mismo se puede hacer a mano con `Task::findOrFail($id)`: busca por id y, si no existe, responde 404. En
+cambio `Task::find($id)` devuelve `null` cuando no la encuentra, y el error aparece más abajo, en una línea
+que no tiene la culpa.
+
+Si al abrir la página ves un error que dice que la tabla `tasks` no existe, lo más probable es que no
+ejecutaste `php artisan migrate`.
+
 El código completo está en [ejercicios/app/Models/Task.php](ejercicios/app/Models/Task.php) y en la migración
 de [ejercicios](ejercicios/README.md).
 
@@ -142,6 +154,30 @@ tasks/index.blade.php para mostrar el título y dos botones: marcar hecha y borr
 Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones nuevas.
 ```
 
+Dos frases del pedido merecen una explicación.
+
+«Revisa el esquema de la tabla con Boost» hace que el agente mire las columnas reales: `title`, `notes`,
+`due_on`, `done`. Sin eso puede suponer que la columna se llama `completed` o `is_done`, y el código falla
+recién al probarlo.
+
+«No crees migraciones nuevas» evita una costumbre de los agentes: cuando algo no coincide, cambian la base de
+datos para que coincida con su código, en lugar de cambiar el código.
+
+### Cómo es un botón de borrar bien hecho
+
+```blade
+<form method="POST" action="{{ route('tasks.destroy', $task) }}">
+    @csrf
+    @method('DELETE')
+    <button type="submit">Borrar</button>
+</form>
+```
+
+Es un formulario y no un enlace. Un enlace siempre hace una petición `GET`, y una petición `GET` no debe
+cambiar nada: el navegador, un buscador o una vista previa pueden abrirla solos. El formulario envía `POST`,
+`@method('DELETE')` le dice a Laravel el verbo real, y `@csrf` prueba que el formulario salió de tu
+aplicación. `route('tasks.destroy', $task)` arma la dirección con el id de la tarea.
+
 ## Revisa lo que hizo
 
 - ¿Usó `Task::create()` con datos validados, o le pasó `$request->all()` sin más? Lo segundo es un riesgo.
@@ -150,6 +186,26 @@ Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones
 - ¿Los botones de marcar y borrar son formularios con `@csrf` y `@method`? Un enlace común no puede borrar.
 - ¿Hace una consulta dentro de un `@foreach`? Eso multiplica las consultas. Se ve con más de una tabla.
 - Pruébalo: crea tres tareas, marca una, borra otra. Míralas también con `tinker`.
+- Reinicia el servidor y vuelve a abrir la lista. Si las tareas siguen ahí, se guardan en la base de datos y
+  no en la memoria. Si desaparecen, el agente guardó en algún lugar provisional: pregúntale dónde.
+
+### Errores que vas a ver
+
+| Error | Causa más común |
+|---|---|
+| `419 Page Expired` | Al formulario le falta `@csrf` |
+| `405 Method Not Allowed` | Al formulario de borrar o cambiar le falta `@method` |
+| La tarea se guarda, pero sin notas | El campo `notes` no está en `#[Fillable]`, o el `name` del formulario es otro |
+| La tabla `tasks` no existe | Falta ejecutar `php artisan migrate` |
+
+Sobre las consultas dentro de un `@foreach`: si en la lista muestras el nombre del dueño de cada tarea, cada
+vuelta del bucle hace una consulta más. Con cien tareas son ciento una consultas. Se arregla pidiendo los
+datos relacionados de una vez, con `with()`. Lo verás cuando haya usuarios.
+
+Antes de hacer commit, lee el `git diff` de `TaskController` de arriba abajo, método por método. Para cada
+uno, pregúntate qué datos recibe, qué guarda y adónde redirige. Si en algún método no puedes responder,
+pídele al agente que te lo explique en dos líneas. Lo que no entiendes hoy es lo que no vas a poder
+arreglar la semana que viene, cuando falle.
 
 ## Listo cuando…
 

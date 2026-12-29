@@ -8,6 +8,8 @@
 **Validar** es comprobar los datos antes de usarlos. Todo lo que llega del navegador puede venir vacío, mal
 escrito o hecho con mala intención. La validación del navegador (`required` en el HTML) ayuda a la persona,
 pero no protege: se salta fácilmente. La validación que cuenta es la del servidor.
+Basta con abrir las herramientas del navegador y borrar el atributo, o enviar la petición con un programa,
+sin usar tu formulario. El servidor no puede saber cómo se armaron los datos: solo los recibe.
 
 Laravel lo resuelve con **reglas**: una lista de condiciones por campo. Si alguna falla, Laravel vuelve al
 formulario, conserva lo que la persona escribió y deja los errores listos para mostrar.
@@ -63,6 +65,14 @@ En la vista, el error de cada campo:
 ```
 
 `old('title')` devuelve lo que la persona había escrito.
+
+Qué pasa por dentro cuando una regla falla: Laravel detiene el método ahí mismo, así que `Task::create` nunca
+se ejecuta. Guarda los errores y lo escrito en la sesión, y redirige al formulario de donde vino la persona.
+En la vista, los errores están en la variable `$errors`, que existe siempre, aunque esté vacía. Con
+`$errors->any()` sabes si hay alguno, por ejemplo para mostrar un aviso arriba del formulario.
+
+Si la petición no viene de un formulario sino de un programa que pide JSON, Laravel no redirige: responde con
+el código 422 y la lista de errores en JSON.
 
 ### Con un Form Request
 
@@ -121,6 +131,28 @@ y conserva lo escrito con old(). El controlador debe guardar solo $request->vali
 Busca en la documentación de validación de Laravel 13 con Boost antes de escribir.
 ```
 
+El pedido nombra cada regla. Si solo dices «valida el formulario», el agente decide los límites por ti: puede
+poner `max:255` al título o dejar las notas sin límite. Las reglas son decisiones tuyas, no del agente.
+
+Los mensajes propios se escriben con el nombre del campo, un punto y la regla:
+
+```php
+public function messages(): array
+{
+    return [
+        'title.required' => 'Escribe un título para la tarea.',
+        'due_on.after_or_equal' => 'La fecha límite no puede ser anterior a hoy.',
+    ];
+}
+```
+
+Un buen mensaje dice qué hacer, no solo qué está mal. «Escribe un título» ayuda más que «Título inválido».
+
+Cuando el agente termine, pídele que te explique cada regla en una línea: qué rechaza y por qué está ahí.
+Si alguna explicación no te convence, o el agente agregó una regla que no pediste, decide tú si se queda.
+Una regla de más también es un problema: puede rechazar datos buenos, y la persona no entiende por qué el
+formulario no la deja seguir.
+
 ## Revisa lo que hizo
 
 - ¿El controlador guarda `$request->validated()`? Si ves `$request->all()` o `$request->input()` sueltos, pide que lo corrija.
@@ -129,6 +161,26 @@ Busca en la documentación de validación de Laravel 13 con Boost antes de escri
 - ¿Los campos que valida están en `#[Fillable]` del modelo?
 - ¿Usó reglas que existen? Compara con la lista de «Available Validation Rules» de la documentación.
 - Prueba a mano tres datos malos: título vacío, fecha de ayer, título de 500 letras. ¿Los tres vuelven al formulario con su mensaje y sin perder lo demás?
+
+### Cómo probar la validación del servidor
+
+Si el formulario tiene `required` o `maxlength` en el HTML, el navegador no te deja enviar datos malos, y
+nunca ves la validación de Laravel. Para probarla, abre las herramientas del navegador (tecla F12), busca el
+campo y borra ese atributo. Ahora sí envía el dato malo. Así lo haría alguien con mala intención, y así
+compruebas que el servidor lo detiene. En la lección 7 lo harás con pruebas, sin navegador.
+
+### Errores comunes
+
+- **Todo responde 403.** `php artisan make:request` crea el método `authorize` devolviendo `false`. Si nadie
+  lo cambió a `true`, ningún envío pasa.
+- **Una regla mal escrita.** Si escribes `requird` en lugar de `required`, Laravel no la ignora: se detiene
+  con un error que dice que no existe un método `validateRequird`. Es una buena pista para encontrarla.
+- **La fecha de hoy es rechazada.** `today` usa la zona horaria de la aplicación, que está en
+  `config/app.php` y por defecto es UTC. A ciertas horas, «hoy» en el servidor ya es mañana o todavía es ayer
+  donde vives.
+- **El formulario vuelve vacío.** Falta `old()` en algún campo. Revísalos uno por uno.
+- **El dato se valida pero no se guarda.** El campo pasó las reglas, pero no está en `#[Fillable]` del modelo.
+  Laravel lo descarta sin avisar. Compara las dos listas: deben tener los mismos campos.
 
 ## Listo cuando…
 

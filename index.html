@@ -268,7 +268,7 @@ El agente escribe buena parte del código. Tú decides qué se hace, lo revisas 
 <h2>Leerlo como página</h2>
 <p>Abre <code>index.html</code> en el navegador: tiene todas las lecciones, <strong>narración guiada</strong> (te lee la página en voz alta),
 música de fondo opcional y un temporizador de estudio. Funciona sin internet.</p>
-<p>Cada lección está partida en <strong>capítulos de unos 4 minutos</strong>. Cada capítulo se puede escuchar con la
+<p>Cada lección está partida en <strong>capítulos de unos 5 minutos</strong>. Cada capítulo se puede escuchar con la
 narración grabada y termina con un examen de 3 preguntas: el capítulo siguiente se abre al acertarlas todas.
 Si fallas una, el botón «Repasar» te lleva a la parte que lo explica.</p>
 <h2>Por qué aprenderlo ahora</h2>
@@ -830,7 +830,7 @@ consultorio, inventario de un almacén, biblioteca de una escuela.</p>
 </section>
 <section id="leccion1">
 <h1>1. Instalación y estructura</h1>
-<p class="cap-info">Capítulo 1 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 1 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3 horas (45 minutos de lectura, 2 horas 15 minutos de práctica).
@@ -910,6 +910,19 @@ npm -v
 <p>Otra opción en Windows y macOS es <strong>Laravel Herd</strong>: un instalador con ventanas que trae PHP, Composer y la orden <code>laravel</code>. Está en <a target="_blank" rel="noopener" href="https://herd.laravel.com">herd.laravel.com</a>.</p>
 <p>Si ya tienes un PHP viejo (por ejemplo, el de XAMPP), <code>php -v</code> puede mostrar ese. Laravel 13 no funciona con PHP 8.2 o anterior. Estas órdenes cambian con el tiempo: si alguna falla, compruébala en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/installation">la página de instalación</a>.</p>
 </blockquote>
+<h3>Si una comprobación falla</h3>
+<p>Las cuatro órdenes de arriba deben responder con un número de versión. Si alguna dice que no se reconoce la
+orden, casi siempre es una de estas tres cosas:</p>
+<ul>
+<li><strong>No cerraste la terminal.</strong> Los instaladores agregan carpetas al camino de búsqueda del sistema, pero solo
+  las terminales nuevas lo leen.</li>
+<li><strong>Hay dos PHP instalados</strong> y el sistema encuentra primero el viejo. En Windows, <code>where php</code> muestra todos
+  los que encuentra, en orden. En macOS y Linux, <code>which php</code> muestra el que se usa.</li>
+<li><strong>Falta una extensión de PHP.</strong> Composer avisa con un mensaje que nombra la extensión. Cópialo entero y
+  búscalo, o pégaselo al agente.</li>
+</ul>
+<p>No sigas a la parte siguiente hasta que las cuatro respondan. Casi todos los errores raros de las primeras
+horas vienen de una instalación a medias.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion1" data-sigue="leccion1-2" data-titulo="1 · Instalación y estructura (2/3)">
@@ -920,7 +933,7 @@ npm -v
 </section>
 <section id="leccion1-2">
 <h1>1. Instalación y estructura <small>(2 de 3)</small></h1>
-<p class="cap-info">Capítulo 2 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 2 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1000,6 +1013,15 @@ instalar ningún servidor de base de datos para aprender.</p>
 </tr>
 </tbody>
 </table></div>
+<h3>El archivo .env</h3>
+<p>Ábrelo. Cada línea es un nombre y un valor: <code>APP_NAME</code>, <code>APP_DEBUG</code>, <code>DB_CONNECTION=sqlite</code>. Ahí va todo lo
+que cambia de un equipo a otro: la base de datos, las claves de los servicios, si se muestran los errores.</p>
+<p><code>APP_KEY</code> es la clave con la que Laravel cifra las sesiones y las cookies. El instalador ya la creó. Si
+alguna vez falta, se crea con <code>php artisan key:generate</code>.</p>
+<p>Junto a él está <code>.env.example</code>. Ese sí se sube al repositorio: tiene los mismos nombres pero sin valores
+secretos. Quien descarga el proyecto lo copia como <code>.env</code> y completa sus datos.</p>
+<p>Una regla que conviene saber desde el principio: en tu código no se lee <code>.env</code> directamente. Los archivos de
+<code>config/</code> lo leen, y tu código pide el dato con <code>config('app.name')</code>. Más adelante verás por qué importa.</p>
 <p><strong>Artisan</strong> es la orden que más vas a usar. Prueba:</p>
 <pre><code>php artisan --version
 php artisan list
@@ -1015,7 +1037,8 @@ de Laravel para el agente y un <code>.mcp.json</code> con la conexión. Si Claud
 indica esta orden:</p>
 <pre><code>claude mcp add -s local -t stdio laravel-boost php artisan boost:mcp
 </code></pre>
-<p>Para actualizar las reglas más adelante: <code>php artisan boost:update</code>.</p>
+<p>Para actualizar las reglas más adelante: <code>php artisan boost:update</code>. Conviene hacerlo después de actualizar
+paquetes, para que las reglas que lee el agente sigan la versión que tienes instalada.</p>
 <p>Guarda este punto de partida:</p>
 <pre><code>git add -A
 git commit -m &quot;Proyecto nuevo con Laravel Boost&quot;
@@ -1030,7 +1053,7 @@ git commit -m &quot;Proyecto nuevo con Laravel Boost&quot;
 </section>
 <section id="leccion1-3">
 <h1>1. Instalación y estructura <small>(3 de 3)</small></h1>
-<p class="cap-info">Capítulo 3 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 3 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1048,6 +1071,23 @@ hasta que veo la página de bienvenida. Nombra cada archivo que participa.
 <blockquote>
 <p>Para un proyecto que todavía no existe, la documentación de Laravel propone este pedido: «I'm building a new Laravel application. Fetch and follow the instructions from https://laravel.com/for/agents». Aquí lo hiciste a mano para entender cada paso.</p>
 </blockquote>
+<h3>Por qué estos dos pedidos</h3>
+<p>El primero es una prueba de conexión. Las preguntas tienen una sola respuesta correcta, y está en tu equipo.
+Si el agente acierta y muestra que usó Boost, la conexión funciona. Si responde sin usar ninguna herramienta,
+está adivinando.</p>
+<p>El segundo es para que aprendas tú. La parte de «nombra cada archivo» es la importante: te deja comprobar
+cada paso abriendo un archivo, en lugar de creerle.</p>
+<p>Y fíjate en «No cambies ningún archivo». Cuando solo quieres una explicación, dilo. Un agente que ve algo
+mejorable tiende a mejorarlo sin que se lo pidas.</p>
+<h3>Una respuesta correcta, para comparar</h3>
+<p>En un proyecto nuevo de Laravel 13 el recorrido es más o menos este. El servidor recibe la petición y la
+entrega a <code>public/index.php</code>. Ese archivo carga <code>bootstrap/app.php</code>, que arma la aplicación y le dice dónde
+están las rutas. Laravel busca en <code>routes/web.php</code> una ruta para la dirección <code>/</code>. Esa ruta devuelve la vista
+<code>welcome</code>, que es el archivo <code>resources/views/welcome.blade.php</code>. Laravel convierte la vista en HTML y la
+envía al navegador.</p>
+<p>Si la respuesta del agente se parece, va bien. Si nombra <code>app/Http/Kernel.php</code> o un <code>RouteServiceProvider</code>,
+está describiendo una versión vieja de Laravel: en un proyecto nuevo esos archivos ya no existen. Es la señal
+más clara de que respondió de memoria. Pídele que lo compruebe con Boost.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li>¿La versión que dijo coincide con <code>php artisan --version</code>?</li>
@@ -1055,7 +1095,12 @@ hasta que veo la página de bienvenida. Nombra cada archivo que participa.
 <li>¿Las tablas que nombró existen? Compáralas con los archivos de <code>database/migrations/</code>.</li>
 <li>¿Cambió algún archivo? <code>git status</code> debe decir que no hay cambios.</li>
 <li>Abre cada archivo que nombró en la explicación. ¿Existe? ¿Hace lo que dijo?</li>
+<li>Si algo no coincide, no lo corrijas tú en silencio. Díselo al agente con el dato real: «php artisan
+  --version dice 13, no 12; vuelve a revisarlo con Boost». Así aprendes a corregirlo con pruebas y no con
+  opiniones, y el agente ajusta el resto de su respuesta.</li>
 </ul>
+<p>Esta forma de revisar, comparar lo que dice el agente con lo que muestra tu equipo, es la misma en todas las
+lecciones. Lo que cambia es qué se compara.</p>
 <h2>Listo cuando…</h2>
 <ul>
 <li><code>http://localhost:8000</code> muestra la página de bienvenida.</li>
@@ -1244,7 +1289,7 @@ class TaskController extends Controller
 </section>
 <section id="leccion2-2">
 <h1>2. Rutas y controladores <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 5 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 5 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1258,6 +1303,24 @@ y only(). Quita la ruta /tasks que escribí a mano. Busca en la documentación d
 con Boost antes de escribir. Al terminar ejecuta php artisan route:list y muéstrame el resultado.
 </code></pre>
 <p>Fíjate en la forma del pedido: <strong>qué</strong> quieres, <strong>qué no</strong> quieres todavía, <strong>cómo comprobarlo</strong>.</p>
+<p>Cada parte evita un problema conocido:</p>
+<ul>
+<li><strong>Qué quieres</strong>, con nombres exactos: <code>TaskController</code>, <code>Route::resource</code>, <code>only()</code>. Si dices «haz las
+  rutas de tareas», el agente elige él los nombres y puede elegir otros.</li>
+<li><strong>Qué no quieres todavía</strong>: sin modelo, sin base de datos. Sin esa frase, lo más probable es que cree
+  también el modelo, la migración y las vistas. Todo junto es más difícil de revisar.</li>
+<li><strong>Cómo comprobarlo</strong>: al pedir <code>route:list</code> al final, ves el resultado en el mismo mensaje y no tienes que
+  creerle que funcionó.</li>
+<li><strong>Buscar en la documentación</strong> antes de escribir obliga al agente a usar la versión 13 y no su memoria.</li>
+</ul>
+<h3>Cómo leer route:list</h3>
+<p>Cada fila es una ruta. Las columnas dicen el verbo, la dirección, el nombre de la ruta y el controlador con
+su método. Con <code>php artisan route:list --path=tasks</code> ves solo las que empiezan con <code>tasks</code>, y con <code>-v</code> ves
+además los middleware de cada una.</p>
+<p>Lee la lista de arriba abajo y pregúntate, en cada fila: ¿qué pasa si alguien pide esta dirección con este
+verbo? Si no sabes responder, abre el método del controlador.</p>
+<p>Esta lista es también la mejor forma de revisar el trabajo del agente: muestra lo que de verdad quedó
+registrado, no lo que el agente dice que hizo. Si una ruta que pidió no aparece, no existe.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li><code>git diff</code>: ¿cambió solo <code>routes/web.php</code> y <code>TaskController.php</code>? Si tocó otro archivo, pregúntale por qué.</li>
@@ -1267,6 +1330,31 @@ con Boost antes de escribir. Al terminar ejecuta php artisan route:list y muést
 <li>Abre <code>/tasks</code> y <code>/tasks/create</code> en el navegador. ¿Responden?</li>
 <li>Las de <code>POST</code>, <code>PATCH</code> y <code>DELETE</code> no se pueden abrir escribiendo la dirección. Se prueban con formularios (lección 3) o con pruebas (lección 7).</li>
 </ul>
+<h3>Errores que vas a ver</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Qué suele significar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>404 Not Found</code></td>
+<td>No hay ninguna ruta con esa dirección. Revisa <code>route:list</code>: quizá la escribiste distinta</td>
+</tr>
+<tr>
+<td><code>405 Method Not Allowed</code></td>
+<td>La dirección existe, pero no con ese verbo. Por ejemplo, abriste en el navegador una ruta que solo acepta <code>POST</code></td>
+</tr>
+<tr>
+<td><code>Target class [TaskController] does not exist</code></td>
+<td>Falta la línea <code>use App\Http\Controllers\TaskController;</code> arriba de <code>routes/web.php</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Si el agente te dice que algo funciona y tú ves uno de estos errores, pégale el mensaje completo. Es más útil
+que «no anda». Si además dices qué dirección abriste y con qué verbo, casi siempre lo encuentra a la primera.</p>
 <h2>Listo cuando…</h2>
 <ul>
 <li><code>php artisan route:list</code> muestra tus rutas y sabes leer cada columna.</li>
@@ -1292,7 +1380,7 @@ con Boost antes de escribir. Al terminar ejecuta php artisan route:list y muést
 </section>
 <section id="leccion3">
 <h1>3. Vistas: Blade o Inertia con React</h1>
-<p class="cap-info">Capítulo 6 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 6 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
@@ -1305,6 +1393,21 @@ entre <code>{{ }}</code>. El servidor arma la página completa y la envía. No h
 <p><strong>Inertia</strong> une Laravel con <strong>React</strong> (o Vue o Svelte). Las rutas y los controladores siguen en Laravel, pero
 cada página es un componente de React. El controlador, en lugar de devolver una vista de Blade, devuelve una
 página de Inertia con sus datos.</p>
+<h3>El mismo botón en los tres caminos</h3>
+<p>Piensa en el botón «Marcar hecha» de una tarea. Los tres caminos lo resuelven distinto:</p>
+<ul>
+<li><strong>Con Blade</strong>, el botón es un formulario. Al pulsarlo, el navegador envía la petición, el servidor guarda
+  el cambio y devuelve la página entera otra vez. Se nota una recarga corta. Es simple y casi no falla.</li>
+<li><strong>Con Livewire</strong>, el botón lleva una marca como <code>wire:click="toggle"</code>. Al pulsarlo, Livewire llama al
+  método <code>toggle</code> de una clase PHP en el servidor y cambia solo ese pedazo de la página. No hay recarga y no
+  escribiste JavaScript.</li>
+<li><strong>Con Inertia y React</strong>, el botón es parte de un componente de React. Al pulsarlo, Inertia envía la
+  petición a tu controlador de Laravel, recibe los datos nuevos y React vuelve a dibujar lo que cambió.</li>
+</ul>
+<p>Los tres guardan el dato con el mismo controlador y el mismo modelo. Cambia cuánto JavaScript hay y quién lo
+escribe.</p>
+<p>Un detalle de Inertia que conviene saber: no hace falta escribir una API aparte. El controlador le pasa los
+datos a la página, igual que con Blade, e Inertia se encarga del viaje.</p>
 <h3>Cuándo cada uno</h3>
 <div class="tabla"><table>
 <thead>
@@ -1342,6 +1445,17 @@ página de Inertia con sus datos.</p>
 </table></div>
 <p>Regla práctica: <strong>empieza con Blade</strong>. Lo que aprendes de rutas, controladores, modelos y validación es igual
 en los tres caminos. Cambiar después es cambiar solo la capa de las páginas.</p>
+<h3>Tres preguntas para decidir</h3>
+<p>Si dudas, respóndete esto, en orden:</p>
+<ol>
+<li><strong>¿Ya sabes React y lo vas a necesitar?</strong> Si la respuesta es no, quédate en PHP: Blade, y Livewire cuando
+   haga falta.</li>
+<li><strong>¿Las pantallas son sobre todo formularios y listas?</strong> Entonces Blade alcanza, aunque sepas React.</li>
+<li><strong>¿Quién va a mantener el sistema?</strong> Un equipo que solo sabe PHP va a sufrir con React. Elige lo que ese
+   equipo pueda arreglar un viernes por la tarde.</li>
+</ol>
+<p>Un error común es elegir React porque «es más moderno» y terminar con el doble de trabajo en un sistema que
+solo tenía formularios.</p>
 <p>En este curso las lecciones 3 a 5 usan Blade. En la lección 6 verás un kit de inicio, y ahí eliges
 Livewire o React.</p>
 
@@ -1499,7 +1613,7 @@ No toques el método store todavía.
 </section>
 <section id="leccion4">
 <h1>4. Eloquent y migraciones</h1>
-<p class="cap-info">Capítulo 8 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 8 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
@@ -1633,6 +1747,15 @@ public function update(Task $task)
 </code></pre>
 <p>En <code>update</code>, el parámetro <code>Task $task</code> hace que Laravel busque la tarea con el id de la dirección. Si no
 existe, responde 404 solo.</p>
+<p>Eso se llama <strong>vincular el modelo a la ruta</strong>, y tiene una condición: el nombre del parámetro debe coincidir
+con el de la dirección. La ruta dice <code>{task}</code> y el método recibe <code>$task</code>. Si el método recibiera <code>$tarea</code>,
+Laravel no sabría qué buscar y te daría una tarea vacía, sin error. Es un fallo silencioso que cuesta
+encontrar.</p>
+<p>Lo mismo se puede hacer a mano con <code>Task::findOrFail($id)</code>: busca por id y, si no existe, responde 404. En
+cambio <code>Task::find($id)</code> devuelve <code>null</code> cuando no la encuentra, y el error aparece más abajo, en una línea
+que no tiene la culpa.</p>
+<p>Si al abrir la página ves un error que dice que la tabla <code>tasks</code> no existe, lo más probable es que no
+ejecutaste <code>php artisan migrate</code>.</p>
 <p>El código completo está en <a href="#ejercicios">ejercicios/app/Models/Task.php</a> y en la migración
 de <a href="#ejercicios">ejercicios</a>.</p>
 
@@ -1645,7 +1768,7 @@ de <a href="#ejercicios">ejercicios</a>.</p>
 </section>
 <section id="leccion4-2">
 <h1>4. Eloquent y migraciones <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 9 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 9 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1658,6 +1781,23 @@ destroy borra. Después de guardar, cambiar o borrar, redirige a tasks.index. Ac
 tasks/index.blade.php para mostrar el título y dos botones: marcar hecha y borrar.
 Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones nuevas.
 </code></pre>
+<p>Dos frases del pedido merecen una explicación.</p>
+<p>«Revisa el esquema de la tabla con Boost» hace que el agente mire las columnas reales: <code>title</code>, <code>notes</code>,
+<code>due_on</code>, <code>done</code>. Sin eso puede suponer que la columna se llama <code>completed</code> o <code>is_done</code>, y el código falla
+recién al probarlo.</p>
+<p>«No crees migraciones nuevas» evita una costumbre de los agentes: cuando algo no coincide, cambian la base de
+datos para que coincida con su código, en lugar de cambiar el código.</p>
+<h3>Cómo es un botón de borrar bien hecho</h3>
+<pre><code class="language-blade">&lt;form method=&quot;POST&quot; action=&quot;{{ route('tasks.destroy', $task) }}&quot;&gt;
+    @csrf
+    @method('DELETE')
+    &lt;button type=&quot;submit&quot;&gt;Borrar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p>Es un formulario y no un enlace. Un enlace siempre hace una petición <code>GET</code>, y una petición <code>GET</code> no debe
+cambiar nada: el navegador, un buscador o una vista previa pueden abrirla solos. El formulario envía <code>POST</code>,
+<code>@method('DELETE')</code> le dice a Laravel el verbo real, y <code>@csrf</code> prueba que el formulario salió de tu
+aplicación. <code>route('tasks.destroy', $task)</code> arma la dirección con el id de la tarea.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li>¿Usó <code>Task::create()</code> con datos validados, o le pasó <code>$request-&gt;all()</code> sin más? Lo segundo es un riesgo.</li>
@@ -1666,7 +1806,43 @@ Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones
 <li>¿Los botones de marcar y borrar son formularios con <code>@csrf</code> y <code>@method</code>? Un enlace común no puede borrar.</li>
 <li>¿Hace una consulta dentro de un <code>@foreach</code>? Eso multiplica las consultas. Se ve con más de una tabla.</li>
 <li>Pruébalo: crea tres tareas, marca una, borra otra. Míralas también con <code>tinker</code>.</li>
+<li>Reinicia el servidor y vuelve a abrir la lista. Si las tareas siguen ahí, se guardan en la base de datos y
+  no en la memoria. Si desaparecen, el agente guardó en algún lugar provisional: pregúntale dónde.</li>
 </ul>
+<h3>Errores que vas a ver</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa más común</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>419 Page Expired</code></td>
+<td>Al formulario le falta <code>@csrf</code></td>
+</tr>
+<tr>
+<td><code>405 Method Not Allowed</code></td>
+<td>Al formulario de borrar o cambiar le falta <code>@method</code></td>
+</tr>
+<tr>
+<td>La tarea se guarda, pero sin notas</td>
+<td>El campo <code>notes</code> no está en <code>#[Fillable]</code>, o el <code>name</code> del formulario es otro</td>
+</tr>
+<tr>
+<td>La tabla <code>tasks</code> no existe</td>
+<td>Falta ejecutar <code>php artisan migrate</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sobre las consultas dentro de un <code>@foreach</code>: si en la lista muestras el nombre del dueño de cada tarea, cada
+vuelta del bucle hace una consulta más. Con cien tareas son ciento una consultas. Se arregla pidiendo los
+datos relacionados de una vez, con <code>with()</code>. Lo verás cuando haya usuarios.</p>
+<p>Antes de hacer commit, lee el <code>git diff</code> de <code>TaskController</code> de arriba abajo, método por método. Para cada
+uno, pregúntate qué datos recibe, qué guarda y adónde redirige. Si en algún método no puedes responder,
+pídele al agente que te lo explique en dos líneas. Lo que no entiendes hoy es lo que no vas a poder
+arreglar la semana que viene, cuando falle.</p>
 <h2>Listo cuando…</h2>
 <ul>
 <li>Las tareas que creas en el navegador siguen ahí después de reiniciar el servidor.</li>
@@ -1691,7 +1867,7 @@ Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones
 </section>
 <section id="leccion5">
 <h1>5. Validación y Form Requests</h1>
-<p class="cap-info">Capítulo 10 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 10 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3 horas (30 minutos de lectura, 2 horas 30 minutos de práctica).
@@ -1699,7 +1875,9 @@ Antes de escribir, revisa el esquema de la tabla con Boost. No crees migraciones
 <h2>Qué es</h2>
 <p><strong>Validar</strong> es comprobar los datos antes de usarlos. Todo lo que llega del navegador puede venir vacío, mal
 escrito o hecho con mala intención. La validación del navegador (<code>required</code> en el HTML) ayuda a la persona,
-pero no protege: se salta fácilmente. La validación que cuenta es la del servidor.</p>
+pero no protege: se salta fácilmente. La validación que cuenta es la del servidor.
+Basta con abrir las herramientas del navegador y borrar el atributo, o enviar la petición con un programa,
+sin usar tu formulario. El servidor no puede saber cómo se armaron los datos: solo los recibe.</p>
 <p>Laravel lo resuelve con <strong>reglas</strong>: una lista de condiciones por campo. Si alguna falla, Laravel vuelve al
 formulario, conserva lo que la persona escribió y deja los errores listos para mostrar.</p>
 <p>Un <strong>Form Request</strong> es una clase que guarda las reglas de un formulario. Saca la validación del controlador y
@@ -1780,6 +1958,12 @@ public function store(Request $request)
 @enderror
 </code></pre>
 <p><code>old('title')</code> devuelve lo que la persona había escrito.</p>
+<p>Qué pasa por dentro cuando una regla falla: Laravel detiene el método ahí mismo, así que <code>Task::create</code> nunca
+se ejecuta. Guarda los errores y lo escrito en la sesión, y redirige al formulario de donde vino la persona.
+En la vista, los errores están en la variable <code>$errors</code>, que existe siempre, aunque esté vacía. Con
+<code>$errors-&gt;any()</code> sabes si hay alguno, por ejemplo para mostrar un aviso arriba del formulario.</p>
+<p>Si la petición no viene de un formulario sino de un programa que pide JSON, Laravel no redirige: responde con
+el código 422 y la lista de errores en JSON.</p>
 <h3>Con un Form Request</h3>
 <pre><code>php artisan make:request StoreTaskRequest
 </code></pre>
@@ -1823,7 +2007,7 @@ public function rules(): array
 </section>
 <section id="leccion5-2">
 <h1>5. Validación y Form Requests <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 11 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 11 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1836,6 +2020,22 @@ y due_on.after_or_equal. En tasks/create.blade.php muestra el error de cada camp
 y conserva lo escrito con old(). El controlador debe guardar solo $request-&gt;validated().
 Busca en la documentación de validación de Laravel 13 con Boost antes de escribir.
 </code></pre>
+<p>El pedido nombra cada regla. Si solo dices «valida el formulario», el agente decide los límites por ti: puede
+poner <code>max:255</code> al título o dejar las notas sin límite. Las reglas son decisiones tuyas, no del agente.</p>
+<p>Los mensajes propios se escriben con el nombre del campo, un punto y la regla:</p>
+<pre><code class="language-php">public function messages(): array
+{
+    return [
+        'title.required' =&gt; 'Escribe un título para la tarea.',
+        'due_on.after_or_equal' =&gt; 'La fecha límite no puede ser anterior a hoy.',
+    ];
+}
+</code></pre>
+<p>Un buen mensaje dice qué hacer, no solo qué está mal. «Escribe un título» ayuda más que «Título inválido».</p>
+<p>Cuando el agente termine, pídele que te explique cada regla en una línea: qué rechaza y por qué está ahí.
+Si alguna explicación no te convence, o el agente agregó una regla que no pediste, decide tú si se queda.
+Una regla de más también es un problema: puede rechazar datos buenos, y la persona no entiende por qué el
+formulario no la deja seguir.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li>¿El controlador guarda <code>$request-&gt;validated()</code>? Si ves <code>$request-&gt;all()</code> o <code>$request-&gt;input()</code> sueltos, pide que lo corrija.</li>
@@ -1844,6 +2044,24 @@ Busca en la documentación de validación de Laravel 13 con Boost antes de escri
 <li>¿Los campos que valida están en <code>#[Fillable]</code> del modelo?</li>
 <li>¿Usó reglas que existen? Compara con la lista de «Available Validation Rules» de la documentación.</li>
 <li>Prueba a mano tres datos malos: título vacío, fecha de ayer, título de 500 letras. ¿Los tres vuelven al formulario con su mensaje y sin perder lo demás?</li>
+</ul>
+<h3>Cómo probar la validación del servidor</h3>
+<p>Si el formulario tiene <code>required</code> o <code>maxlength</code> en el HTML, el navegador no te deja enviar datos malos, y
+nunca ves la validación de Laravel. Para probarla, abre las herramientas del navegador (tecla F12), busca el
+campo y borra ese atributo. Ahora sí envía el dato malo. Así lo haría alguien con mala intención, y así
+compruebas que el servidor lo detiene. En la lección 7 lo harás con pruebas, sin navegador.</p>
+<h3>Errores comunes</h3>
+<ul>
+<li><strong>Todo responde 403.</strong> <code>php artisan make:request</code> crea el método <code>authorize</code> devolviendo <code>false</code>. Si nadie
+  lo cambió a <code>true</code>, ningún envío pasa.</li>
+<li><strong>Una regla mal escrita.</strong> Si escribes <code>requird</code> en lugar de <code>required</code>, Laravel no la ignora: se detiene
+  con un error que dice que no existe un método <code>validateRequird</code>. Es una buena pista para encontrarla.</li>
+<li><strong>La fecha de hoy es rechazada.</strong> <code>today</code> usa la zona horaria de la aplicación, que está en
+  <code>config/app.php</code> y por defecto es UTC. A ciertas horas, «hoy» en el servidor ya es mañana o todavía es ayer
+  donde vives.</li>
+<li><strong>El formulario vuelve vacío.</strong> Falta <code>old()</code> en algún campo. Revísalos uno por uno.</li>
+<li><strong>El dato se valida pero no se guarda.</strong> El campo pasó las reglas, pero no está en <code>#[Fillable]</code> del modelo.
+  Laravel lo descarta sin avisar. Compara las dos listas: deben tener los mismos campos.</li>
 </ul>
 <h2>Listo cuando…</h2>
 <ul>
@@ -1869,7 +2087,7 @@ Busca en la documentación de validación de Laravel 13 con Boost antes de escri
 </section>
 <section id="leccion6">
 <h1>6. Autenticación con los kits de inicio</h1>
-<p class="cap-info">Capítulo 12 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 12 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 4 horas (1 hora de lectura, 3 horas de práctica).
@@ -1877,6 +2095,10 @@ Busca en la documentación de validación de Laravel 13 con Boost antes de escri
 <h2>Qué es</h2>
 <p><strong>Autenticación</strong> es saber quién es la persona: registro, inicio de sesión, cierre de sesión, recuperar la
 contraseña. <strong>Autorización</strong> es otra cosa: decidir qué puede hacer esa persona.</p>
+<p>Piensa en un edificio de oficinas. En la entrada muestras tu credencial y el guardia te deja pasar: eso es
+autenticación. Ya adentro, tu tarjeta abre la puerta de tu oficina pero no la de la gerencia: eso es
+autorización. Una aplicación necesita las dos. Que alguien haya entrado no quiere decir que pueda tocarlo
+todo.</p>
 <p>Escribir la autenticación a mano es largo y es fácil dejar un agujero. Laravel ofrece <strong>kits de inicio</strong>:
 proyectos nuevos que ya traen todo eso hecho, con sus páginas.</p>
 <div class="tabla"><table>
@@ -1916,9 +2138,29 @@ con <strong>WorkOS AuthKit</strong>, un servicio externo que agrega inicio de se
 llaves de acceso.</p>
 <p>El kit se elige <strong>al crear el proyecto</strong>. No se agrega después con una orden. Por eso en esta lección creas
 un proyecto nuevo y pasas ahí lo que hiciste.</p>
+<p>El código que trae el kit queda dentro de tu proyecto: son tus archivos y puedes cambiarlos. Pero la parte
+delicada, la de comprobar contraseñas y manejar sesiones, ya la escribieron y revisaron muchas personas. Lo
+sensato es no tocarla y construir tu aplicación alrededor.</p>
 <blockquote>
 <p>Los kits cambian seguido. Las versiones de esta tabla son las de la documentación de Laravel 13 al escribir el curso. Compruébalas en <a target="_blank" rel="noopener" href="https://laravel.com/docs/13.x/starter-kits">la página de kits de inicio</a>.</p>
 </blockquote>
+<h3>Cómo recuerda la aplicación quién eres</h3>
+<p>Cuando inicias sesión, Laravel comprueba la contraseña y guarda en el servidor una <strong>sesión</strong>: una ficha que
+dice «este visitante es el usuario 7». Al navegador le entrega una <strong>cookie</strong> con un número que identifica
+esa ficha. En cada petición siguiente, el navegador envía la cookie y Laravel sabe quién eres sin volver a
+pedir la contraseña. Al cerrar sesión, la ficha se borra.</p>
+<p>La contraseña nunca se guarda tal cual. Se guarda un <strong>hash</strong>: el resultado de pasarla por una función que no
+se puede deshacer. Al iniciar sesión, Laravel calcula el hash de lo que escribiste y lo compara. Si alguien
+roba la base de datos, no encuentra las contraseñas. Por eso no existe «ver mi contraseña», solo
+«cambiarla».
+Lo mismo vale para ti como programador: nunca guardes una contraseña tal cual, ni la escribas en el
+registro de errores.</p>
+<p>Un detalle para cuando pruebes «olvidé mi contraseña»: la aplicación envía un correo con un enlace que vence
+pasado un tiempo. En tu equipo ese correo no sale a internet. En un proyecto nuevo, el archivo <code>.env</code> trae
+<code>MAIL_MAILER=log</code>, así que el mensaje completo queda escrito en <code>storage/logs/laravel.log</code>. Ábrelo, copia el
+enlace y pégalo en el navegador. En el servidor tendrás que configurar un servicio de correo de verdad.</p>
+<p>Cuando alguien sin sesión pide una página protegida, la aplicación lo manda a la página de entrada. Cuando
+alguien con sesión pide algo que no le corresponde, responde <strong>403</strong>: prohibido.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion6" data-sigue="leccion6-2" data-titulo="6 · Autenticación (2/2)">
@@ -1929,7 +2171,7 @@ un proyecto nuevo y pasas ahí lo que hiciste.</p>
 </section>
 <section id="leccion6-2">
 <h1>6. Autenticación con los kits de inicio <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 13 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 13 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -1976,6 +2218,15 @@ mientras aprendes, la salida simple es <code>php artisan migrate:fresh</code>, q
     return $this-&gt;hasMany(Task::class);
 }
 </code></pre>
+<p>Y en el modelo <code>Task</code>, la relación al revés, «una tarea pertenece a un usuario»:</p>
+<pre><code class="language-php">public function user()
+{
+    return $this-&gt;belongsTo(User::class);
+}
+</code></pre>
+<p>Con las dos relaciones puedes escribir <code>$user-&gt;tasks</code> para traer las tareas de una persona y <code>$task-&gt;user</code>
+para saber de quién es una tarea. Laravel deduce la columna: como el método se llama <code>user</code>, busca
+<code>user_id</code>.</p>
 <p>Y el controlador trabaja siempre <strong>a través del usuario</strong>:</p>
 <pre><code class="language-php">public function index(Request $request)
 {
@@ -2000,6 +2251,9 @@ public function destroy(Request $request, Task $task)
     return redirect()-&gt;route('tasks.index');
 }
 </code></pre>
+<p>Fíjate en <code>store</code>: <code>tasks()-&gt;create(...)</code> llena <code>user_id</code> solo, con el id del usuario de la relación. Por eso
+<code>user_id</code> no tiene que venir del formulario. Si viniera, alguien podría cambiar ese campo oculto en el
+navegador y crear tareas a nombre de otra persona.</p>
 <p>La línea <code>abort_unless</code> es la autorización: si la tarea no es tuya, responde 403. Sin ella, cualquiera que
 adivine un número en la dirección borra tareas ajenas. Para reglas más grandes Laravel tiene las <strong>políticas</strong>
 (<code>php artisan make:policy</code>), que están en la página «Authorization» de la documentación.</p>
@@ -2052,7 +2306,7 @@ No agregues user_id a Fillable: que se asigne por la relación.
 </section>
 <section id="leccion7">
 <h1>7. Pruebas</h1>
-<p class="cap-info">Capítulo 14 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 14 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (45 minutos de lectura, 2 horas 45 minutos de práctica).
@@ -2167,6 +2421,13 @@ test('el título es obligatorio', function () {
 </tr>
 </tbody>
 </table></div>
+<p>Casi toda prueba tiene tres pasos, en este orden. <strong>Preparar</strong>: crear los datos que hacen falta, como la
+tarea con la fábrica. <strong>Actuar</strong>: hacer la petición. <strong>Comprobar</strong>: revisar la respuesta y la base de datos.
+Si una prueba mezcla los pasos o hace varias acciones distintas, divídela en dos.</p>
+<p>Cuando una prueba falla, <code>php artisan test</code> la marca en rojo y dice tres cosas: el nombre de la prueba, lo
+que esperaba y lo que recibió, y el archivo con la línea donde falló. Lee esas tres cosas antes de tocar
+nada. Por ejemplo, si esperaba 200 y recibió 302, la página redirigió: quizá a la entrada, porque la prueba
+no inició sesión.</p>
 <p>Si ya protegiste las rutas (lección 6), cada prueba necesita un usuario:</p>
 <pre><code class="language-php">use App\Models\User;
 
@@ -2203,7 +2464,7 @@ php artisan test --filter=TaskTest
 </section>
 <section id="leccion7-2">
 <h1>7. Pruebas <small>(2 de 2)</small></h1>
-<p class="cap-info">Capítulo 15 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 15 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2218,6 +2479,35 @@ aplicación: si una prueba falla porque la aplicación está mal, dímelo y no l
 Ejecuta php artisan test y muéstrame el resultado completo.
 </code></pre>
 <p>La última parte importa. Un agente apurado puede «arreglar» una prueba que falla cambiando la prueba.</p>
+<p>Mira también cómo está armada la lista de casos. Hay un caso feliz (guardar con datos válidos) y muchos casos
+malos. Es a propósito: el caso feliz lo pruebas tú sin querer cada vez que usas la aplicación. Los casos malos
+casi nunca los pruebas a mano, y son los que un agente rompe sin darse cuenta.</p>
+<h3>Cuando una prueba falla</h3>
+<p>Antes de pedir un arreglo, decide quién tiene la razón: la prueba o la aplicación.</p>
+<ol>
+<li>Lee el nombre de la prueba. Dice lo que <strong>debería</strong> pasar.</li>
+<li>Lee lo que esperaba y lo que recibió.</li>
+<li>Pregúntate: ¿lo que esperaba la prueba es lo que tú quieres que haga la aplicación?</li>
+</ol>
+<p>Si la respuesta es sí, la aplicación está mal: pide que se arregle el código y que la prueba quede igual. Si
+la respuesta es no, la prueba está mal escrita: pide que se corrija la prueba y explica por qué. Nunca
+aceptes un cambio en una prueba sin entender qué comprobaba antes.</p>
+<h3>Pruebas que pasan por la razón equivocada</h3>
+<p>Una prueba en verde no siempre comprueba lo que dice. Dos casos frecuentes:</p>
+<ul>
+<li>La prueba espera un 403, pero se equivocó de dirección. La aplicación responde 404 y la prueba falla, y
+  el agente «la arregla» esperando un 404. Ahora pasa, pero ya no prueba el permiso.</li>
+<li>La prueba comprueba que hubo un error de validación, pero no que la fila no se guardó. Agrega siempre
+  <code>assertDatabaseCount</code> o <code>assertDatabaseMissing</code> en los casos malos.</li>
+</ul>
+<p>Por eso, cuando el agente te muestre sus pruebas, léelas como lees el código: una por una. Pregúntate qué
+haría falta romper en la aplicación para que cada prueba falle. Si no se te ocurre nada, esa prueba no
+comprueba casi nada.</p>
+<p>Una última costumbre: el nombre de cada prueba debe leerse como una frase que dice lo que la aplicación
+hace. «una persona no puede borrar la tarea de otra» se entiende sin abrir el código. «test 3» o «prueba de
+borrar» no dicen nada. Cuando dentro de unos meses una prueba falle, su nombre será lo primero que leas, y
+te dirá qué regla de la aplicación se rompió. Pídele al agente nombres así, en español, y cámbialos si no
+lo hace.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li>Ejecuta tú <code>php artisan test</code>. No te quedes con «todas pasan» dicho por el agente.</li>
@@ -2251,7 +2541,7 @@ Ejecuta php artisan test y muéstrame el resultado completo.
 </section>
 <section id="leccion8">
 <h1>8. IA, colas y despliegue</h1>
-<p class="cap-info">Capítulo 16 de 19. Unos 4 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 16 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 <p><strong>Tiempo:</strong> 3 horas 30 minutos (1 hora 15 minutos de lectura, 2 horas 15 minutos de práctica).
@@ -2335,6 +2625,17 @@ test('el agente devuelve la tarea elegida y el motivo', function () {
 <p>La prueba no gasta, no necesita internet y da siempre lo mismo. Comprueba <strong>tu</strong> código: qué le envías al
 agente y qué haces con la respuesta. No comprueba si el modelo responde bien: eso se mira a mano, con casos
 reales.</p>
+<h3>No confíes a ciegas en la respuesta</h3>
+<p>Un modelo de IA no es una función que da siempre el mismo resultado. Aunque las instrucciones digan «elige
+solo entre las tareas de la lista», alguna vez puede devolver un título un poco distinto, o una tarea que no
+estaba. El esquema asegura la <strong>forma</strong> de la respuesta, con sus dos datos; no asegura que el contenido sea
+correcto.</p>
+<p>Por eso tu código trata la respuesta como trata un formulario: como datos que vienen de afuera. Antes de
+mostrarla, comprueba que <code>first</code> sea de verdad una de las tareas pendientes. Si no lo es, muestra un mensaje
+neutro en lugar de una sugerencia inventada. Y escribe una prueba con <code>fake()</code> que devuelva una tarea que no
+está en la lista, para comprobar que tu aplicación lo maneja bien.</p>
+<p>Cada llamada tiene un costo que depende de cuánto texto envías y recibes. Envía solo lo necesario: aquí
+bastan los títulos, sin notas ni datos de la persona.</p>
 <p>El código está en <a href="#ejercicios">ejercicios/app/Ai/Agents/TaskCoach.php</a> y
 <a href="#ejercicios">ejercicios/tests/Feature/TaskCoachTest.php</a>.</p>
 <p>Lo que queda para después, todo en la página del AI SDK: herramientas (<code>php artisan make:tool</code>), respuestas
@@ -2351,7 +2652,7 @@ algo, compruébalo en <a target="_blank" rel="noopener" href="https://laravel.co
 </section>
 <section id="leccion8-2">
 <h1>8. IA, colas y despliegue <small>(2 de 4)</small></h1>
-<p class="cap-info">Capítulo 17 de 19. Unos 2 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 17 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2392,6 +2693,8 @@ use Illuminate\Support\Facades\Schedule;
 
 Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
 </code></pre>
+<p>Además de <code>dailyAt</code>, hay frecuencias como <code>everyFiveMinutes()</code>, <code>hourly()</code> o <code>daily()</code>. Si una tarea puede
+tardar más que el tiempo entre dos ejecuciones, agrega <code>withoutOverlapping()</code> para que no se pisen.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -2426,6 +2729,26 @@ Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
 <pre><code>* * * * * cd /ruta-de-tu-proyecto &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
 </code></pre>
 <p>El AI SDK usa las colas: <code>(new TaskCoach)-&gt;queue($lista)</code> hace la llamada al modelo en segundo plano.</p>
+<h3>Lo que cambia al trabajar en segundo plano</h3>
+<p>Un trabajo se ejecuta en otro proceso, más tarde. Eso trae tres consecuencias que sorprenden al principio:</p>
+<ul>
+<li><strong>No hay persona conectada.</strong> Dentro de <code>handle</code> no existe <code>$request-&gt;user()</code>. Lo que el trabajo necesite
+  se le pasa al crearlo, como argumento del constructor. Si le pasas un modelo, por ejemplo una tarea, en la
+  cola se guarda solo su id, y el trabajador la vuelve a buscar en la base de datos cuando le toca.</li>
+<li><strong>El trabajador guarda el código en memoria.</strong> Con <code>queue:work</code>, si cambias el código de un trabajo, el
+  trabajador sigue usando la versión vieja hasta que lo reinicias. Por eso la lista de despliegue lo
+  reinicia. En tu equipo, mira la orden <code>dev</code> en <code>composer.json</code>: si usa <code>queue:listen</code>, el código se vuelve
+  a cargar en cada trabajo y no hace falta reiniciar.</li>
+<li><strong>Los errores no se ven en la página.</strong> Si un trabajo falla, la persona no ve nada. El error queda en
+  <code>storage/logs/laravel.log</code> y, después del último intento, en la lista de <code>queue:failed</code>.</li>
+</ul>
+<p>Para buscar un error, una ayuda es poner <code>QUEUE_CONNECTION=sync</code> en <code>.env</code>: así los trabajos se ejecutan en
+el momento, dentro de la petición, y el error aparece en pantalla. Vuelve a dejarlo como estaba al terminar.</p>
+<p>En las pruebas no hace falta ejecutar el trabajo. <code>Queue::fake()</code> evita que se ejecute, y
+<code>Queue::assertPushed(LogPendingTasks::class)</code> comprueba que tu código lo envió a la cola.</p>
+<p>¿Qué conviene mandar a la cola? Lo que tarda y la persona no necesita ver al instante: enviar un correo,
+generar un informe, llamar a un modelo de IA. Lo que no: guardar una tarea. La persona espera verla en la
+lista al volver, y eso se hace dentro de la petición, en milésimas de segundo.</p>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion8-2" data-sigue="leccion8-3" data-titulo="8 · IA, colas y despliegue (3/4)">
@@ -2436,7 +2759,7 @@ Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
 </section>
 <section id="leccion8-3">
 <h1>8. IA, colas y despliegue <small>(3 de 4)</small></h1>
-<p class="cap-info">Capítulo 18 de 19. Unos 3 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
+<p class="cap-info">Capítulo 18 de 19. Unos 5 minutos. Al final, 3 preguntas abren el capítulo siguiente.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2488,6 +2811,29 @@ Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
 <blockquote>
 <p>Después de <code>php artisan optimize</code>, la configuración queda guardada y el archivo <code>.env</code> ya no se lee en cada petición. Si cambias el <code>.env</code>, vuelve a ejecutar la orden.</p>
 </blockquote>
+<p>Esto explica la regla de la lección 1: en tu código se pide <code>config('...')</code> y no se lee <code>.env</code> directamente.
+Con la configuración guardada en caché, una lectura directa de <code>.env</code> fuera de <code>config/</code> devuelve vacío, y
+el error solo aparece en el servidor.</p>
+<h3>Cada vez que publicas una versión nueva</h3>
+<p>La lista de arriba se hace completa la primera vez. Después, cada actualización repite casi siempre los
+mismos pasos, en este orden:</p>
+<ol>
+<li><strong>Respaldar la base de datos.</strong> Si una migración sale mal, es lo único que te salva.</li>
+<li>Poner la aplicación en mantenimiento con <code>php artisan down</code>. Las personas ven un aviso en lugar de
+   errores a medias.</li>
+<li>Traer el código nuevo, instalar paquetes, compilar estilos y aplicar migraciones.</li>
+<li><code>php artisan optimize</code> y <code>php artisan reload</code>.</li>
+<li>Volver a abrir la aplicación con <code>php artisan up</code>, y entrar tú a comprobar que funciona.</li>
+</ol>
+<h3>Errores comunes al publicar</h3>
+<ul>
+<li><strong>Página en blanco o error 500 sin explicación.</strong> Casi siempre son permisos: el servidor web necesita poder
+  escribir en <code>storage/</code> y en <code>bootstrap/cache/</code>. El detalle del error está en <code>storage/logs/laravel.log</code>.</li>
+<li><strong>Todas las personas pierden la sesión.</strong> Cambió <code>APP_KEY</code>. Esa clave se crea una sola vez en el servidor
+  y no se vuelve a cambiar: con ella se cifran las sesiones y las cookies.</li>
+<li><strong>Se ve la lista de archivos del proyecto, o el <code>.env</code>.</strong> El servidor web apunta a la raíz y no a
+  <code>public/</code>. Corrígelo de inmediato y cambia todas las claves.</li>
+</ul>
 
 <h2>Examen del capítulo</h2>
 <div class="examen" data-cap="leccion8-3" data-sigue="leccion8-4" data-titulo="8 · IA, colas y despliegue (4/4)">
@@ -2498,7 +2844,7 @@ Schedule::job(new LogPendingTasks)-&gt;dailyAt('08:00');
 </section>
 <section id="leccion8-4">
 <h1>8. IA, colas y despliegue <small>(4 de 4)</small></h1>
-<p class="cap-info">Capítulo 19 de 19. Unos 2 minutos. Al final hay un examen corto.</p>
+<p class="cap-info">Capítulo 19 de 19. Unos 5 minutos. Al final hay un examen corto.</p>
 <div class="cap-escuchar"></div>
 
 
@@ -2513,6 +2859,30 @@ TaskCoach::fake() y preventStrayPrompts(): una con tareas y otra sin tareas, que
 con assertNeverPrompted() que no se llamó. No pongas ninguna clave en el código ni en las
 pruebas. No ejecutes nada que llame al proveedor real.
 </code></pre>
+<p>Este pedido junta todo el curso: una ruta protegida, una vista, un controlador que trabaja a través del
+usuario y pruebas. Lo nuevo es el agente del SDK, y el pedido lo encierra con tres límites claros.</p>
+<ul>
+<li><strong>Sin tareas, sin llamada.</strong> Llamar al modelo con una lista vacía gasta dinero y devuelve una respuesta sin
+  sentido. La prueba con <code>assertNeverPrompted()</code> deja ese límite escrito: si alguien lo rompe más adelante,
+  la prueba falla.</li>
+<li><strong><code>preventStrayPrompts()</code></strong> hace fallar la prueba si alguna llamada no tiene respuesta preparada con
+  <code>fake()</code>. Así ninguna prueba llega al proveedor real por descuido.</li>
+<li><strong>Ninguna clave y nada real.</strong> Un agente que quiere comprobar su trabajo puede intentar una llamada de
+  verdad «para ver si anda». Lo dices antes para que no lo haga. Aun así, mira las órdenes que propone
+  ejecutar antes de aprobarlas.</li>
+</ul>
+<h3>Si el proveedor falla</h3>
+<p>En tu equipo todo responde rápido. En la vida real, el proveedor a veces tarda, rechaza la llamada porque se
+acabó el saldo, o no responde. Si tu código no lo prevé, la persona ve una página de error.</p>
+<p>Después de que funcione lo básico, haz un segundo pedido: que el controlador atrape el error, lo anote en el
+registro y muestre un mensaje como «No pude preparar la sugerencia ahora. Prueba en unos minutos». Pide
+también una prueba para ese caso. Si la espera es larga, la otra salida es la cola: enviar el trabajo con
+<code>queue</code> y mostrar el resultado cuando esté listo.</p>
+<h3>Por qué importa el orden de las rutas</h3>
+<p>Si la ruta de recurso tuviera la acción <code>show</code>, existiría <code>GET /tasks/{task}</code>. Esa ruta también acepta la
+dirección <code>/tasks/coach</code>, con <code>coach</code> en lugar del id. Laravel usa la primera ruta que coincide: si la de
+recurso está antes, buscaría una tarea con el id «coach» y respondería 404. Por eso la ruta fija se escribe
+antes. En este curso el recurso no tiene <code>show</code>, pero el agente no lo sabe si no lo comprueba.</p>
 <h2>Revisa lo que hizo</h2>
 <ul>
 <li><code>git diff</code>: ¿aparece alguna clave? Busca <code>sk-</code> y <code>API_KEY=</code> seguidos de un valor. Solo debe haber nombres de variables.</li>
@@ -3764,7 +4134,7 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   });
 }));
 </script>
-<script>window.GRABADO = {"inicio":{"h":"w8y1ip","a":"audio/inicio.mp3","d":396.77,"b":[0.0,3.41,8.04,22.82,30.89,33.24,46.97,49.42,62.18,72.62,85.15,94.97,97.37,106.49,108.36,115.08,125.06,133.08,142.37,150.65,158.23,166.54,174.26,185.28,191.64,193.68,201.86,211.51,218.62,225.91,233.16,239.23,245.5,252.22,254.71,268.2,278.9,292.1,302.62,305.52,307.94,311.88,317.71,322.49,330.34,336.74,341.52,346.03,353.35,356.06,359.4,364.63,367.9,373.3,375.17]},"ruta":{"h":"ajlnus","a":"audio/ruta.mp3","d":461.74,"b":[0.0,2.5,10.46,12.74,22.39,29.5,36.79,44.04,50.11,56.38,63.1,65.47,71.76,78.91,86.38,95.42,103.85,110.16,115.66,123.48,131.9,136.58,141.55,143.42,151.73,159.7,167.69,176.09,186.6,194.16,198.6,203.66,210.5,219.17,224.81,231.05,238.37,245.57,248.83,253.9,259.73,268.37,274.18,284.33,290.5,298.15,302.5,307.56,314.26,323.09,329.76,337.51,344.33,351.7,355.06,360.12,365.59,373.2,381.55,388.92,397.7,405.1,408.29,421.03,424.2,431.66,436.85,442.3,446.18,453.07,459.24]},"leccion1":{"h":"jj39at","a":"audio/leccion1.mp3","d":226.68,"b":[0.0,2.88,11.98,24.98,26.86,42.24,48.55,51.43,56.86,61.92,67.87,73.87,80.02,92.71,105.36,109.08,112.85,118.2,126.53,128.93,135.31,138.94,143.74,148.66,155.4,159.12,161.06,162.94,168.79,171.46,175.82,187.22,205.01,207.31,213.19,217.7]},"leccion1-2":{"h":"1bwrjwv","a":"audio/leccion1-2.mp3","d":205.58,"b":[0.0,3.84,12.79,14.86,30.72,43.8,55.87,57.96,61.75,68.54,78.12,85.56,92.04,100.42,105.41,109.82,118.61,124.75,135.31,141.91,147.7,152.35,157.03,160.34,163.22,181.7,187.2,189.86,192.17,196.56,201.17]},"leccion1-3":{"h":"u01gpc","a":"audio/leccion1-3.mp3","d":146.66,"b":[0.0,3.86,12.74,15.0,22.49,25.99,39.96,42.17,46.42,53.4,61.3,66.02,72.84,74.71,78.58,82.22,85.94,99.14,101.4,105.36,108.67,112.61,116.57,120.17,123.98,126.29,133.75,140.98]},"leccion2":{"h":"1ldvler","a":"audio/leccion2.mp3","d":289.39,"b":[0.0,3.07,12.19,25.13,27.0,40.2,45.86,50.42,58.08,64.49,71.09,76.3,94.58,108.19,110.26,116.09,123.22,127.73,135.7,137.9,140.98,143.11,150.26,156.43,163.46,172.08,179.04,187.01,194.54,202.94,211.39,226.39,242.64,246.22,263.23,265.97,268.27,275.11,282.31]},"leccion2-2":{"h":"xub34o","a":"audio/leccion2-2.mp3","d":137.5,"b":[0.0,4.01,13.03,15.29,18.7,24.82,27.02,36.98,44.76,49.06,54.02,61.49,71.93,73.8,79.25,83.64,88.51,91.13,93.38,96.65,100.34,103.18,106.32,108.98,113.4,115.7,121.42,131.16]},"leccion3":{"h":"121y379","a":"audio/leccion3.mp3","d":161.21,"b":[0.0,3.91,12.84,28.01,29.88,35.81,50.35,57.58,74.28,76.34,79.7,83.64,89.06,96.26,103.92,110.95,119.33,132.77,141.96,144.26,149.66,154.08]},"leccion3-2":{"h":"1cv9eez","a":"audio/leccion3-2.mp3","d":281.57,"b":[0.0,4.85,13.99,16.06,22.7,29.45,34.08,45.62,48.02,51.19,61.06,66.12,70.82,78.77,84.74,91.3,96.98,105.48,114.43,121.82,135.84,138.65,143.45,152.42,167.71,169.97,172.18,180.84,189.12,195.17,202.08,209.83,220.08,221.95,226.46,233.11,239.76,242.02,245.14,247.99,252.02,255.58,259.06,262.94,265.25,270.0,277.87]},"leccion4":{"h":"3c9yvn","a":"audio/leccion4.mp3","d":237.91,"b":[0.0,2.93,11.95,26.26,28.13,51.34,64.56,69.17,74.16,79.01,85.61,87.67,93.07,99.41,109.34,111.22,116.83,137.98,140.16,143.86,146.59,148.78,151.87,157.42,163.32,169.1,177.46,186.6,194.86,196.92,207.29,215.93,218.23,222.14,229.56]},"leccion4-2":{"h":"175n4dg","a":"audio/leccion4-2.mp3","d":125.09,"b":[0.0,3.86,12.89,15.14,17.35,25.78,33.5,40.2,47.71,56.3,63.77,65.64,70.8,75.94,80.59,82.85,87.48,90.34,93.46,97.46,101.45,104.69,106.99,115.01,119.42]},"leccion5":{"h":"168uquy","a":"audio/leccion5.mp3","d":235.15,"b":[0.0,3.34,12.29,24.98,26.86,48.53,60.79,69.6,71.66,75.1,83.74,86.18,89.28,93.55,97.3,102.67,109.82,113.52,119.5,124.39,129.84,135.41,141.48,144.77,148.99,151.37,159.14,167.76,175.8,187.61,202.42,215.02,217.32,223.32,227.5]},"leccion5-2":{"h":"1wqpjzm","a":"audio/leccion5-2.mp3","d":129.19,"b":[0.0,4.25,13.27,15.53,17.74,27.58,35.38,42.0,46.73,53.45,64.92,66.79,71.88,75.91,80.16,82.42,85.99,91.37,95.74,98.06,104.04,107.47,109.78,117.86,122.5]},"leccion6":{"h":"j9d9yj","a":"audio/leccion6.mp3","d":146.69,"b":[0.0,3.55,12.5,25.42,27.29,39.89,51.38,56.28,63.96,73.61,79.27,85.82,106.8,117.55,128.95,131.26,136.3,140.21]},"leccion6-2":{"h":"ngf8x0","a":"audio/leccion6-2.mp3","d":237.77,"b":[0.0,4.51,13.63,15.7,26.83,32.16,39.72,41.9,48.36,52.9,54.98,58.03,64.44,79.46,84.43,88.22,109.87,112.13,118.54,120.41,122.62,128.83,135.94,150.77,155.88,167.26,174.41,180.31,182.18,185.9,189.91,195.17,197.42,201.34,205.39,207.72,212.11,217.7,220.9,223.2,226.58,232.08]},"leccion7":{"h":"vvup1q","a":"audio/leccion7.mp3","d":237.0,"b":[0.0,2.33,11.52,24.55,26.42,37.97,50.28,68.93,71.18,74.52,85.54,92.83,107.98,110.04,113.45,115.32,122.3,124.51,127.66,133.1,139.34,148.27,152.66,157.97,163.99,169.85,175.87,180.86,187.08,192.74,194.9,200.18,209.74,220.37,222.67,228.05,232.61]},"leccion7-2":{"h":"tghuoc","a":"audio/leccion7-2.mp3","d":136.73,"b":[0.0,3.19,12.22,14.47,21.53,23.74,30.43,37.34,44.09,61.01,66.43,73.1,74.98,79.37,83.86,87.65,89.9,94.3,99.62,102.12,106.06,110.16,114.26,116.57,123.31,131.86]},"leccion8":{"h":"5ioizd","a":"audio/leccion8.mp3","d":230.57,"b":[0.0,3.19,12.53,28.73,39.19,42.67,44.54,60.07,86.71,100.85,113.28,115.34,118.66,128.14,131.35,137.26,148.22,150.96,153.7,161.3,176.59,189.58,213.43,215.74,221.83,226.27]},"leccion8-2":{"h":"1umtfzp","a":"audio/leccion8-2.mp3","d":154.63,"b":[0.0,4.15,13.44,17.3,19.18,39.14,46.9,48.96,55.42,63.41,65.62,82.51,87.67,90.77,96.55,102.14,108.34,115.42,122.81,129.72,137.76,140.06,143.5,149.88]},"leccion8-3":{"h":"kf50ct","a":"audio/leccion8-3.mp3","d":179.35,"b":[0.0,4.15,13.42,16.15,18.02,24.67,29.35,39.67,49.25,61.25,63.24,69.58,75.6,87.26,92.66,105.36,109.44,114.24,120.65,128.4,134.98,138.48,145.78,157.13,159.43,166.46,171.65]},"leccion8-4":{"h":"1jrezah","a":"audio/leccion8-4.mp3","d":155.71,"b":[0.0,4.37,12.19,14.45,16.66,27.07,31.78,37.85,47.93,54.17,63.82,76.56,78.43,81.65,88.42,93.14,102.72,106.51,108.77,112.46,116.5,120.7,124.3,128.42,134.93,137.23,142.97,150.72]},"ejercicios":{"h":"107axy","a":"audio/ejercicios.mp3","d":391.25,"b":[0.0,1.97,9.53,24.58,26.57,30.29,33.98,43.73,51.19,53.76,57.14,69.0,88.13,111.31,120.26,127.22,146.64,153.05,155.26,161.78,170.38,176.83,179.81,184.06,191.33,198.22,200.81,222.84,224.71,232.85,236.06,243.12,249.65,257.59,263.52,267.82,274.27,278.95,285.41,290.35,302.86,308.11,312.55,318.05,323.35,328.78,335.4,340.63,345.36,351.24,356.98,363.14,368.14,375.07,380.04,383.83,387.24]},"chuleta":{"h":"1550fny","a":"audio/chuleta.mp3","d":430.49,"b":[0.0,1.87,4.97,6.84,9.94,14.04,19.44,26.5,31.1,36.17,41.35,43.54,46.44,52.39,62.45,69.41,77.9,84.29,91.2,98.33,104.33,111.12,117.94,120.0,123.1,127.82,132.96,138.74,146.57,152.64,154.68,157.78,162.77,167.28,175.63,181.18,186.96,192.0,194.18,197.28,203.76,209.47,215.04,224.3,231.02,232.9,235.99,242.69,248.23,254.52,256.39,259.82,265.32,270.12,278.38,285.29,291.98,297.31,303.58,310.2,315.46,320.95,325.94,331.51,339.91,346.1,351.84,356.5,362.3,368.42,374.33,380.59,382.87,385.87,388.92,392.38,395.9,400.56,405.89,407.76,410.04,412.61,414.98,418.42,421.94,426.43]},"recursos":{"h":"kx4dtu","a":"audio/recursos.mp3","d":246.53,"b":[0.0,1.9,16.58,18.62,21.72,29.86,36.79,42.77,47.62,52.01,55.92,60.24,67.06,72.86,79.37,84.02,87.62,92.3,94.49,97.58,103.66,110.69,116.23,123.34,128.45,134.38,141.24,145.78,147.65,150.74,159.24,161.74,164.83,169.44,174.36,178.94,183.91,188.28,194.71,199.27,204.55,207.5,210.6,217.49,221.33,224.57,229.22,235.46,242.09]},"progreso":{"h":"10uj0wa","a":"audio/progreso.mp3","d":181.32,"b":[0.0,1.87,3.86,8.78,14.35,20.57,25.51,29.06,30.98,34.97,39.98,43.87,48.62,52.2,54.19,58.63,62.47,68.21,73.68,77.38,79.32,83.11,87.43,91.1,95.54,98.74,102.38,104.35,108.38,113.35,116.45,119.16,121.03,128.95,130.82,132.7,134.57,136.44,138.31,140.18,143.06,146.62,150.67,153.0,155.5,159.31,167.78,169.66,173.04,174.94]}};</script>
+<script>window.GRABADO = {"inicio":{"h":"ypy8ts","a":"audio/inicio.mp3","d":414.79,"b":[0.0,3.41,8.04,22.82,30.89,33.24,46.97,64.99,67.44,80.21,90.65,103.18,112.99,115.39,124.51,126.38,133.1,143.09,151.1,160.39,168.67,176.26,184.56,192.29,203.3,209.66,211.7,219.89,229.54,236.64,243.94,251.18,257.26,263.52,270.24,272.74,286.22,296.93,310.13,320.64,323.54,325.97,329.9,335.74,340.51,348.36,354.77,359.54,364.06,371.38,374.09,377.42,382.66,385.92,391.32,393.19]},"ruta":{"h":"ajlnus","a":"audio/ruta.mp3","d":461.74,"b":[0.0,2.5,10.46,12.74,22.39,29.5,36.79,44.04,50.11,56.38,63.1,65.47,71.76,78.91,86.38,95.42,103.85,110.16,115.66,123.48,131.9,136.58,141.55,143.42,151.73,159.7,167.69,176.09,186.6,194.16,198.6,203.66,210.5,219.17,224.81,231.05,238.37,245.57,248.83,253.9,259.73,268.37,274.18,284.33,290.5,298.15,302.5,307.56,314.26,323.09,329.76,337.51,344.33,351.7,355.06,360.12,365.59,373.2,381.55,388.92,397.7,405.1,408.29,421.03,424.2,431.66,436.85,442.3,446.18,453.07,459.24]},"leccion1":{"h":"16u6uh2","a":"audio/leccion1.mp3","d":282.79,"b":[0.0,2.88,11.98,24.98,26.86,42.24,48.55,51.43,56.86,61.92,67.87,73.87,80.02,92.71,105.36,109.08,112.85,118.2,126.53,128.93,135.31,138.94,143.74,148.66,155.4,159.12,161.06,162.94,168.79,171.46,175.82,187.22,205.01,207.58,217.51,226.92,240.91,251.74,261.12,263.42,269.3,273.82]},"leccion1-2":{"h":"1xqzee8","a":"audio/leccion1-2.mp3","d":273.96,"b":[0.0,3.84,12.84,14.9,30.77,43.85,55.92,58.01,61.8,68.59,78.17,85.61,92.09,100.46,105.46,109.87,118.66,124.8,135.36,141.96,147.74,152.4,154.44,171.86,184.61,197.81,213.65,218.33,221.64,224.52,243.0,255.58,258.24,260.54,264.94,269.54]},"leccion1-3":{"h":"12mfoyb","a":"audio/leccion1-3.mp3","d":277.7,"b":[0.0,3.86,12.84,15.1,22.58,26.09,40.06,42.65,59.3,69.6,80.86,84.12,120.43,142.56,144.77,149.02,156.0,163.9,168.62,175.44,193.87,203.88,205.75,209.62,213.26,216.98,230.18,232.44,236.4,239.71,243.65,247.61,251.21,255.02,257.33,264.79,272.02]},"leccion2":{"h":"1ldvler","a":"audio/leccion2.mp3","d":289.39,"b":[0.0,3.07,12.19,25.13,27.0,40.2,45.86,50.42,58.08,64.49,71.09,76.3,94.58,108.19,110.26,116.09,123.22,127.73,135.7,137.9,140.98,143.11,150.26,156.43,163.46,172.08,179.04,187.01,194.54,202.94,211.39,226.39,242.64,246.22,263.23,265.97,268.27,275.11,282.31]},"leccion2-2":{"h":"f3b4gw","a":"audio/leccion2-2.mp3","d":280.44,"b":[0.0,4.01,13.13,15.38,18.79,24.91,28.18,39.98,53.64,61.66,67.82,70.42,88.13,99.72,112.03,114.24,124.2,131.98,136.27,141.24,148.7,159.14,161.47,165.38,175.22,186.58,200.26,214.87,216.74,222.19,226.58,231.46,234.07,236.33,239.59,243.29,246.12,249.26,251.93,256.34,258.65,264.36,274.1]},"leccion3":{"h":"xfvru0","a":"audio/leccion3.mp3","d":277.7,"b":[0.0,3.91,12.94,28.1,29.98,35.9,50.45,57.67,74.38,77.45,83.88,99.79,116.45,129.34,137.06,149.33,151.39,154.75,158.69,164.11,171.31,178.97,186.0,194.38,207.82,210.43,214.2,223.42,230.86,241.46,249.26,258.46,260.76,266.16,270.58]},"leccion3-2":{"h":"1cv9eez","a":"audio/leccion3-2.mp3","d":281.57,"b":[0.0,4.85,13.99,16.06,22.7,29.45,34.08,45.62,48.02,51.19,61.06,66.12,70.82,78.77,84.74,91.3,96.98,105.48,114.43,121.82,135.84,138.65,143.45,152.42,167.71,169.97,172.18,180.84,189.12,195.17,202.08,209.83,220.08,221.95,226.46,233.11,239.76,242.02,245.14,247.99,252.02,255.58,259.06,262.94,265.25,270.0,277.87]},"leccion4":{"h":"7az0yd","a":"audio/leccion4.mp3","d":286.99,"b":[0.0,2.93,12.0,26.3,28.18,51.38,64.61,69.22,74.21,79.06,85.66,87.72,93.12,99.46,109.39,111.26,116.88,138.02,140.21,143.9,146.64,148.82,151.92,157.46,163.37,169.15,177.5,186.65,194.9,196.97,207.34,230.14,248.18,256.37,265.01,267.31,271.22,278.64]},"leccion4-2":{"h":"4xaehx","a":"audio/leccion4-2.mp3","d":277.44,"b":[0.0,3.86,12.98,15.24,18.82,34.39,45.24,48.22,76.06,78.26,86.69,94.42,101.11,108.62,117.22,124.68,138.86,141.19,144.74,151.73,158.35,167.47,173.5,193.18,216.12,217.99,223.15,228.29,232.94,235.2,239.83,242.69,245.81,249.82,253.8,257.04,259.34,267.36,271.78]},"leccion5":{"h":"x75f7c","a":"audio/leccion5.mp3","d":285.82,"b":[0.0,3.34,12.34,25.03,26.9,61.39,73.66,82.46,84.53,87.96,96.6,99.05,102.14,106.42,110.16,115.54,122.69,126.38,132.36,137.26,142.7,148.27,154.34,157.63,161.86,189.07,199.66,202.03,209.81,218.42,226.46,238.27,253.08,265.68,267.98,273.98,278.16]},"leccion5-2":{"h":"1g74rza","a":"audio/leccion5-2.mp3","d":279.02,"b":[0.0,4.25,13.37,15.62,32.11,37.13,44.69,66.55,68.76,78.6,86.4,93.02,97.75,104.47,115.94,119.09,147.38,149.62,161.93,175.61,191.23,198.91,214.75,216.62,221.71,225.74,229.99,232.25,235.82,241.2,245.57,247.9,253.87,257.3,259.61,267.7,272.33]},"leccion6":{"h":"oe7axe","a":"audio/leccion6.mp3","d":287.59,"b":[0.0,3.55,12.6,25.51,27.38,39.98,62.33,73.82,78.72,86.4,96.05,101.71,108.26,129.24,139.99,158.11,169.51,172.68,196.39,226.87,257.14,269.86,272.16,277.2,281.11]},"leccion6-2":{"h":"13b0mu9","a":"audio/leccion6-2.mp3","d":277.2,"b":[0.0,4.51,13.61,15.67,26.81,32.14,39.7,41.88,48.34,52.87,54.96,58.01,64.42,79.44,84.41,90.19,105.17,108.96,127.66,149.3,151.56,157.97,159.84,162.05,168.26,175.37,190.2,195.31,206.69,213.84,219.74,221.62,225.34,229.34,234.6,236.86,240.77,244.82,247.15,251.54,257.14,260.33,262.63,266.02,271.51]},"leccion7":{"h":"zu4kqp","a":"audio/leccion7.mp3","d":282.72,"b":[0.0,2.33,11.57,24.6,26.47,38.02,50.33,68.98,71.23,74.57,85.58,92.88,108.02,110.09,113.5,115.37,122.35,124.56,127.7,133.15,139.39,148.32,152.71,158.02,164.04,169.9,175.92,180.91,187.13,209.3,232.8,238.46,240.62,245.9,255.46,266.09,268.39,273.77,278.33]},"leccion7-2":{"h":"vo1ld9","a":"audio/leccion7-2.mp3","d":274.9,"b":[0.0,3.19,12.31,14.57,21.62,42.79,45.05,50.78,55.7,58.54,63.55,81.58,84.74,90.62,105.84,116.52,132.05,159.7,161.9,168.6,175.51,182.26,199.18,204.6,211.27,213.14,217.54,222.02,225.82,228.07,232.46,237.79,240.29,244.22,248.33,252.43,254.74,261.48,270.02]},"leccion8":{"h":"1ijpsyw","a":"audio/leccion8.mp3","d":289.82,"b":[0.0,3.19,12.5,28.7,39.17,42.65,44.52,60.05,86.69,100.82,113.26,115.32,118.63,128.11,131.33,137.23,148.2,150.94,153.67,161.28,176.57,179.59,200.28,224.59,235.85,248.83,272.69,274.99,281.09,285.53]},"leccion8-2":{"h":"b21k8c","a":"audio/leccion8-2.mp3","d":285.77,"b":[0.0,4.15,13.56,17.42,19.3,39.26,47.02,49.08,55.54,63.53,65.74,82.63,87.79,100.92,104.02,109.8,115.39,121.58,128.66,136.06,142.97,151.01,154.2,161.93,182.35,206.78,221.69,236.04,248.66,268.9,271.2,274.63,281.02]},"leccion8-3":{"h":"ab1ysc","a":"audio/leccion8-3.mp3","d":285.19,"b":[0.0,4.15,13.46,16.2,18.07,24.72,29.4,39.72,49.3,61.3,63.29,69.62,75.65,87.31,92.71,105.41,109.49,114.29,120.7,128.45,135.02,138.53,145.82,157.18,173.83,176.86,186.6,193.2,201.5,207.79,211.94,217.87,220.54,238.63,250.92,262.97,265.27,272.3,277.49]},"leccion8-4":{"h":"11c30b0","a":"audio/leccion8-4.mp3","d":286.85,"b":[0.0,4.37,12.31,14.57,28.68,44.54,54.65,70.58,72.79,87.22,110.86,113.95,145.58,147.79,158.21,162.91,168.98,179.06,185.3,194.95,207.7,209.57,212.78,219.55,224.28,233.86,237.65,239.9,243.6,247.63,251.83,255.43,259.56,266.06,268.37,274.1,281.86]},"ejercicios":{"h":"107axy","a":"audio/ejercicios.mp3","d":391.25,"b":[0.0,1.97,9.53,24.58,26.57,30.29,33.98,43.73,51.19,53.76,57.14,69.0,88.13,111.31,120.26,127.22,146.64,153.05,155.26,161.78,170.38,176.83,179.81,184.06,191.33,198.22,200.81,222.84,224.71,232.85,236.06,243.12,249.65,257.59,263.52,267.82,274.27,278.95,285.41,290.35,302.86,308.11,312.55,318.05,323.35,328.78,335.4,340.63,345.36,351.24,356.98,363.14,368.14,375.07,380.04,383.83,387.24]},"chuleta":{"h":"1550fny","a":"audio/chuleta.mp3","d":430.49,"b":[0.0,1.87,4.97,6.84,9.94,14.04,19.44,26.5,31.1,36.17,41.35,43.54,46.44,52.39,62.45,69.41,77.9,84.29,91.2,98.33,104.33,111.12,117.94,120.0,123.1,127.82,132.96,138.74,146.57,152.64,154.68,157.78,162.77,167.28,175.63,181.18,186.96,192.0,194.18,197.28,203.76,209.47,215.04,224.3,231.02,232.9,235.99,242.69,248.23,254.52,256.39,259.82,265.32,270.12,278.38,285.29,291.98,297.31,303.58,310.2,315.46,320.95,325.94,331.51,339.91,346.1,351.84,356.5,362.3,368.42,374.33,380.59,382.87,385.87,388.92,392.38,395.9,400.56,405.89,407.76,410.04,412.61,414.98,418.42,421.94,426.43]},"recursos":{"h":"kx4dtu","a":"audio/recursos.mp3","d":246.53,"b":[0.0,1.9,16.58,18.62,21.72,29.86,36.79,42.77,47.62,52.01,55.92,60.24,67.06,72.86,79.37,84.02,87.62,92.3,94.49,97.58,103.66,110.69,116.23,123.34,128.45,134.38,141.24,145.78,147.65,150.74,159.24,161.74,164.83,169.44,174.36,178.94,183.91,188.28,194.71,199.27,204.55,207.5,210.6,217.49,221.33,224.57,229.22,235.46,242.09]},"progreso":{"h":"10uj0wa","a":"audio/progreso.mp3","d":181.32,"b":[0.0,1.87,3.86,8.78,14.35,20.57,25.51,29.06,30.98,34.97,39.98,43.87,48.62,52.2,54.19,58.63,62.47,68.21,73.68,77.38,79.32,83.11,87.43,91.1,95.54,98.74,102.38,104.35,108.38,113.35,116.45,119.16,121.03,128.95,130.82,132.7,134.57,136.44,138.31,140.18,143.06,146.62,150.67,153.0,155.5,159.31,167.78,169.66,173.04,174.94]}};</script>
 <script>window.CAPITULOS = {"clave": "laravel-capitulos", "requisitos": {"leccion1-2": "leccion1", "leccion1-3": "leccion1-2", "leccion2": "leccion1-3", "leccion2-2": "leccion2", "leccion3": "leccion2-2", "leccion3-2": "leccion3", "leccion4": "leccion3-2", "leccion4-2": "leccion4", "leccion5": "leccion4-2", "leccion5-2": "leccion5", "leccion6": "leccion5-2", "leccion6-2": "leccion6", "leccion7": "leccion6-2", "leccion7-2": "leccion7", "leccion8": "leccion7-2", "leccion8-2": "leccion8", "leccion8-3": "leccion8-2", "leccion8-4": "leccion8-3"}};</script>
 <script>// Capítulos con examen (mismo archivo en todos los cursos; viene de 2026-claude-computacioncuantica).
 //

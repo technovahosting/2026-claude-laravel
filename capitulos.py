@@ -1,4 +1,4 @@
-"""Capítulos de unos 4 minutos con examen (mismo archivo en todos los cursos).
+"""Capítulos de unos 5 minutos con examen (mismo archivo en todos los cursos).
 
 Cada lección (.md) se parte en capítulos donde tenga la marca  <!-- capitulo -->  (en una línea
 sola, con líneas en blanco alrededor; en GitHub no se ve). Cada capítulo recibe arriba los botones
@@ -87,9 +87,12 @@ def procesar(paginas, archivo_examenes, es_leccion):
         fila[2] = cuerpo
     if faltan:
         print("Aviso: capítulos sin examen en examenes.json (no cierran el siguiente):", ", ".join(faltan))
-    largos = [f"{c} ({minutos(b)} min)" for c, _, b in capitulos if minutos(b) > 5]
+    cortos = [f"{c} ({minutos(b)} min)" for c, _, b in capitulos if minutos(b) < 4]
+    if cortos:
+        print("Aviso: capítulos de menos de 4 minutos (agrega explicación y ejemplos):", ", ".join(cortos))
+    largos = [f"{c} ({minutos(b)} min)" for c, _, b in capitulos if minutos(b) > 6]
     if largos:
-        print("Aviso: capítulos de más de 5 minutos (agrega una marca <!-- capitulo -->):", ", ".join(largos))
+        print("Aviso: capítulos de más de 6 minutos (agrega una marca <!-- capitulo -->):", ", ".join(largos))
     return [tuple(f) for f in salida], requisitos
 
 

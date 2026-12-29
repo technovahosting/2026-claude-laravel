@@ -104,7 +104,7 @@ for ancla, titulo, archivo in PAGINAS:
                    "navegador (no en el archivo <code>progreso.md</code>).</p>"
                    '<textarea id="notas" rows="10" placeholder="Fecha, qué hice, qué no entendí..."></textarea>')
     paginas.append((ancla, titulo, cuerpo))
-# Lecciones -> capítulos de unos 4 minutos con examen (capitulos.py, examenes.json).
+# Lecciones -> capítulos de unos 5 minutos con examen (capitulos.py, examenes.json).
 paginas, REQUISITOS = capitulos.procesar(paginas, AQUI / "examenes.json", lambda a: a.startswith("leccion"))
 secciones = [f'<section id="{a}">\n{c}\n</section>' for a, _, c in paginas]
 menu = [f'<a href="#{a}">{t}</a>' for a, t, _ in paginas]

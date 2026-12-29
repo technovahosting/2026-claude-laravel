@@ -130,6 +130,28 @@ con Boost antes de escribir. Al terminar ejecuta php artisan route:list y muést
 
 Fíjate en la forma del pedido: **qué** quieres, **qué no** quieres todavía, **cómo comprobarlo**.
 
+Cada parte evita un problema conocido:
+
+- **Qué quieres**, con nombres exactos: `TaskController`, `Route::resource`, `only()`. Si dices «haz las
+  rutas de tareas», el agente elige él los nombres y puede elegir otros.
+- **Qué no quieres todavía**: sin modelo, sin base de datos. Sin esa frase, lo más probable es que cree
+  también el modelo, la migración y las vistas. Todo junto es más difícil de revisar.
+- **Cómo comprobarlo**: al pedir `route:list` al final, ves el resultado en el mismo mensaje y no tienes que
+  creerle que funcionó.
+- **Buscar en la documentación** antes de escribir obliga al agente a usar la versión 13 y no su memoria.
+
+### Cómo leer route:list
+
+Cada fila es una ruta. Las columnas dicen el verbo, la dirección, el nombre de la ruta y el controlador con
+su método. Con `php artisan route:list --path=tasks` ves solo las que empiezan con `tasks`, y con `-v` ves
+además los middleware de cada una.
+
+Lee la lista de arriba abajo y pregúntate, en cada fila: ¿qué pasa si alguien pide esta dirección con este
+verbo? Si no sabes responder, abre el método del controlador.
+
+Esta lista es también la mejor forma de revisar el trabajo del agente: muestra lo que de verdad quedó
+registrado, no lo que el agente dice que hizo. Si una ruta que pidió no aparece, no existe.
+
 ## Revisa lo que hizo
 
 - `git diff`: ¿cambió solo `routes/web.php` y `TaskController.php`? Si tocó otro archivo, pregúntale por qué.
@@ -138,6 +160,17 @@ Fíjate en la forma del pedido: **qué** quieres, **qué no** quieres todavía, 
 - ¿Inventó algo que no pediste (un modelo, una vista, un paquete)?
 - Abre `/tasks` y `/tasks/create` en el navegador. ¿Responden?
 - Las de `POST`, `PATCH` y `DELETE` no se pueden abrir escribiendo la dirección. Se prueban con formularios (lección 3) o con pruebas (lección 7).
+
+### Errores que vas a ver
+
+| Mensaje | Qué suele significar |
+|---|---|
+| `404 Not Found` | No hay ninguna ruta con esa dirección. Revisa `route:list`: quizá la escribiste distinta |
+| `405 Method Not Allowed` | La dirección existe, pero no con ese verbo. Por ejemplo, abriste en el navegador una ruta que solo acepta `POST` |
+| `Target class [TaskController] does not exist` | Falta la línea `use App\Http\Controllers\TaskController;` arriba de `routes/web.php` |
+
+Si el agente te dice que algo funciona y tú ves uno de estos errores, pégale el mensaje completo. Es más útil
+que «no anda». Si además dices qué dirección abriste y con qué verbo, casi siempre lo encuentra a la primera.
 
 ## Listo cuando…
 

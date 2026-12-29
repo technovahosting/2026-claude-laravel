@@ -8,6 +8,11 @@
 **Autenticación** es saber quién es la persona: registro, inicio de sesión, cierre de sesión, recuperar la
 contraseña. **Autorización** es otra cosa: decidir qué puede hacer esa persona.
 
+Piensa en un edificio de oficinas. En la entrada muestras tu credencial y el guardia te deja pasar: eso es
+autenticación. Ya adentro, tu tarjeta abre la puerta de tu oficina pero no la de la gerencia: eso es
+autorización. Una aplicación necesita las dos. Que alguien haya entrado no quiere decir que pueda tocarlo
+todo.
+
 Escribir la autenticación a mano es largo y es fácil dejar un agujero. Laravel ofrece **kits de inicio**:
 proyectos nuevos que ya traen todo eso hecho, con sus páginas.
 
@@ -26,7 +31,33 @@ llaves de acceso.
 El kit se elige **al crear el proyecto**. No se agrega después con una orden. Por eso en esta lección creas
 un proyecto nuevo y pasas ahí lo que hiciste.
 
+El código que trae el kit queda dentro de tu proyecto: son tus archivos y puedes cambiarlos. Pero la parte
+delicada, la de comprobar contraseñas y manejar sesiones, ya la escribieron y revisaron muchas personas. Lo
+sensato es no tocarla y construir tu aplicación alrededor.
+
 > Los kits cambian seguido. Las versiones de esta tabla son las de la documentación de Laravel 13 al escribir el curso. Compruébalas en [la página de kits de inicio](https://laravel.com/docs/13.x/starter-kits).
+
+### Cómo recuerda la aplicación quién eres
+
+Cuando inicias sesión, Laravel comprueba la contraseña y guarda en el servidor una **sesión**: una ficha que
+dice «este visitante es el usuario 7». Al navegador le entrega una **cookie** con un número que identifica
+esa ficha. En cada petición siguiente, el navegador envía la cookie y Laravel sabe quién eres sin volver a
+pedir la contraseña. Al cerrar sesión, la ficha se borra.
+
+La contraseña nunca se guarda tal cual. Se guarda un **hash**: el resultado de pasarla por una función que no
+se puede deshacer. Al iniciar sesión, Laravel calcula el hash de lo que escribiste y lo compara. Si alguien
+roba la base de datos, no encuentra las contraseñas. Por eso no existe «ver mi contraseña», solo
+«cambiarla».
+Lo mismo vale para ti como programador: nunca guardes una contraseña tal cual, ni la escribas en el
+registro de errores.
+
+Un detalle para cuando pruebes «olvidé mi contraseña»: la aplicación envía un correo con un enlace que vence
+pasado un tiempo. En tu equipo ese correo no sale a internet. En un proyecto nuevo, el archivo `.env` trae
+`MAIL_MAILER=log`, así que el mensaje completo queda escrito en `storage/logs/laravel.log`. Ábrelo, copia el
+enlace y pégalo en el navegador. En el servidor tendrás que configurar un servicio de correo de verdad.
+
+Cuando alguien sin sesión pide una página protegida, la aplicación lo manda a la página de entrada. Cuando
+alguien con sesión pide algo que no le corresponde, responde **403**: prohibido.
 
 <!-- capitulo -->
 
@@ -96,6 +127,19 @@ public function tasks()
 }
 ```
 
+Y en el modelo `Task`, la relación al revés, «una tarea pertenece a un usuario»:
+
+```php
+public function user()
+{
+    return $this->belongsTo(User::class);
+}
+```
+
+Con las dos relaciones puedes escribir `$user->tasks` para traer las tareas de una persona y `$task->user`
+para saber de quién es una tarea. Laravel deduce la columna: como el método se llama `user`, busca
+`user_id`.
+
 Y el controlador trabaja siempre **a través del usuario**:
 
 ```php
@@ -122,6 +166,10 @@ public function destroy(Request $request, Task $task)
     return redirect()->route('tasks.index');
 }
 ```
+
+Fíjate en `store`: `tasks()->create(...)` llena `user_id` solo, con el id del usuario de la relación. Por eso
+`user_id` no tiene que venir del formulario. Si viniera, alguien podría cambiar ese campo oculto en el
+navegador y crear tareas a nombre de otra persona.
 
 La línea `abort_unless` es la autorización: si la tarea no es tuya, responde 403. Sin ella, cualquiera que
 adivine un número en la dirección borra tareas ajenas. Para reglas más grandes Laravel tiene las **políticas**

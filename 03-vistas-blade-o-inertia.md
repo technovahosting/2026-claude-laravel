@@ -16,6 +16,24 @@ entre `{{ }}`. El servidor arma la página completa y la envía. No hace falta s
 cada página es un componente de React. El controlador, en lugar de devolver una vista de Blade, devuelve una
 página de Inertia con sus datos.
 
+### El mismo botón en los tres caminos
+
+Piensa en el botón «Marcar hecha» de una tarea. Los tres caminos lo resuelven distinto:
+
+- **Con Blade**, el botón es un formulario. Al pulsarlo, el navegador envía la petición, el servidor guarda
+  el cambio y devuelve la página entera otra vez. Se nota una recarga corta. Es simple y casi no falla.
+- **Con Livewire**, el botón lleva una marca como `wire:click="toggle"`. Al pulsarlo, Livewire llama al
+  método `toggle` de una clase PHP en el servidor y cambia solo ese pedazo de la página. No hay recarga y no
+  escribiste JavaScript.
+- **Con Inertia y React**, el botón es parte de un componente de React. Al pulsarlo, Inertia envía la
+  petición a tu controlador de Laravel, recibe los datos nuevos y React vuelve a dibujar lo que cambió.
+
+Los tres guardan el dato con el mismo controlador y el mismo modelo. Cambia cuánto JavaScript hay y quién lo
+escribe.
+
+Un detalle de Inertia que conviene saber: no hace falta escribir una API aparte. El controlador le pasa los
+datos a la página, igual que con Blade, e Inertia se encarga del viaje.
+
 ### Cuándo cada uno
 
 | Situación | Conviene |
@@ -29,6 +47,19 @@ página de Inertia con sus datos.
 
 Regla práctica: **empieza con Blade**. Lo que aprendes de rutas, controladores, modelos y validación es igual
 en los tres caminos. Cambiar después es cambiar solo la capa de las páginas.
+
+### Tres preguntas para decidir
+
+Si dudas, respóndete esto, en orden:
+
+1. **¿Ya sabes React y lo vas a necesitar?** Si la respuesta es no, quédate en PHP: Blade, y Livewire cuando
+   haga falta.
+2. **¿Las pantallas son sobre todo formularios y listas?** Entonces Blade alcanza, aunque sepas React.
+3. **¿Quién va a mantener el sistema?** Un equipo que solo sabe PHP va a sufrir con React. Elige lo que ese
+   equipo pueda arreglar un viernes por la tarde.
+
+Un error común es elegir React porque «es más moderno» y terminar con el doble de trabajo en un sistema que
+solo tenía formularios.
 
 En este curso las lecciones 3 a 5 usan Blade. En la lección 6 verás un kit de inicio, y ahí eliges
 Livewire o React.
