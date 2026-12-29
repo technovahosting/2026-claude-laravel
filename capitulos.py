@@ -26,7 +26,16 @@ def _texto(cuerpo):
 
 
 def minutos(cuerpo):
+    """Estimación por número de palabras (para los avisos)."""
     return max(1, round(len(_texto(cuerpo).split()) / PALABRAS_POR_MINUTO))
+
+
+def _duraciones(carpeta):
+    """Minutos reales de cada página según audio/indice.json (lo escribe generar_audio.py)."""
+    indice = carpeta / "audio" / "indice.json"
+    if not indice.exists():
+        return {}
+    return {k: v["d"] / 60 for k, v in json.loads(indice.read_text(encoding="utf-8")).items() if "d" in v}
 
 
 def _examen(cap, preguntas, sigue, titulo_sigue):
@@ -67,6 +76,7 @@ def procesar(paginas, archivo_examenes, es_leccion):
             salida.append(fila)
     # 2. Cabecera y examen de cada capítulo.
     requisitos, faltan = {}, []
+    reales = _duraciones(archivo_examenes.parent)   # el letrero muestra lo que dura la grabación
     total = len(capitulos)
     for i, fila in enumerate(capitulos):
         cap, nombre, cuerpo = fila
@@ -75,7 +85,7 @@ def procesar(paginas, archivo_examenes, es_leccion):
         abre = (f"Al final, {len(preguntas)} preguntas abren el capítulo siguiente."
                 if preguntas and siguiente else
                 "Al final hay un examen corto." if preguntas else "")
-        cabecera = (f'<p class="cap-info">Capítulo {i + 1} de {total}. Unos {minutos(cuerpo)} minutos. {abre}</p>\n'
+        cabecera = (f'<p class="cap-info">Capítulo {i + 1} de {total}. Unos {max(1, round(reales[cap])) if cap in reales else minutos(cuerpo)} minutos. {abre}</p>\n'
                     '<div class="cap-escuchar"></div>\n')
         cuerpo = re.sub(r"(</h1>)", r"\1\n" + cabecera.replace("\\", "\\\\"), cuerpo, count=1)
         if preguntas:
@@ -87,12 +97,12 @@ def procesar(paginas, archivo_examenes, es_leccion):
         fila[2] = cuerpo
     if faltan:
         print("Aviso: capítulos sin examen en examenes.json (no cierran el siguiente):", ", ".join(faltan))
-    cortos = [f"{c} ({minutos(b)} min)" for c, _, b in capitulos if minutos(b) < 4]
-    if cortos:
-        print("Aviso: capítulos de menos de 4 minutos (agrega explicación y ejemplos):", ", ".join(cortos))
     largos = [f"{c} ({minutos(b)} min)" for c, _, b in capitulos if minutos(b) > 6]
     if largos:
         print("Aviso: capítulos de más de 6 minutos (agrega una marca <!-- capitulo -->):", ", ".join(largos))
+    cortos = [f"{c} ({minutos(b)} min)" for c, _, b in capitulos if minutos(b) < 4]
+    if cortos:
+        print("Aviso: capítulos de menos de 4 minutos (agrega explicación o ejemplos):", ", ".join(cortos))
     return [tuple(f) for f in salida], requisitos
 
 
